@@ -1,16 +1,19 @@
 import { Color } from 'three'
-import { clamp, distance } from '../../engine/core/game'
+import { clamp, distance, type Point } from '../../engine/core/game'
 import type { Painting } from '../../engine/render/paintings'
 import { atlas } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
 import { buildings, StreetCamera } from '../../engine/render/street'
 import { boatKind, chunkId, flooding, map, region, ring, spot, water } from '../sim/region'
+import { riverTraffic } from '../sim/boats'
 import { marketDay, festival, monsoon, stop, weather } from '../sim/extras'
 import rules from '../content/world/night.json'
 import islands from '../content/islands.json'
 import { hour, named, night, type Vehicle, type Village } from '../sim/state'
 import { has, open } from '../sim/life'
 import { errand } from '../sim/neighbours'
+import { districtArt, districts, yards } from './districts'
+import { footpaths, riverside } from './riverside'
 import { ground } from './ground'
 import { roofs, roofId } from './roofs'
 import { facade, walls } from './walls'
@@ -26,9 +29,9 @@ function lighting(w:Village) {
   if(w.assists.bright&&night(w)) c.lerp(new Color(0xffffff),.2)
   return c.getHex()
 }
-export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},lang:'en'|'bn'='en',art:Record<string,Painting>={}) {
-  const boards=signboards(region.spots,lang)
-  const stage=new Stage(canvas,atlas({...paint,...ground,...roofs,...walls,...art,...boards}),quality), eye=new StreetCamera()
+export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},art:Record<string,Painting>={}) {
+  const boards=signboards(region.spots)
+  const stage=new Stage(canvas,atlas({...paint,...districtArt,...ground,...roofs,...walls,...art,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
@@ -39,7 +42,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     mesh=buildings(blocks)
     stage.scene.add(mesh)
   }
-  function render(w:Village,alpha:number,dt:number,reduce:boolean) {
+  function render(w:Village,alpha:number,dt:number,reduce:boolean,turn?:Point) {
     const x=w.oldX+(w.x-w.oldX)*alpha,y=w.oldY+(w.y-w.oldY)*alpha
     if(key!==chunkId(x,y)) rebuild(x,y)
     const s=1-Math.exp(-5*(dt||1))
@@ -82,10 +85,11 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     }
     for(const h of region.homesteads) tile('gnd-courtyard-earth',h[0]!,h[1]!,-.1,21,17)
     tile('gnd-market-ground',510,127,-.1,126,32)
-    tile('gnd-market-ground',635,185,-.1,53,30)
+    yards(flat,near)
     tile('gnd-market-ground',426,152,-.1,23,36)
     tile('gnd-mud-bank',region.size[0]!/2,101,-.11,region.size[0]!,4)
     tile('gnd-courtyard-earth',110,108,-.1,35,16)
+    footpaths(flat,near)
     for(const r of region.water) {
       const [ax=0,ay=0,bx=0,by=0]=r
       const left=Math.max(ax,cx-radius),right=Math.min(bx,cx+radius)
@@ -123,6 +127,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       if(road.x>1600&&road.w>road.d) for(const sign of [-1,1])
         tile('gnd-footpath-slab',road.x,road.y+sign*(road.d/2+.78),-.01,road.w,1.56)
     }
+    riverside(flat,near,reduce?0:time,nightfall)
+    districts(flat,near,reduce?0:time,nightfall)
     if(near(119,108,8)) {
       // A small rice nursery on the dry side of the landing steps.
       flat('earth',119,108,.001,8.8,6.8,0xa3ad87)
@@ -152,7 +158,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       if(!near(station.x,station.y,36)) continue
       for(let j=-30;j<=30;j++) flat('white',station.x+j,station.y+6,.015,.24,2.6,0x795236)
       for(const dy of [5.1,6.9]) flat('white',station.x,station.y+dy,.04,62,.13,0x404345)
-      for(let j=-1;j<=1;j++) flat('bus',station.x+11*j,station.y+6,.7,3.1,11,0x86af89,1,Math.PI/2)
+      for(let j=-1;j<=1;j++) flat('carriage',station.x+11*j,station.y+6,.7,3.1,11,0xffffff,1,Math.PI/2)
     }
     if(near(426,152,18)&&(marketDay(w)||festival(w))) {
       for(let i=0;i<14;i++) {
@@ -223,6 +229,10 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       flat(k==='bus'?'bus':k==='rickshaw'||k==='nouka'?'anchor-ow-'+k:'veh-'+k,px,py,.38,sw,sh,color,1,angle)
       if(driver) person(px+Math.sin(angle)*.24,py+Math.cos(angle)*.24,angle,0xffeec4,.93,.84)
       if(nightfall) stage.pool.add(px,.52,-py,6,0xfdbc74,.82,true,angle,.78)
+    }
+    for(const v of riverTraffic(w,monsoon(w))) if(!v.under&&near(v.x,v.y,6)) {
+      vehicle(v.kind,v.x,v.y,v.angle,colors[v.color]!)
+      if(v.kind==='nouka') person(v.x-Math.sin(v.angle),v.y-Math.cos(v.angle),v.angle,0xffbf71,.85)
     }
     for(const v of w.parked) if(has(w,v.kind)) vehicle(v.kind,v.x,v.y,0,0xffffff,false)
     for(const v of w.cars) vehicle(v.kind,v.x,v.y,v.dir,colors[v.color]!)
@@ -302,8 +312,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       m.put('glow',x+dx,.75,-y-dy,1,1,1,0,0xffcd5f)
     }
     if(w.swing) m.put('ring',x,.72,-y,5-w.swing*.18,5-w.swing*.18,1,0,0xffc259,w.swing/20)
-    const target=w.stage===4&&stop(w)==='banyan'?w.guide:spot(stop(w))
-    if(!w.extras.confusion&&distance(w,target)>5) m.put('arrow',x+1.35*(target.x-x)/distance(w,target),1,-y-1.35*(target.y-y)/distance(w,target),
+    const target=turn??(w.stage===4&&stop(w)==='banyan'?w.guide:spot(stop(w)))
+    if(!w.extras.confusion&&distance(w,target)>2.3) m.put('arrow',x+1.35*(target.x-x)/distance(w,target),1,-y-1.35*(target.y-y)/distance(w,target),
       .62,.77,1,Math.atan2(target.x-x,target.y-y),0xffda73)
     if(w.extras.bamboo) flat('white',150,302,.3,14,.4,0x9ba259)
     if(w.extras.confusion) flat('spirit',360,124,.8,2,2.6,0x9ed0cf,.76)

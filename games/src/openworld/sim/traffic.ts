@@ -17,7 +17,7 @@ const eligible=(l:Lane,k:Vehicle)=>{
   if(busyRoad(l)&&['rickshaw','bicycle','easybike'].includes(k)) return false
   return l.width>=4||!['cng','easybike'].includes(k)
 }
-const margin=(l:Lane,k:Vehicle)=>k==='foot'?l.width/2+.33:l.offset
+const margin=(l:Lane,k:Vehicle)=>k==='foot'?(l.footOnly?.24:l.width/2+.33):l.offset
 function population(w:Village,area:string,shift:number) {
   const key=area==='haat'&&marketDay(w)?'market':area
   const [cars=0,walkers=0]=cfg.density[key as keyof typeof cfg.density]??cfg.density.local
@@ -45,10 +45,10 @@ function queue(w:Village,limit:number,shift:number) {
 function populate(w:Village,area:string,shift:number) {
   const {riders,walkers}=population(w,area,shift)
   const fresh=!w.lastZone||w.tick===1
-  w.cars=w.cars.filter(v=>lanes[v.lane]&&distance(w,v)<cfg.outer).slice(0,riders)
-  const waiting=queue(w,walkers,shift)
-  w.crowd=[...waiting,...w.crowd.filter(v=>lanes[v.lane]&&distance(w,v)<cfg.walkOuter)].slice(0,walkers)
   const wet=monsoon(w)
+  w.cars=w.cars.filter(v=>lanes[v.lane]&&passable(v.x,v.y,v.kind,wet)&&distance(w,v)<cfg.outer).slice(0,riders)
+  const waiting=queue(w,walkers,shift)
+  w.crowd=[...waiting,...w.crowd.filter(v=>lanes[v.lane]&&passable(v.x,v.y,'foot',wet)&&distance(w,v)<cfg.walkOuter)].slice(0,walkers)
   for(const pedestrian of [false,true]) {
     const n=pedestrian?walkers:riders,actors=pedestrian?w.crowd:w.cars
     if(actors.length>=n) continue
@@ -166,7 +166,7 @@ function walkers(w:Village,wet:boolean) {
   for(const p of w.crowd) {
     if(p.queue) continue
     const l=lanes[p.lane]!,warning=w.ring>0&&distance(p,w)<cfg.bellRanges[call]!
-    let side=l.width/2+.33,speed=p.pace
+    let side=margin(l,'foot'),speed=p.pace
     if(warning) {side+=.34+call*.46; speed+=.24+call*.36;p.wait=0}
     else if(p.wait>0) { p.wait--;continue }
     else if(w.tick%180===p.id%180&&random(w)<.33) p.wait=45+Math.floor(random(w)*130)

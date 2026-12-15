@@ -41,15 +41,17 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Decision Log
 
+2026-12-16 · The walking network includes road shoulders and courtyard paths. The road and river use separate links. Each graph splits polylines at junctions and caches distances to the destination. Use the same graph for the radar, direction arrow, bus and ferry services.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
 
-No observations from playtests.
+2026-12-16 · Reading the route code showed that the previous grid search could cross fields and steer at a landmark behind a house. The northern road now ends on both sides of the khal. The sako and raised road each have a deck. Boats can pass under road traffic.
 
 ## Outcomes and retrospective
 
-`slice.region.json` feeds a deterministic region bake, a streamed building ring, passability by travel class, route finding and radar. The editor works on a private copy of the village. It moves destinations, homesteads and buildings, bends roads, adjusts opposite corners of water and zone rectangles, and undoes up to 40 edits. Export keeps the village separate from the estuary. Measured streaming budgets remain open.
+`slice.region.json` feeds a deterministic region bake, a streamed building ring, passability by travel class, route finding and radar. The editor works on a private copy of the village. It moves destinations, homesteads and buildings, bends roads, adjusts opposite corners of water and zone rectangles, and undoes up to 40 edits. Export keeps the village separate from the estuary. The map supports dragging, zoom, destination and player centering, plus transfers to an appropriate landing. The editor also moves footpaths, water lanes and moorings. Measured streaming budgets remain open.
 
 ## Unverified
 

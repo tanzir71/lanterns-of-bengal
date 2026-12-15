@@ -35,6 +35,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 01:48 Dhaka · GitHub Pages published `031d4bc`, build `97fddde`.
+
 2026-12-16 · The basket and lantern took four generations each. The final objects were split by connected shape from basket v3 and lantern v4. Both have narrow margins. The aspect differences are +14.8% and −15.5%. Keep the fitted frame ratio. These await owner approval. Low-resolution screens use the 1x sheet at up to 720 device lines. The larger pack serves the other screens.
 
 - [x] 2026-12-16 01:28 Dhaka · GitHub Pages published `d844a86`, build `e064677`.

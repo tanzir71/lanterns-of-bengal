@@ -24,7 +24,10 @@
       "bazaar",
       "school",
       "ghat",
-      "pots"
+      "pots",
+      "market", "weavers", "station", "launch", "repair", "coach", "clinic", "press", "tailor",
+      "port", "kiln", "factory", "union", "juteDepot", "freight",
+      "oldtown", "office", "books", "gardens", "arcade", "terminus"
     ],
     "to": [
       "shop",

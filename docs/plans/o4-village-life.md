@@ -41,6 +41,8 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Decision Log
 
+2026-12-16 · Build pedestrian and traffic lanes from the same junctions that the map uses. Discard transient traffic when migrating old lane indices, retaining jobs, money, owned and parked vehicles. On the water use scheduled crossings calculated from the saved clock.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
@@ -50,6 +52,8 @@ No observations from playtests.
 2026-12-16 · Source review showed traffic was confined to y=124 and people could wander across side streets. Move those routines to the authored street network and use small collision bodies only near the player.
 
 ## Outcomes and retrospective
+
+2026-12-16 · Six boat services, a once-per-day dusk bonus for ferry work, new queues, Bangla signs in either interface language and code-drawn bus, rail, market, freight and park details. The river current eases at the bank and the canal flows south.
 
 `openworld/sim/streets.ts` splits roads into directed lanes. Riders keep left, reserve junctions and slow near the school. Physics bodies follow nearby vehicles. `traffic.ts` handles shoulder paths, queues, bells and density by district. The ten residents have individual dialogue that varies with time, weather and standing. A setting shows both languages. River and cricket beds respond to place and time.
 

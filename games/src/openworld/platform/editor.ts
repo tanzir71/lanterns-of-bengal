@@ -6,8 +6,10 @@ import { labels } from '../content/strings/editor'
 import slice from '../content/world/slice.region.json'
 
 type Data=typeof slice
-const layers=['spots','homesteads','roads','zones','water','landmarks'] as const
+const layers=['spots','homesteads','roads','footpaths','waterLanes','moorings','zones','water','landmarks'] as const
 type Layer=typeof layers[number]
+type Polyline='roads'|'footpaths'|'waterLanes'
+const isLine=(layer:Layer):layer is Polyline=>layer==='roads'||layer==='footpaths'||layer==='waterLanes'
 type XY=[number,number]
 const pair=(a:(number|string)[],i=0):XY=>[Number(a[i]),Number(a[i+1])]
 const rect=(x:number,y:number,w:number,h:number,color:string)=>
@@ -20,7 +22,8 @@ const line=(road:number[][],color:string,width:number)=>
 
 function handles(data:Data,layer:Layer,index:number):XY[] {
   if(layer==='spots') {const {x,y}=data.spots[index]!;return [[x,y]]}
-  if(layer==='roads') return data.roads[index]!.map(p=>pair(p))
+  if(isLine(layer)) return data[layer][index]!.map(p=>pair(p))
+  if(layer==='moorings') return [pair(data.moorings[index]!,1)]
   const a=data[layer][index]!
   if(layer==='zones') return [pair(a,1),pair(a,3)]
   if(layer==='water') return [pair(a),pair(a,2)]
@@ -28,8 +31,20 @@ function handles(data:Data,layer:Layer,index:number):XY[] {
 }
 function adjust(data:Data,layer:Layer,index:number,handle:number,x:number,y:number) {
   if(layer==='spots') {Object.assign(data.spots[index]!,{x,y});return}
-  if(layer==='roads') {
-    const road=data.roads[index]!,point=road[handle]!
+  if(layer==='moorings') {
+    const row=data.moorings[index]!,[ox,oy]=pair(row,1)
+    row[1]=x;row[2]=y
+    for(const lane of data.waterLanes) for(const point of lane)
+      if(point[0]===ox&&point[1]===oy) {point[0]=x;point[1]=y}
+    return
+  }
+  if(isLine(layer)) {
+    const road=data[layer][index]!,point=road[handle]!
+    if(layer==='waterLanes') {
+      for(const row of data.moorings) if(row[1]===point[0]&&row[2]===point[1]) {row[1]=x;row[2]=y}
+      for(const p of data.waterLanes.flat()) if(p!==point&&p[0]===point[0]&&p[1]===point[1]) {p[0]=x;p[1]=y}
+      point[0]=x;point[1]=y;return
+    }
     // Move adjacent endpoints on their shared axis to preserve orthogonal strips.
     for(const other of [road[handle-1],road[handle+1]]) if(other) {
       if(other[0]===point[0]) other[0]=x
@@ -56,6 +71,9 @@ function ground(d:Data) {
   const [x=0,y=0,b=0,c=0]=d.island
   svg+=rect(x,y,b-x,c-y,'#d2b77c')
   for(const r of d.roads) svg+=line(r,'#d6bd86',4)
+  for(const r of d.footpaths) svg+=line(r,'#f5ebb0',1.8)
+  for(const r of d.waterLanes) svg+=line(r,'#90e7ed',1.8)
+  for(const r of d.moorings) svg+=circle(pair(r,1),3.4,'#76effe')
   for(const [x=0,y=0] of d.homesteads) svg+=rect(x-9,y-6,18,12,'#9b5b42')+rect(x-5,y-4,10,8,'#e3bc87')
   for(const [x=0,y=0,w=0,h=0] of d.landmarks) svg+=rect(x-w/2,y-h/2,w,h,'#374c52')
   for(const p of d.spots) svg+=circle([p.x,p.y],4,'#f8ebbe')
@@ -79,14 +97,16 @@ export function mapEditor(h:HUD) {
     const select=el('div',body)
     const row=el('div',body,'','row')
     const bend=button(row,t(labels.bend),()=>{
-      const road=draft.roads[index]!
+      if(!isLine(layer)) return
+      const road=draft[layer][index]!
       const [x,y]=pair(road[0]!),[bx,by]=pair(road[1]!)
       if(Math.hypot(bx-x,by-y)<6) return
       remember()
       // A pair of additional corners keeps both ends of a road fixed.
       const mx=Math.round((x+bx)/2),my=Math.round((y+by)/2)
       const ox=y===by?0:x+12>576?-12:12,oy=x===bx?0:y+12>448?-12:12
-      road.splice(1,0,[mx,my],[mx+ox,my+oy],[bx+ox,by+oy])
+      if(layer==='waterLanes') road.splice(1,0,[mx,my])
+      else road.splice(1,0,[mx,my],[mx+ox,my+oy],[bx+ox,by+oy])
       render()
     })
     const undo=button(row,t(labels.undo),()=>{draft=history.pop()??draft;refresh()})
@@ -98,17 +118,18 @@ export function mapEditor(h:HUD) {
         const [x,y]=pts[0]!,[u,v]=pts[1]!
         html+=rect(x,y,u-x,v-y,'#ffd45255')
       }
-      if(layer==='roads') html+=line(draft.roads[index]!,'#ffce57',5)
+      if(isLine(layer)) html+=line(draft[layer][index]!,'#ffce57',5)
       svg.innerHTML=html+pts.map(p=>circle(p,7,'#ffce57')).join('')
       undo.disabled=!history.length
-      bend.hidden=layer!=='roads'
-      save.disabled=draft.roads.some(road=>road.some((p,i)=>i>0&&p[0]===road[i-1]![0]&&p[1]===road[i-1]![1]))
+      bend.hidden=!isLine(layer)
+      save.disabled=[...draft.roads,...draft.footpaths,...draft.waterLanes].some(road=>road.some((p,i)=>i>0&&p[0]===road[i-1]![0]&&p[1]===road[i-1]![1]))
       status.textContent=save.disabled?t(labels.issue):pts.map(p=>p.join(', ')).join('  ·  ')+
         (layer==='water'||layer==='zones'?'   '+t(labels.corner):'')
     }
     function refresh() {
       select.replaceChildren()
       const items=draft[layer].map((_,i)=>layer==='spots'?t(draft.spots[i]!.name):
+        layer==='moorings'?t(draft.spots.find(s=>s.id===draft.moorings[i]![0])!.name):
         layer==='zones'?String(draft.zones[i]![0]):t(labels[layer])+' '+(i+1))
       options(select,t(labels.element),items,index,i=>{index=i;render()})
       render()

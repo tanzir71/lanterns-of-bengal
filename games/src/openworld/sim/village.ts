@@ -1,8 +1,10 @@
 import { approach, clamp, distance, type Command } from '../../engine/core/game'
-import { advance, carry, complaint, enter, leave, location, nearest, open, parked, resetGuide, sleep, traffic } from './life'
+import { advance, carry, complaint, enter, leave, location, nearest, open, parked, resetGuide, sleep, tide, traffic } from './life'
 import { response } from './community'
 import { PhysicsPort } from './physics/port'
-import { boatKind, passable, spot, zone } from './region'
+import { boatKind, flow, passable, spot, zone } from './region'
+import { consume, conductorAction } from './transit'
+import transit from '../content/world/transit.json'
 import lore from '../content/world/night.json'
 import { answerCall, extraStep, monsoon, weather } from './extras'
 import { day, emit, night, type Village } from './state'
@@ -45,22 +47,25 @@ function drive(w:Village,c:Command,physics:PhysicsPort) {
       mag*=Math.max(.3,Math.cos(turn))
     }
   }
-  const target=mag*speed*mass*(foot?1:1-w.wear*.002)
+  const battery=w.kind==='easybike'&&w.extras.charge===0?transit.reserveSpeed:1
+  const target=mag*speed*mass*battery*(foot?1:1-w.wear*.002)
   const prev=w.speed
   w.speed=approach(w.speed,target,(w.speed>target?data.brake:data.accel*mass)/60)
   if(w.job&&prev-w.speed>.075&&prev>2) w.job.mood=Math.max(0,w.job.mood-.12)
   const traction=data.grip*(weather(w)>1?.29:.42)
   w.vx+=(Math.sin(w.heading)*w.speed-w.vx)*traction
   w.vy+=(Math.cos(w.heading)*w.speed-w.vy)*traction
-  const current=boat?.6*clamp((100-w.y)/14,0,1):0
-  const next=physics.move(w,{x:w.vx+current,y:w.vy},data.radius,w.cars)
+  const current=boat?flow(w.x,w.y):{x:0,y:0}
+  const next=physics.move(w,{x:w.vx+current.x,y:w.vy+current.y},data.radius,boat?[]:w.cars)
   let bump=next.bump
   const wet=monsoon(w)
   if(passable(next.x,w.y,w.kind,wet)) w.x=next.x
   else {bump=true; w.vx=0}
   if(passable(w.x,next.y,w.kind,wet)&&!(w.extras.bamboo>0&&Math.abs(w.x-150)<7&&Math.abs(next.y-302)<.55)) w.y=next.y
   else {bump=true; w.vy=0}
-  w.walk+=Math.hypot(w.x-w.oldX,w.y-w.oldY)
+  const metres=Math.hypot(w.x-w.oldX,w.y-w.oldY)
+  w.walk+=metres
+  consume(w,metres)
   if(w.bump>0) w.bump--
   const pedestrian=!foot&&!boat&&w.speed>1.25&&w.crowd.find(p=>distance(p,w)<.85)
   if((bump||pedestrian)&&!w.bump&&w.speed>.85) {
@@ -142,11 +147,13 @@ export function storyAction(w:Village,id:string) {
 }
 export function step(w:Village,c:Command,physics:PhysicsPort) {
   w.tick++;w.seconds+=1/60
+  tide(w)
   w.oldX=w.x;w.oldY=w.y
   if(w.swing>0) w.swing--
   if(c.use&&!w.prev.use) ride(w)
   if(c.act&&!w.prev.act&&!answerCall(w)) {
-    if(night(w)&&w.ghosts.some(s=>!s.gone&&distance(w,s)<3)) swing(w)
+    if(conductorAction(w)) emit(w,'interact')
+    else if(night(w)&&w.ghosts.some(s=>!s.gone&&distance(w,s)<3)) swing(w)
     else if(nearest(w)||parked(w)||boatKind(w.kind)||w.extras.trip) emit(w,'interact')
     else if(night(w)) swing(w)
     else if(w.kind!=='foot') leave(w)

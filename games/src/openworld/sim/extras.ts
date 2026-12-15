@@ -1,17 +1,19 @@
-import { clamp, distance, random, type Point } from '../../engine/core/game'
+import { distance, random, type Point } from '../../engine/core/game'
 import settings from '../content/islands.json'
 import lore from '../content/world/night.json'
 import prices from '../content/economy.json'
-import { boatKind, route as navigate, spot, zone } from './region'
+import { boatKind, spot, zone } from './region'
+import transit from '../content/world/transit.json'
+import { conduct, conductorAction, onBeat } from './transit'
 import type { Village,Vehicle } from './state'
 
 export type Goods=keyof typeof settings.goods
 export type Contract='courier'|'conductor'|'driver'|'launch'|'civic'|'return'|'rush'
-type Run={kind:Contract,route:string[],pay:number,started:number,group:number,vehicle:Vehicle,passengers:number,via?:Point[]}
+type Run={kind:Contract,route:string[],pay:number,started:number,group:number,vehicle:Vehicle,passengers:number,via?:Point[],called?:boolean,boarded?:number}
 export function additions() {
   return {
     goods:{rice:0,mango:0,jute:0,catch:0},wallet:0,sent:0,home:0,coat:0,bell:0,hood:0,radio:true,station:0,
-    speech:true,bilingual:false,teaDebt:0,caseZone:'',
+    lastFerry:-1,lastFlood:false,charge:100,speech:true,bilingual:false,teaDebt:0,caseZone:'',
     standingFloor:{majhi:0,middle:0,pal:0,bazaar:0},
     respondent:null as {x:number,y:number,goalX:number,goalY:number}|null,
     favour:[0,0,0],tokens:[] as string[],returns:[] as string[],trip:null as Run|null,
@@ -48,7 +50,7 @@ export function trade(w:Village,k:Goods,place:string,sell:boolean) {
 export function cast(w:Village,ignore=false) {
   if(!boatKind(w.kind)||w.extras.catchAt>0) return
   if(ban(w)&&!ignore) {w.extras.banChoice=calendar(w);signal(w,'release');return}
-  if(ban(w)) {w.trouble=2;w.fine=Math.min(200,w.fine+75)}
+  if(ban(w)) {w.trouble=Math.max(2,w.trouble);w.fine=Math.min(200,w.fine+75)}
   w.extras.catchAt=w.tick+120+Math.floor(random(w)*150)
   signal(w,'cast')
 }
@@ -60,9 +62,27 @@ export function contract(w:Village,kind:Contract,route:string[],pay:number,group
 }
 export function completeStop(w:Village) {
   const e=w.extras,j=e.trip
-  if(!j || !j.route.length || distance(w,spot(j.route[0]!))>(j.kind==='launch'?8:5)) return false
+  if(!j||!j.route.length) return false
+  if(j.kind==='conductor') {
+    const action=conductorAction(w)
+    if(!action) return false
+    if(action==='callStop') {
+      j.called=true
+      if(w.speed>0) j.pay+=transit.callBonus
+      signal(w,'stopCalled');signal(w,'save');return true
+    }
+    if(action==='tickets') {
+      j.boarded=w.tick
+      const n=1+Math.floor(random(w)*5)
+      j.passengers+=n;signal(w,'faresTaken',n);signal(w,'save');return true
+    }
+    if(onBeat(w)) {j.pay+=transit.beatBonus;signal(w,'double')}
+    else signal(w,'bell')
+    delete j.boarded;delete j.called
+  }
+  if(distance(w,spot(j.route[0]!))>(j.kind==='launch'?8:5)) return false
   if(w.kind!==j.vehicle && ['driver','launch','courier'].includes(j.kind)) {signal(w,'vehicle');return false}
-  if(['driver','conductor','launch'].includes(j.kind)) {
+  if(['driver','launch'].includes(j.kind)) {
     j.passengers+=1+Math.floor(random(w)*5)
     signal(w,'bell')
   }
@@ -129,20 +149,10 @@ export function extraStep(w:Village) {
   if(e.catchAt>0&&w.tick>=e.catchAt) {
     e.catchAt=-1
     if(boatKind(w.kind)&&w.speed<.85) {
-      e.goods.catch=clamp(e.goods.catch+1,0,12);signal(w,'caught')
+      if(Object.values(e.goods).reduce((sum,n)=>sum+n,0)>=12) signal(w,'full')
+      else {e.goods.catch++;signal(w,'caught')}
     } else signal(w,'escaped')
   }
-  if(e.trip?.kind==='conductor') {
-    const target=spot(e.trip.route[0]!)
-    const via=e.trip.via??=navigate(w,target,'bus',monsoon(w))
-    while(via.length&&distance(w,via[0]!)<.32) via.shift()
-    const next=via[0]??target
-    const d=distance(w,next)
-    w.speed=distance(w,target)>4.4?Math.min(13,60*d):0
-    if(w.speed>0) {
-      w.heading=Math.atan2(next.x-w.x,next.y-w.y)
-      w.x+=(next.x-w.x)*w.speed/(60*d);w.y+=(next.y-w.y)*w.speed/(60*d)
-    }
-  }
+  if(e.trip?.kind==='conductor') conduct(w,monsoon(w))
   folklore(w)
 }

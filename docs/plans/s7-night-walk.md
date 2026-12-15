@@ -33,6 +33,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 01:48 Dhaka · GitHub Pages published `031d4bc`, build `97fddde`.
+
 2026-12-16 · Campaign fireflies persist across walks and return to the title. Imported saves gain the jars from each already-completed jar goal. Reduced motion leaves them still.
 
 - [x] 2026-12-16 01:28 Dhaka · GitHub Pages published `d844a86`, build `e064677`.

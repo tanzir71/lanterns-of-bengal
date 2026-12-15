@@ -1,13 +1,48 @@
 {
-  "sourceHash": "97fddde693ece280d421b6bc7fcf6fbfa26ae31038e3fb7428ee9bce0fa7a368",
-  "short": "97fddde",
-  "builtAt": "2026-12-15T19:47:36.356Z",
-  "builtOnTopOf": "d844a8646a59c4098f5f05db94e2ee13ea64a8a0",
+  "sourceHash": "28a747854039fbb33a9416568967f6531d0b540e987bf5b24bf81ff9362e94d6",
+  "short": "28a7478",
+  "builtAt": "2026-12-15T20:05:15.866Z",
+  "builtOnTopOf": "031d4bc3b26b705dac5e44f2b38d84ecb9c8b510",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O2",
+      "title": "Three ways through the delta",
+      "try": "Drag the map east to the city. Zoom in, tap a stop or choose it from the list, and use Find me to get back. Your route changes when you board a boat or get out to walk.",
+      "open": "openworld/?scene=map",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O5",
+      "title": "A bundle of saris",
+      "try": "Collect a delivery from Weavers’ Lane. Drop it with the tailors, then take a return job to the town market.",
+      "open": "openworld/?scene=weavers",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O5",
+      "title": "A battery rickshaw to the station",
+      "try": "From the town market, follow the route north. Stop to recharge at a lightning sign, or call for a battery on the phone. Charging costs time only.",
+      "open": "openworld/?scene=battery",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O4",
+      "title": "On the town bus",
+      "try": "Choose a direction at Lonthonganj bus yard. As conductor, call the stop on approach, collect fares when the bus stops and signal on the star for an extra tip.",
+      "open": "openworld/?scene=coach",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O4",
+      "title": "Last ferry before dark",
+      "try": "Take the last daylight fare to the char. Follow the floats and look for the other boats on the river. The ferry bonus is available once per day.",
+      "open": "openworld/?scene=ferry",
+      "date": "2026-12-16"
+    },
     {
       "id": "O6",
       "title": "The evening radio",

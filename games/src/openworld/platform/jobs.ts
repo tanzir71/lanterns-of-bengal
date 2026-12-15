@@ -110,7 +110,7 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
         if(!gigs[type].from.includes(id)||(!open(w,id)&&type!=='load')) continue
         const o=offer(w,type,id)
         const required=type==='fare'?'rickshaw':type==='ferry'?'nouka':type==='load'?'foot':''
-        const b=button(p,text(type)+' → '+text(o.to)+'  '+price(o.pay),type==='fare'?()=>payFare(id):done(()=>start(w,type,id)),'primary')
+        const b=button(p,text(o.dusk?'lastFerry':type)+' → '+text(o.to)+'  '+price(o.pay),type==='fare'?()=>payFare(id):done(()=>start(w,type,id)),'primary')
         if(required&&w.kind!==required&&!(type==='fare'&&['easybike','cng'].includes(w.kind))) {
           b.textContent+=' · '+text(required)
           b.disabled=true

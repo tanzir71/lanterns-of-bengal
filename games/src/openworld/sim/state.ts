@@ -2,7 +2,7 @@ import { idle, type Signal, type Point } from '../../engine/core/game'
 import baseVehicles from '../content/vehicles.json'
 import baseEconomy from '../content/economy.json'
 import islands from '../content/islands.json'
-import { additions } from './extras'
+import { additions, monsoon } from './extras'
 import gigs from '../content/gigs/templates.json'
 import { region, spot, zone } from './region'
 export { vehicles, economy, gigs }
@@ -40,7 +40,7 @@ export function create(seed=17,yard=false,stress=false) {
     trouble:0,fine:0,complaint:0,wear:0,bump:0,bell:0,ring:0,beeps:0,energy:3,oil:100,immune:0,swing:0,
     stage:0,ferries:0,letterDay:0,guide:{x:121,y:183,step:0},tip:0,waypoint:'ghat',jobs:0,
     assists:{slow:false,bright:false,moreTime:false,steer:false},
-    cars:[] as RoadUser[],crowd:[] as RoadUser[],ghosts:[] as Ghost[],lastZone:'',lastPart:-1,walk:0,
+    streetVersion:2,cars:[] as RoadUser[],crowd:[] as RoadUser[],ghosts:[] as Ghost[],lastZone:'',lastPart:-1,walk:0,
   }
 }
 export type Village=ReturnType<typeof create>
@@ -60,11 +60,14 @@ export function migrate(data:unknown,v:number):Village {
   const out={...base,...w}
   out.vehicles={...vehicles,...w.vehicles};out.expiry={...base.expiry,...w.expiry}
   out.extras={...base.extras,...w.extras}
+  if(w.extras?.lastFlood===undefined) out.extras.lastFlood=!monsoon(out)
   if(v===1) {out.assists={...base.assists,...w.assists};out.tip=w.stage*.02}
   if(![out.parked,out.cars,out.crowd,out.ghosts].every(Array.isArray)||!out.standing||!out.expiry||
       !out.assists||!out.vehicles||!out.guide||out.job&&!Object.hasOwn(gigs,out.job.type)) throw Error('save')
-  // Older saves carry free-roaming actors without a street assignment.
-  if([...out.cars,...out.crowd].some(r=>!Number.isInteger(r.lane))) {
+  // Rebuild transient traffic when the authored junctions change lane IDs.
+  if(w.streetVersion!==base.streetVersion||[...out.cars,...out.crowd].some(r=>!Number.isInteger(r.lane))) {
+    out.streetVersion=base.streetVersion
+    if(out.extras.trip) delete out.extras.trip.via
     out.cars=[];out.crowd=[];out.lastZone=''
   }
   return out

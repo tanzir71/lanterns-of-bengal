@@ -1,7 +1,7 @@
 import { block, effects, ellipse, ink, line, shape } from '../../engine/render/brush'
 import { transport } from '../../engine/render/street'
 import type { Painter } from '../../engine/render/batch'
-export function signboards(spots:{id:string,name:{en:string,bn:string}}[],lang:'en'|'bn') {
+export function signboards(spots:{id:string,name:{en:string,bn:string}}[]) {
   const boards:Record<string,Painter>={}
   for(const {id,name} of spots) {
     if(['river','bridge','banyan','beel','field','flood','grove','lane','pond','char'].includes(id)) continue
@@ -13,8 +13,8 @@ export function signboards(spots:{id:string,name:{en:string,bn:string}}[],lang:'
       c.fillStyle='#fff2ce'
       c.textAlign='center'
       c.textBaseline='middle'
-      c.font=lang==='bn'?'17px "Hind Siliguri", sans-serif':'14px "Intel One Mono",monospace'
-      c.fillText(name[lang],64,13.7,117)
+      c.font='700 17px "Baloo Da 2",sans-serif'
+      c.fillText(name.bn,64,13.7,117)
     }
   }
   return boards

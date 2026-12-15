@@ -1,0 +1,26 @@
+{
+  "fareDistricts": [
+    ["market","weavers","station","launch","repair","coach","clinic","press","tailor"],
+    ["port","kiln","factory","union","juteDepot","freight"],
+    ["oldtown","office","books","gardens","arcade","terminus"]
+  ],
+  "chargers":["garage","market","coach","station","repair","oldtown","office","terminus"],
+  "rangeMetres":1800,"chargeMinutes":25,"roadsideMinutes":55,"reserveSpeed":0.31,"warnAt":20,
+  "firstBus":300,"lastBus":1350,"headway":30,"busyHeadway":15,
+  "callRange":48,"callBonus":3,"beatBonus":2,"beatTicks":90,"tolerance":12,
+  "cruise":13,"dwell":4.25,"brake":3.1,"acceleration":2.6,
+  "duskStart":1080,"duskEnd":1170,"duskPay":12,
+  "riverServices":[
+    {"from":"ghat","to":"char","kind":"nouka","speed":1.65,"rest":17,"start":300,"end":1170,"offset":0,"side":1.75},
+    {"from":"ghat","to":"char","kind":"nouka","speed":1.65,"rest":17,"start":345,"end":1170,"offset":64,"side":1.75},
+    {"from":"ghat","to":"launch","kind":"engineboat","speed":4.9,"rest":20,"start":335,"end":1230,"offset":12,"side":3.8},
+    {"from":"launch","to":"port","kind":"launch","speed":5.5,"rest":22,"start":300,"end":1300,"offset":28,"side":3.2},
+    {"from":"port","to":"launchcity","kind":"launch","speed":5.8,"rest":30,"start":330,"end":1300,"offset":0,"side":3.2},
+    {"from":"ghat","to":"flood","kind":"nouka","speed":1.6,"rest":25,"start":300,"end":1140,"offset":160,"side":1.3}
+  ],
+  "cargo":[
+    ["weavers","tailor","sari",38],["tailor","market","sari",41],["press","clinic","paper",50],
+    ["juteDepot","port","jute",67],["kiln","freight","bricks",63],["factory","union","paper",57],
+    ["books","terminus","paper",64],["arcade","office","sari",55],["launchcity","books","parcel",62]
+  ]
+}

@@ -1,9 +1,11 @@
 import { button, el, options, t, toggle, type HUD } from '../../engine/platform/hud'
 import { ui } from '../../engine/platform/words'
 import cfg from '../content/islands.json'
+import transit from '../content/world/transit.json'
+import { busRoute, chargeTime, departure, recharge } from '../sim/transit'
 import { stations } from '../content/radio'
 import { ban, cast, contract, festival, marketDay, monsoon, quote, rush, season, trade, transfer, weather, type Goods } from '../sim/extras'
-import { enter, garage, has, location, spend } from '../sim/life'
+import { enter, garage, has, location, special, spend, tide } from '../sim/life'
 import { boatKind, spot } from '../sim/region'
 import { day, economy, night, type Vehicle, type Village } from '../sim/state'
 import { text } from './map'
@@ -29,6 +31,13 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
       }
     })
   }
+  function charging(p:HTMLElement) {
+    const w=get()
+    if(w.kind!=='easybike') return
+    const minutes=chargeTime(w),local=minutes===transit.chargeMinutes
+    button(p,text(local?'charge':'roadCharge')+' · '+Math.ceil(w.extras.charge)+'% · '+
+      minutes+' '+text('minutes'),finish(()=>recharge(w))).disabled=w.speed>.5||w.extras.charge>=100
+  }
   function phone() {
     const w=get(),e=w.extras
     h.modal(text('phone'),p=>{
@@ -36,6 +45,7 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
       if(e.radio) el('div',p,text('broadcast')+' · '+text(marketDay(w)?'news':'regular'),'story-card')
       button(p,text('wallet')+' · '+money(e.wallet),wallet,'primary')
       button(p,text('civic'),civic)
+      charging(p)
       if(e.trip) {
         el('div',p,text(e.trip.kind)+' · '+e.trip.route.map(text).join(' → '))
         button(p,text('abandon'),finish(()=>{e.trip=null}))
@@ -81,6 +91,15 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
   }
   function services(p:HTMLElement,id:string) {
     const w=get(),e=w.extras,free=!w.job&&!e.trip
+    charging(p)
+    if(free&&!boatKind(w.kind)) {
+      const cargo=transit.cargo.find(a=>a[0]===id)
+      if(cargo) {
+        const [,to,payload,n]=cargo as [string,string,string,number]
+        button(p,text(payload)+' → '+text(to)+' · '+money(Math.round(n*(night(w)?economy.premium:1))),
+          finish(()=>special(w,id,to,payload,n)))
+      }
+    }
     if(id==='home') {
       if(e.home<3) {
         const cost=(e.home+1)*100
@@ -111,9 +130,9 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
         if(spend(w,40)) {location(w,spot(to));w.seconds+=120;w.waypoint=to}
       }))
     }
-    if(w.kind==='foot'&&['garage','repair','market','capital','port','launch','flood'].includes(id)) {
+    if(w.kind==='foot'&&['garage','repair','market','coach','capital','oldtown','port','launch','flood'].includes(id)) {
       const list:Vehicle[]=id==='port'||id==='launch'?['engineboat']:id==='flood'?monsoon(w)?['nouka']:[]
-        :id==='garage'||id==='market'?['easybike']:['cng','motorbike']
+        :['garage','market','coach','oldtown'].includes(id)?['easybike']:['cng','motorbike']
       for(const k of list) {
         button(p,text(k)+' · '+(has(w,k)?text('enter'):text('rent')+' '+money(economy.rent[k])),finish(()=>garage(w,k,false)))
         if(!w.owned.includes(k)) button(p,text('buy')+' · '+text(k)+' '+money(economy.buy[k]),finish(()=>garage(w,k,true)))
@@ -124,11 +143,25 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
       for(const [title,key,total] of [['paint','coat',cfg.paint.length],['hood','hood',3],['tuneBell','bell',3]] as const)
         button(row,text(title)+' ৳10',finish(()=>{if(spend(w,10))e[key]=(e[key]+1)%total}))
     }
-    if(free&&w.kind==='foot'&&['bus','terminus'].includes(id)) {
-      const path=(id==='bus'?[...cfg.stops]:[...cfg.stops].reverse()).slice(1)
-      for(const k of ['driver','conductor'] as const) button(p,text(k==='driver'?'busRide':k),finish(()=>{
-        w.expiry.bus=day(w);if(enter(w,'bus',spot(id))) contract(w,k,path,k==='driver'?145:87)
-      }))
+    if(free&&w.kind==='foot'&&['bus','coach','terminus'].includes(id)) {
+      const at=departure(w)
+      el('strong',p,text('nextBus')+' · '+String(Math.floor(at/60)%24).padStart(2,'0')+':'+String(at%60).padStart(2,'0'))
+      for(const west of [false,true]) {
+        const path=busRoute(cfg.stops,id,west)
+        if(!path.length) continue
+        el('div',p,[id,...path].map(text).join(' → '),'story-card')
+        const row=el('div',p,'','row')
+        for(const k of ['driver','conductor'] as const) {
+          const pay=Math.round((k==='driver'?145:87)*path.length/(cfg.stops.length-1))
+          button(row,text(k==='driver'?'busRide':k)+' · '+money(pay),finish(()=>{
+            if(e.impounded) return
+            w.seconds+=at-w.seconds%1440
+            w.expiry.bus=day(w)
+            if(enter(w,'bus',spot(id))) contract(w,k,path,pay)
+          })).disabled=e.impounded
+        }
+      }
+      el('small',p,text('conductorHint'))
     }
     if(free&&w.kind==='foot'&&cfg.boatStops.includes(id)) button(p,text('launchRide'),finish(()=>{
       const stops=(id==='launchcity'?[...cfg.boatStops].reverse():[...cfg.boatStops]).filter(k=>k!==id)
@@ -146,7 +179,7 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
     const e=get().extras
     for(const k of ['season','weather'] as const) {
       const labels=k==='season'?cfg.seasons:cfg.weather
-      options(p,text(k),[t(ui.auto),...labels.map(text)],e[k]+1,i=>{e[k]=i-1;save()})
+      options(p,text(k),[t(ui.auto),...labels.map(text)],e[k]+1,i=>{e[k]=i-1;tide(get());save()})
     }
   }
   return {phone,services,climate}

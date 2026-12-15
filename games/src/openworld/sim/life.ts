@@ -1,6 +1,8 @@
 import { clamp, distance, random, type Point } from '../../engine/core/game'
 import { day, economy, emit, gigs, hour, night, para, type Village, type Vehicle, type Work } from './state'
-import { boatKind,passable,region,solid,spot } from './region'
+import { boatKind,flooding,moorings,passable,region,solid,spot } from './region'
+import { lastFerry } from './boats'
+import transit from '../content/world/transit.json'
 import { monsoon, weather } from './extras'
 import { incident, reputation } from './community'
 
@@ -14,6 +16,26 @@ export const open=(w:Village,id:string)=>!['garage','clerk','school','shop','baz
 export function location(w:Village,p:Point) {
   w.x=w.oldX=p.x;w.y=w.oldY=p.y
   w.vx=w.vy=w.speed=0
+}
+// A season can change during a walk, or while the player is in the settings
+// panel. Move only stranded actors. Boats stay in water and keep their cargo.
+export function tide(w:Village) {
+  const wet=monsoon(w)
+  if(wet===w.extras.lastFlood) return
+  w.extras.lastFlood=wet
+  function safe(p:Point,kind:Vehicle) {
+    if(!flooding(p.x,p.y)||passable(p.x,p.y,kind,wet)) return
+    const bank=boatKind(kind)?[{x:320,y:p.y}]:
+      [{x:p.x,y:266},{x:p.x,y:328},{x:286,y:p.y},{x:236,y:p.y},{x:382,y:p.y},{x:200,y:p.y}]
+    return bank.filter(b=>passable(b.x,b.y,kind,wet)&&!solid(b.x,b.y,w.vehicles[kind].radius))
+      .sort((a,b)=>distance(p,a)-distance(p,b))[0]
+  }
+  for(const p of w.parked) {
+    const bank=safe(p,p.kind)
+    if(bank) Object.assign(p,bank)
+  }
+  const bank=safe(w,w.kind)
+  if(bank) {location(w,bank);emit(w,'bankChange');emit(w,'save')}
 }
 export function enter(w:Village,k:Vehicle,p:Point) {
   if(!has(w,k)) return false
@@ -48,7 +70,7 @@ export function garage(w:Village,k:Vehicle,buy:boolean) {
     if(buy) w.owned.push(k)
     else w.expiry[k]=day(w)
   }
-  const p=boatKind(k)?w.y>260?{x:290,y:276}:w.y<90?{x:225,y:62}:{x:w.x,y:98}:{x:w.x,y:w.y}
+  const p=boatKind(k)?moorings.reduce((a,b)=>distance(a,w)<distance(b,w)?a:b):w
   enter(w,k,p)
   emit(w,'save')
   return true
@@ -60,14 +82,17 @@ export function destination(w:Village,type:Work,from:string) {
   if(type==='ferry') return from==='char'?'ghat':'char'
   if(type==='load') return gigs.load.to[gigs.load.from.indexOf(from)]??'shed'
   if(type==='delivery'&&from==='fish') return 'pond'
-  const targets=gigs[type].to.filter(id=>id!==from)
+  const district=type==='fare'?transit.fareDistricts.find(ids=>ids.includes(from)):undefined
+  const targets=(district??gigs[type].to).filter(id=>id!==from)
   return targets[(w.jobs+Math.floor(w.seconds/240))%targets.length]!
 }
 export function offer(w:Village,type:Work,from:string) {
   const to=destination(w,type,from)
   const people=type==='ferry'?2+w.jobs%3:1
   const base=economy.pay[type]*people
-  return {to,people,pay:Math.round(base*(night(w)?economy.premium:1))}
+  const extra=type==='fare'?Math.floor(distance(spot(from),spot(to))/100)*3:0
+  const dusk=type==='ferry'&&lastFerry(w)
+  return {to,people,dusk,pay:Math.round((base+extra)*(night(w)?economy.premium:1))+(dusk?transit.duskPay:0)}
 }
 export function start(w:Village,type:Work,from:string,price?:number) {
   if(w.job || w.extras.trip || !gigs[type].from.includes(from) || !open(w,from)&&type!=='load') return false
@@ -75,6 +100,7 @@ export function start(w:Village,type:Work,from:string,price?:number) {
       (type==='ferry'&&w.kind!=='nouka')||(type==='delivery'&&w.kind==='nouka')) { emit(w,'vehicle'); return false }
   const o=offer(w,type,from), choices=gigs[type].payload
   const payload=from==='fish'?'fish':from==='pots'?'pots':choices[Math.floor(random(w)*choices.length)]!
+  if(o.dusk) w.extras.lastFerry=Math.floor(w.seconds/1440)
   w.job={type,from,to:o.to,pay:price??o.pay,payload,started:w.tick,mood:100,count:o.people,spoiled:false}
   w.waypoint=o.to
   emit(w,'accepted')

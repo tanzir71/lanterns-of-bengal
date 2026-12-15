@@ -19,6 +19,8 @@ Disable the entry point for monsoon, remove its data and keep unknown save field
 
 ## Progress and unverified work
 
+2026-12-16 · The khal connects to the eastern field basin during monsoon. A seasonal boat runs to the field landing. At season changes, return stranded actors to reachable ground or the canal, preserving cargo. The deck, water and raised strip remain distinct in the map and the scene.
+
 2026-12-15 23:53 Dhaka · Implemented in development build `3f82583`. The owner waived testing and playtesting. Acceptance remains unverified.
 
 The calendar cycles through three seasons. Monsoon opens two field basins and a raised crossing. The field landing at ?scene=flood offers a boat.

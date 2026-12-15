@@ -80,6 +80,7 @@
   "stops": [
     "bus",
     "market",
+    "coach",
     "station",
     "port",
     "factory",

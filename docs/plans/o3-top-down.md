@@ -33,6 +33,8 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 01:48 Dhaka · GitHub Pages published `031d4bc`, build `97fddde`.
+
 2026-12-16 · Six roof materials await the owner's review. Houses and shop fronts draw side walls, windows and shutters on the visible faces. The renderer samples the packed WebP pages at native density, including the two smaller mip levels for distant surfaces.
 
 - [x] 2026-12-16 01:28 Dhaka · GitHub Pages published `d844a86`, build `e064677`.

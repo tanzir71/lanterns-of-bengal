@@ -19,6 +19,8 @@ Disable the entry point for bus, remove its data and keep unknown save fields op
 
 ## Progress and unverified work
 
+2026-12-16 · The village, town yard and central station offer scheduled departures. The motor route is shared with the radar. The conductor calls a stop within 48 m, collects the fares at rest and signals the driver. The star gives an optional tip. The phone shows the remaining stops. Test runs remain waived.
+
 2026-12-16 · The phone switches the vehicle radio between two kept instrumentals or a schedule that changes at 06:00 and 18:00. The recordings are credited in each game. Each vehicle now uses its own boarding and movement mix from the catalogued effects. Specific engine recordings and listening review remain open.
 
 2026-12-15 23:53 Dhaka · Implemented in development build `3f82583`. The owner waived testing and playtesting. Acceptance remains unverified.
