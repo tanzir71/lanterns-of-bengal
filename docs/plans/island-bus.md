@@ -19,6 +19,8 @@ Disable the entry point for bus, remove its data and keep unknown save fields op
 
 ## Progress and unverified work
 
+2026-12-16 · The phone switches the vehicle radio between two kept instrumentals or a schedule that changes at 06:00 and 18:00. The recordings are credited in each game. Each vehicle now uses its own boarding and movement mix from the catalogued effects. Specific engine recordings and listening review remain open.
+
 2026-12-15 23:53 Dhaka · Implemented in development build `3f82583`. The owner waived testing and playtesting. Acceptance remains unverified.
 
 Start at ?scene=bus. Drive between stops or collect fares as a conductor while the bus follows the route. Vehicle bells use pitch variants and the phone carries a written bulletin. A recorded broadcast and full separate vehicle sound sets are outstanding.

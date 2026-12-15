@@ -1,4 +1,8 @@
 {
+  "autoRadio":{"en":"Day and night","bn":"দিন ও রাত"},
+  "radioStation":{"en":"Vehicle radio","bn":"গাড়ির রেডিও"},
+  "mus-nw-title":{"en":"The Night Walk","bn":"রাতের পথ"},
+  "mus-nw-ch1":{"en":"Shondha","bn":"সন্ধ্যা"},
   "homeStory":{"en":"Oil in the lamp? Take the raised road tonight.","bn":"লণ্ঠনে তেল আছে তো? রাতে বাঁধের পথ ধরে যেয়ো।"},
   "oars":{"en":"Point a little upstream. The river will turn you east.","bn":"একটু উজানে মুখ রাখো। স্রোতই পুবে নিয়ে যাবে।"},
   "schoolRun":{"en":"Our kites are up past the school. Can you see them?","bn":"স্কুলের ওপরে আমাদের ঘুড়ি উড়ছে। দেখেছ?"},

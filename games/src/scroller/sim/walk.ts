@@ -191,7 +191,11 @@ export function tick(w:Walk,c:Command) {
     if(p.got || Math.abs(p.x-w.x)>36 || Math.abs(p.y-(w.y-58))>66) continue
     p.got=true
     if(p.kind==='can') w.oil=Math.min(100,w.oil+25)
-    if(p.kind==='jar') w.progress.jars.push(p.area)
+    if(p.kind==='jar') {
+      w.progress.jars.push(p.area)
+      const key=w.route.id+'/'+p.area
+      if(!w.progress.collected.includes(key)) w.progress.collected.push(key)
+    }
     if(p.kind==='memory') w.progress.memories.push(w.progress.current)
     emit(w,p.kind,p.x,p.y)
   }

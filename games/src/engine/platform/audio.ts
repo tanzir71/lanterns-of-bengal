@@ -91,12 +91,12 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
     nishi:'drifter',nishiTwo:'drifter',nishiThree:'drifter',call:'drifter',mamdo:'thief',besho:'board',brahmo:'lamp',
     hollow:'jar',dusk:'lamp',guideWait:'handle',clearMap:'lamp',spent:'handle',stolen:'thief'}
   const pitch:Record<string,number>={nishi:.68,nishiTwo:.8,nishiThree:.96,caller:.68,call:.76,aleya:1.51,bamboo:.65,besho:.65,dusk:.62}
-  function effect(event:string,rate=1) {
+  function effect(event:string,rate=1,gain=1) {
     const id='sfx-'+(aliases[event]??event)
     const sound=buffers.get(id),row=table[id]
     if(!ctx||!sound||!row||voices.size>=12) return
     const src=ctx.createBufferSource(),v=ctx.createGain()
-    src.buffer=sound;v.gain.value=row.gain
+    src.buffer=sound;v.gain.value=row.gain*gain
     src.playbackRate.value=rate*(event==='long'?.74:pitch[event]??1)
     src.connect(v).connect(['jar','paid','handle'].includes(event)?ui:world)
     voices.add(src)

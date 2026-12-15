@@ -44,6 +44,12 @@ export function cutout(portrait?:Painter) {
   }
   return result
 }
+export function cargo(stage:Stage,item:string,x:number,y:number,dir:number,scale=1) {
+  const id=item==='oil'?'can':item==='mango'?'part-sv-basket':item
+  const height=item==='mango'?22:item==='fish'?17:24
+  const width=height*(stage.sprites.atlas.aspects.get(id)??(item==='mango'?31/22:item==='fish'?2:1))
+  stage.sprites.put(id,x,y,5,width*dir*scale,height*scale,0,.07*dir)
+}
 export function carrier(stage:Stage,w:Walk,x:number,y:number,dir:number,scale:number,tint:number) {
   const riding=feet(w)?.tile==='boat',air=!feet(w),scarlet=w.invuln>0
   const step=w.walk/cycle.stride, stride=Math.min(1,Math.abs(w.dx)/w.feel.speed)
@@ -96,7 +102,7 @@ export function carrier(stage:Stage,w:Walk,x:number,y:number,dir:number,scale:nu
   paint('body',234,344+torso,bend)
   paint('face',243+166*bend,178+torso,bend+(w.reduce?0:cycle.headTilt*swing))
   if(w.cargo&&w.route.item!=='child')
-    stage.sprites.put(w.route.item==='oil'?'can':w.route.item,px(154),py(389+torso),5,22*dir,22,0,.09*dir)
+    cargo(stage,w.route.item,px(154),py(389+torso),dir,scale)
   const [hx,hy]=arm(false)
   paint('scarf',222+147*bend,197+torso,bend+stride*cycle.scarfDrag+(w.reduce?0:.05*swing))
   const lag=w.reduce?0:Math.sin(step-.5)*cycle.lanternLag*walk+arc*.75

@@ -1268,6 +1268,375 @@
           "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
         }
       }
+    },
+    {
+      "id": "part-sv-basket",
+      "game": "scroller",
+      "category": "part",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "A single small medium-depth round cane market basket filled with five ripe golden yellow and orange mangoes, one leaf in muted dark teal. Tight woven ochre bamboo and a dark brown braided rim, with an overall silhouette exactly seven units wide to five units high, the wicker bowl twice as wide as it is deep with three horizontal bands of cane under the fruit with a level base and no line underneath, side view. Show only the basket of fruit, no person, no arm and no lamp. Place in the central half of the frame with generous clear space all around.",
+      "file": "scroller/part/part-sv-basket-v5.png",
+      "sha256": "46847adc592088b6314723a22f5c0fdb80ade554b4f8957c814451d4bdee1f4e",
+      "sizeMetres": {
+        "length": 0.39,
+        "height": 0.275
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A single small medium-depth round cane market basket filled with five ripe golden yellow and orange mangoes, one leaf in muted dark teal. Tight woven ochre bamboo and a dark brown braided rim, with an overall silhouette exactly seven units wide to five units high, the wicker bowl twice as wide as it is deep with three horizontal bands of cane under the fruit with a level base and no line underneath, side view. Show only the basket of fruit, no person, no arm and no lamp. Place in the central half of the frame with generous clear space all around.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [
+          "anchor-sv-boy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected object in part-sv-basket-v3.png (47e04e62ca4008b6fcffe38be8950101993b4d729228cc08427d58dc600e1cc0) to discard background specks.",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "part-cutouts/part-sv-basket-v3-01.png",
+        "attempt": 5,
+        "pixels": {
+          "w": 846,
+          "h": 523,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "part-sv-lantern",
+      "game": "scroller",
+      "category": "part",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "A single small unlit Bangladeshi brass hurricane lantern, matching the lamp the boy is carrying in the reference, a broad squat stout ochre brass body, total width exactly seven tenths of its full height including the folded handle on a broad flat base, a dull cream opaque glass chimney, crossed bronze guard wires and a short flat folded loop handle, barely taller than the lid. Simple silhouette readable at 34 pixels. Draw the lamp alone, no light or glow of any sort and no figure or hand. In a square canvas the lamp occupies only the middle 45% of the canvas, with very wide pristine uniform magenta margins of #FF00FF on all four sides, completely free of any strokes, dots or marks. Do not draw a baseline.",
+      "file": "scroller/part/part-sv-lantern-v5.png",
+      "sha256": "a2ac42abf143f835f74761df55e8806b6d6dff8d38b2c744f0a1afea96538e85",
+      "sizeMetres": {
+        "length": 0.29,
+        "height": 0.425
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A single small unlit Bangladeshi brass hurricane lantern, matching the lamp the boy is carrying in the reference, a broad squat stout ochre brass body, total width exactly seven tenths of its full height including the folded handle on a broad flat base, a dull cream opaque glass chimney, crossed bronze guard wires and a short flat folded loop handle, barely taller than the lid. Simple silhouette readable at 34 pixels. Draw the lamp alone, no light or glow of any sort and no figure or hand. In a square canvas the lamp occupies only the middle 45% of the canvas, with very wide pristine uniform magenta margins of #FF00FF on all four sides, completely free of any strokes, dots or marks. Do not draw a baseline.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure magenta (#FF00FF) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no magenta anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [
+          "anchor-sv-boy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected object in part-sv-lantern-v4.png (a6e333ca06ce2c52888c2088a7274a447f5cd210b2127efedbf9c094eb6f5999) to discard background specks.",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "part-cutouts/part-sv-lantern-v4-01.png",
+        "attempt": 5,
+        "pixels": {
+          "w": 410,
+          "h": 705,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "roof-concrete",
+      "game": "openworld",
+      "category": "roof",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Close flat swatch of pale warm grey dry cement on a flat rooftop, matte clay-grey sand grains and subtle pale lime flecks, quiet smooth brushed aggregate. Gentle hand-painted texture like reference but no corrugations. Keep the value even through all four edges.",
+      "file": "openworld/roof/roof-concrete-v1.png",
+      "sha256": "f27fbbaa0bf1a03ceeb6ba15749436e181fa8555c20042a2e94b5d9a5a794bc8",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Close flat swatch of pale warm grey dry cement on a flat rooftop, matte clay-grey sand grains and subtle pale lime flecks, quiet smooth brushed aggregate. Gentle hand-painted texture like reference but no corrugations. Keep the value even through all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-d51c7ade-e008-498d-83af-b4d62614ec99.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "roof-concrete-tank",
+      "game": "openworld",
+      "category": "roof",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A uniformly weathered flat damp concrete roof surface beside a rooftop cistern in Bengal. Muted medium sage-grey with light mineral speckling and tiny muted brown and moss flecks across the surface. Only smooth concrete with no corrugations, no tanks or structures. Keep the value even through all four edges.",
+      "file": "openworld/roof/roof-concrete-tank-v1.png",
+      "sha256": "3189b3595f638b0d4cb8a8e1aecc8ad9922ae6ba8dcd957317599969e2cbaf42",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A uniformly weathered flat damp concrete roof surface beside a rooftop cistern in Bengal. Muted medium sage-grey with light mineral speckling and tiny muted brown and moss flecks across the surface. Only smooth concrete with no corrugations, no tanks or structures. Keep the value even through all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-7d6a419a-7919-4a15-abcf-629cdd63fca9.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "roof-tarpaulin",
+      "game": "openworld",
+      "category": "roof",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "The textured blue teal waterproof woven fabric of a covered market stall. Subtle soft vertical creases, broad stripes of slightly differing deep turquoise and muted peacock blue, extremely fine crossing fibres. Cloth only, no eyelets or fittings. Keep the value even through all four edges.",
+      "file": "openworld/roof/roof-tarpaulin-v1.png",
+      "sha256": "95d13aac2203c39467efd7c7242d93c24027368575b9a302b25950524f61dd82",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "The textured blue teal waterproof woven fabric of a covered market stall. Subtle soft vertical creases, broad stripes of slightly differing deep turquoise and muted peacock blue, extremely fine crossing fibres. Cloth only, no eyelets or fittings. Keep the value even through all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-89c20737-1af2-4541-a12a-05c22e3846f8.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "roof-thatch",
+      "game": "openworld",
+      "category": "roof",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A close swatch of layers of tightly bundled pale gold rice-straw roofing in a Bengal village. Fine short vertical strokes of honey ochre and a few olive tips forming staggered overlapping horizontal courses of thatch from edge to edge. Keep the value even through all four edges.",
+      "file": "openworld/roof/roof-thatch-v1.png",
+      "sha256": "29343e0ffbe409748333dc32f78c1eb08e1c026d50e15b869823f3a1bf15c9ae",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A close swatch of layers of tightly bundled pale gold rice-straw roofing in a Bengal village. Fine short vertical strokes of honey ochre and a few olive tips forming staggered overlapping horizontal courses of thatch from edge to edge. Keep the value even through all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-8160382d-d69b-4ecb-90cf-cffe7f2009ce.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "roof-tin-new",
+      "game": "openworld",
+      "category": "roof",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A continuous expanse of freshly galvanised blue silver corrugated iron roof sheeting. Soft narrow parallel vertical flutes as in the reference, with quiet alternating cool pale blue-grey and slightly darker grey bands. Keep the value even through all four edges.",
+      "file": "openworld/roof/roof-tin-new-v1.png",
+      "sha256": "902c921ff7efade00449092572294eb661d51e26e2691c81647dd481c01dd242",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A continuous expanse of freshly galvanised blue silver corrugated iron roof sheeting. Soft narrow parallel vertical flutes as in the reference, with quiet alternating cool pale blue-grey and slightly darker grey bands. Keep the value even through all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-fa0b2747-10de-49a1-ae33-d78f5f9ccc61.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "roof-tin-rusty",
+      "game": "openworld",
+      "category": "roof",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A continuous swatch of aged terracotta and reddish brown rusty corrugated sheet iron. Fine vertical fluting like the reference, small irregular patches of desaturated grey zinc peeking through the mottled red oxide. Keep the value even through all four edges.",
+      "file": "openworld/roof/roof-tin-rusty-v1.png",
+      "sha256": "71f51b8e9a1364163aada61840ea5e9d00356b94a8b3250d91bf71f7427b0966",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A continuous swatch of aged terracotta and reddish brown rusty corrugated sheet iron. Fine vertical fluting like the reference, small irregular patches of desaturated grey zinc peeking through the mottled red oxide. Keep the value even through all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-c28362db-01e7-4a0b-a0d2-3cae1b8e069f.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
     }
   ]
 }

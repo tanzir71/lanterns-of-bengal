@@ -4,10 +4,10 @@ export interface Ground { x:number, y:number, w:number, one:boolean, tile:string
 export type Difficulty = 'calm'|'story'|'dark'
 export type Progress = {
   current:number, unlocked:number, mode:Difficulty, memories:number[], wicks:Record<number,number>,
-  finished:boolean, checkpoint:number, lit:number[], jars:number[], out:boolean, lost:boolean, parcelLamp?:number,
+  finished:boolean, checkpoint:number, lit:number[], jars:number[], collected:string[], out:boolean, lost:boolean, parcelLamp?:number,
 }
 export const fresh = ():Progress => ({current:0, unlocked:0, mode:'story', memories:[], wicks:{}, finished:false,
-  checkpoint:0, lit:[], jars:[], out:false, lost:false})
+  checkpoint:0, lit:[], jars:[], collected:[], out:false, lost:false})
 export function loadProgress(data: unknown): Progress {
   const p = data as Progress
   if(!p || !Number.isInteger(p.current) || !routes[p.current] || !Number.isInteger(p.unlocked) || p.unlocked<0 ||
@@ -16,6 +16,12 @@ export function loadProgress(data: unknown): Progress {
       !Number.isInteger(p.checkpoint) || p.checkpoint<0 || p.checkpoint>=routes[p.current]!.chunks.length ||
       !p.wicks || typeof p.wicks!=='object') throw Error('walk')
   const saved={...fresh(), ...p}
+  const old=new Set(Array.isArray(p.collected)?p.collected:[])
+  saved.collected=[]
+  for(const [i,route] of routes.entries()) for(const at of route.jars) {
+    const key=route.id+'/'+at
+    if(old.has(key)||(p.wicks[i]??0)&1||(p.current===i&&p.jars.includes(at))) saved.collected.push(key)
+  }
   if(saved.parcelLamp!==undefined && (!Number.isInteger(saved.parcelLamp)||!routes[p.current]!.chunks[saved.parcelLamp]))
     delete saved.parcelLamp
   return saved

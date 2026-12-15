@@ -110,6 +110,7 @@ export class Stage {
   dispose() {
     this.observer.disconnect()
     this.sprites.atlas.map.dispose()
+    for(const map of this.sprites.atlas.pages) map.dispose()
     for (const b of [this.sprites, this.cutouts, this.pool, this.mask]) b.dispose()
     this.composite.geometry.dispose()
     this.composite.material.dispose()

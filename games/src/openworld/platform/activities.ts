@@ -1,6 +1,7 @@
 import { button, el, options, t, toggle, type HUD } from '../../engine/platform/hud'
 import { ui } from '../../engine/platform/words'
 import cfg from '../content/islands.json'
+import { stations } from '../content/radio'
 import { ban, cast, contract, festival, marketDay, monsoon, quote, rush, season, trade, transfer, weather, type Goods } from '../sim/extras'
 import { enter, garage, has, location, spend } from '../sim/life'
 import { boatKind, spot } from '../sim/region'
@@ -51,6 +52,7 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
       el('div',p,text('goods')+' · '+Object.entries(e.goods).map(([k,n])=>text(k)+' × '+n).join('  '))
       el('div',p,'✧ '+e.tokens.length+' / '+cfg.tokens.length)
       toggle(p,text('radio'),e.radio,v=>{e.radio=v;save();phone()})
+      if(e.radio) options(p,text('radioStation'),stations.map(text),e.station,i=>{e.station=i;save()})
     })
   }
   function wallet() {

@@ -18,13 +18,15 @@ import table from '../assets/audio/audio.json'
 import credits from '../assets/audio/credits.json'
 import { illustration } from './story-card'
 import { speech } from './speech'
+import { soundscape } from './sound'
 
 export async function play(scene:string) {
   const h=hud('openworld'),yard=scene==='yard'||scene==='stress',stress=scene==='stress'||params.has('stress')
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
+  const sound=soundscape(mix)
   h.credits(p=>attribution(p,credits))
   const visits=new Map([['town','market'],['haat','haat'],['port','port'],['capital','capital'],
-    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop'],['guide','home'],['landing','ghat'],['crossing','ghat'],['crossroads','bridge']])
+    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop'],['guide','home'],['landing','ghat'],['radio','bazaar'],['crossing','ghat'],['crossroads','bridge']])
   const visit=visits.get(scene)
   const sandbox=testing||yard||scene==='editor'||!!visit
   const disk=saves('lob-ow',3,migrate)
@@ -40,6 +42,12 @@ export async function play(scene:string) {
       w.seconds=595;w.owned.push('rickshaw','nouka')
       const cycle=w.parked.find(p=>p.kind==='rickshaw')!
       cycle.x=112;cycle.y=105
+    }
+    if(scene==='radio') {
+      w.owned.push('rickshaw')
+      enter(w,'rickshaw',{x:478,y:125.3})
+      w.heading=Math.PI/2
+      w.seconds=1160
     }
     if(scene==='guide') { w.stage=3;w.letterDay=0;w.seconds=1200 }
     if(scene==='crossing') {
@@ -78,8 +86,7 @@ export async function play(scene:string) {
   function react() {
     for(const event of w.events.splice(0)) {
       const k=event.kind
-      const pitch=w.kind==='motorbike'?1.35:w.kind==='bus'?.67:boatKind(w.kind)?.75:1
-      mix.effect(k,['bell','double','long'].includes(k)?pitch*(1+w.extras.bell*.14):1)
+      sound.play(w,k)
       if(k==='save') save()
       if(k==='interact'&&!testing) jobs.interact()
       if(k==='story'&&!testing) jobs.story()
@@ -93,7 +100,7 @@ export async function play(scene:string) {
   }
   const clock=run({
     game:'openworld',hz:60,canvas:h.canvas,input:h.input,
-    tick:cmd=>{step(w,cmd,physics);react()},
+    tick:cmd=>{step(w,cmd,physics);sound.movement(w);react()},
     pause:menu.pause,hidden:save,
     state:()=>({tick:w.tick,x:w.x,y:w.y,heading:w.heading,speed:w.speed,vehicle:w.kind,cash:w.cash,time:hour(w),
       job:w.job,story:w.stage,zone:zone(w.x,w.y),energy:w.energy,oil:w.oil,standing:w.standing,trouble:w.trouble}),
@@ -110,7 +117,7 @@ export async function play(scene:string) {
       talk(w)
       const dest=map.refresh()
       const at=nearest(w), boat=parked(w), dark=night(w)
-      mix.update(w.y<115||boatKind(w.kind)?'amb-river':dark?'amb-crickets':'',w.kind!=='foot'&&!w.extras.radio?'':dark?'mus-ow-night':'mus-ow-title',w.extras.nishi>0)
+      sound.listen(w)
       const hh=String(Math.floor(hour(w))).padStart(2,'0'),mm=String(Math.floor(w.seconds%60)).padStart(2,'0')
       const mood=w.job?' · '+Math.round(w.job.mood)+'%':''
       const info=text('day')+' '+day(w)+'   '+hh+':'+mm+'   '+price(w.cash)+

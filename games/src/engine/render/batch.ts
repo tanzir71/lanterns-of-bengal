@@ -7,17 +7,28 @@ import { poolMaterial } from './materials/light'
 
 type Frame = [number, number, number, number]
 export type Brush = CanvasRenderingContext2D
-export type Painter = (ctx: Brush) => void
-export type Atlas = { map: Texture, frames: Map<string, Frame> }
+export type Painter = ((ctx: Brush) => void) & {sheet?:{map:Texture,rect:Frame},aspect?:number}
+export type Atlas = { map:Texture,pages:Texture[],frames:Map<string,Frame>,pageOf:Map<string,number>,aspects:Map<string,number> }
 
 // All temporary art is painted once. A two-pixel gutter keeps adjacent cells independent.
 export function atlas(painters: Record<string, Painter>, size = 256): Atlas {
-  const entries = Object.entries(painters)
+  const entries:[string,Painter][]=[]
+  const frames=new Map<string,Frame>(),pageOf=new Map<string,number>(),aspects=new Map<string,number>()
+  const pages:Texture[]=[]
+  for(const [id,paint] of Object.entries(painters)) {
+    if(paint.aspect) aspects.set(id,paint.aspect)
+    if(!paint.sheet) {entries.push([id,paint]);continue}
+    const {map,rect}=paint.sheet
+    let i=pages.indexOf(map)
+    if(i<0) {i=pages.length;pages.push(map)}
+    frames.set(id,rect)
+    pageOf.set(id,i+1)
+  }
   const n = Math.ceil(Math.sqrt(entries.length + 1))
+  size=Math.min(size,Math.floor(2048/n))
   const page = document.createElement('canvas')
   page.width = page.height = n * size
   const ctx = page.getContext('2d')!
-  const frames = new Map<string, Frame>()
   entries.unshift(['white', c => { c.fillStyle = 'white'; c.fillRect(0, 0, 128, 128) }])
   entries.forEach(([id, paint], index) => {
     const x = (index % n) * size + 2
@@ -37,7 +48,7 @@ export function atlas(painters: Record<string, Painter>, size = 256): Atlas {
   map.colorSpace = NoColorSpace
   map.generateMipmaps = false
   map.minFilter = map.magFilter = LinearFilter
-  return { map, frames }
+  return {map,frames,pages,pageOf,aspects}
 }
 
 export class Instances {
@@ -82,16 +93,17 @@ export class Instances {
   dispose() { this.geometry.dispose(); this.mesh.material.dispose() }
 }
 
-// 0 = upright side view, 1 = ground, 2 = elevated flat, 3 = camera aligned.
-export type Mode = 0 | 1 | 2 | 3
+// 0 = upright side view, 1 = ground, 2 = elevated flat, 3 = camera aligned, 4 = vertical YZ facade.
+export type Mode = 0 | 1 | 2 | 3 | 4
 export class Batch extends Instances {
   atlas: Atlas
   extent = this.attribute('extent', 4)
   rect = this.attribute('rect', 4)
   kind = this.attribute('kind', 1)
   period = this.attribute('period', 1)
+  sheet = this.attribute('sheet', 1)
   constructor(page: Atlas, capacity = 4096, cutout = false) {
-    super(sprites(page.map, cutout), capacity)
+    super(sprites(page.map, cutout, page.pages), capacity)
     this.atlas = page
   }
   put(id: string, x: number, y: number, z: number, width: number, height: number, mode: Mode = 0,
@@ -105,6 +117,7 @@ export class Batch extends Instances {
     this.rect.setXYZW(i, f[0], f[1], f[2], f[3])
     this.kind.setX(i, mode)
     this.period.setX(i, period)
+    this.sheet.setX(i,this.atlas.pageOf.get(id)??0)
     this.tint(i, tint, alpha)
   }
 }

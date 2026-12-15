@@ -33,6 +33,10 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+2026-12-16 · Six roof materials await the owner's review. Houses and shop fronts draw side walls, windows and shutters on the visible faces. The renderer samples the packed WebP pages at native density, including the two smaller mip levels for distant surfaces.
+
+- [x] 2026-12-16 01:28 Dhaka · GitHub Pages published `d844a86`, build `e064677`.
+
 - [x] 2026-12-16 · Fifteen generations produced fourteen ground paintings. The owner approved the full sheet. Use a two-metre tile repeat, restrict marsh to the wet side of the shore, and draw wakes as the player rows.
 
 - [x] 2026-12-16 01:07 Dhaka · Published the editor and painting update, `33e4bb8`, build `8cf2842`.

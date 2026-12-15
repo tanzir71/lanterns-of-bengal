@@ -6,7 +6,7 @@ import { Stage, type Tier } from '../../engine/render/stage'
 import { base, width } from '../content/routes'
 import { blocked, feet, puzzleGate, radius, wickX, type Walk } from '../sim/world'
 import { figure } from './rig'
-import { cutout } from './carrier'
+import { cargo, cutout } from './carrier'
 import { paint } from './paint'
 import { transport } from '../../engine/render/street'
 
@@ -153,7 +153,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       for(const [i,slot] of w.order.entries()) {
         const px=wickX(slot),py=base-87,lit=i<w.wicksLit
         rect(px,py+34,6,79,0x895239)
-        b.put('lamp',px,-py,2,32,43,0,0,lit?0xffcd74:0x84757b)
+        b.put('part-sv-lantern',px,-py,2,43*aspect('part-sv-lantern',32/43),43,0,0,lit?0xffcd74:0x84757b)
         if(lit) { stage.pool.add(px,-py,2,131,0xffaa43);orb(px,py,99,0xffa738,.63) }
         if(i===w.wicksLit) for(let j=0;j<7;j++) {
           const t=clock*2+j*.897
@@ -172,7 +172,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     for(const lamp of w.lamps) if(visible(lamp.x)) {
       const lx=lamp.x, ly=lamp.y-122
       rect(lx-22,ly+50,6,145,0x50352b);rect(lx-10,ly-21,42,5,0x8c5c36)
-      b.put('lamp',lx,-ly,2,24,34,0,0,lamp.lit?0xffdb86:0x5e5960)
+      b.put('part-sv-lantern',lx,-ly,2,34*aspect('part-sv-lantern',24/34),34,0,0,lamp.lit?0xffdb86:0x5e5960)
       if(lamp.lit) {
         stage.pool.add(lx,-ly,2,206,0xffba59,.97)
         orb(lx,ly,130,0xff9229,.52);m.put('disc',lx,-ly,4,10,15,0,0,0xffeda2)
@@ -194,7 +194,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       }
       if(s.kind==='aleya') {
         const exposed=w.raised||w.progress.mode==='calm'
-        b.put('lamp',s.x,-sy,2,24,34,0,0,exposed?0x709aa9:0xffdb86,exposed?.45:.9)
+        b.put('part-sv-lantern',s.x,-sy,2,34*aspect('part-sv-lantern',24/34),34,0,0,exposed?0x709aa9:0xffdb86,exposed?.45:.9)
         orb(s.x,sy,exposed?20:83+24*Math.sin(clock*8+s.at),exposed?0x83cadd:0xffac42,.91)
         continue
       }
@@ -213,7 +213,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     }
     for(const px of [86,w.end+53]) if(visible(px)) figure(stage,px,base,px===86?1:-1,1.12,0,undefined,0xc98c79)
     if(w.route.item==='child') figure(stage,w.child,Math.abs(x-w.child)<radius(w)?y:base, w.face,.66,Math.abs(x-w.child)<radius(w)?w.walk/18:0,undefined,0xffbf72)
-    if(w.dropAt>=0) b.put(w.route.item==='oil'?'can':w.route.item,w.dropAt,-w.dropY+18,3,36,36)
+    if(w.dropAt>=0) cargo(stage,w.route.item,w.dropAt,-w.dropY+15,1,1.25)
     if(feet(w)) b.put('disc',x,-y+1,0,62,9,0,0,0x161329,.44)
     const lamp=figure(stage,x,y,w.face,1,feet(w)?w.walk/16:0,w,w.invuln&&w.tick%14<7?0xff7040:0xffffff)
     stage.pool.add(lamp.x,lamp.y,4,radius(w),0xffc272,1.25)

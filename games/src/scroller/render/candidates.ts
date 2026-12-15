@@ -1,13 +1,16 @@
 import { paintings } from '../../engine/render/paintings'
 import frames from '../assets/atlas-ch1-2x.json'
+import compact from '../assets/atlas-ch1-1x.json'
 
-const pages=import.meta.glob<string>('../assets/atlas-ch1-2x-*.webp',{eager:true,import:'default',query:'?url'})
-export function approvedArt() {
-  return paintings([frames],pages)
+const pages=import.meta.glob<string>('../assets/atlas-ch1-*.webp',{eager:true,import:'default',query:'?url'})
+export function approvedArt(cap=1080) {
+  const small=Math.min(cap,innerHeight*devicePixelRatio)<=720
+  return paintings([small?compact:frames],pages)
 }
 export function portrait(host:HTMLElement) {
-  const {frame,page:index,status}=frames.frames['anchor-sv-boy']
-  const {w,h,image}=frames.meta.pages[index]!
+  const set=innerHeight*devicePixelRatio<=720?compact:frames
+  const {frame,page:index,status}=set.frames['anchor-sv-boy']
+  const {w,h,image}=set.meta.pages[index]!
   const page=pages['../assets/'+image]
   if(status!=='approved'||!page) return
   const art=document.createElement('div')

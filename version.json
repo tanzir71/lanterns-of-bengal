@@ -1,13 +1,41 @@
 {
-  "sourceHash": "e06467733239d09f687cbb838c1515fc8d63618d86a905b40cfa401e7347971c",
-  "short": "e064677",
-  "builtAt": "2026-12-15T19:27:31.252Z",
-  "builtOnTopOf": "33e4bb84c72997f8bea709fd5b9e47c0a1733c37",
+  "sourceHash": "97fddde693ece280d421b6bc7fcf6fbfa26ae31038e3fb7428ee9bce0fa7a368",
+  "short": "97fddde",
+  "builtAt": "2026-12-15T19:47:36.356Z",
+  "builtOnTopOf": "d844a8646a59c4098f5f05db94e2ee13ea64a8a0",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O6",
+      "title": "The evening radio",
+      "try": "Ride east through the bazaar. Tap Phone to choose The Night Walk, Shondha, or let the radio change at sunrise and sunset. This ride leaves your save alone.",
+      "open": "openworld/?scene=radio",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S7",
+      "title": "Another bend in the path",
+      "try": "Finish a stretch, then choose Next for another chapter’s terrain and spirits. Your campaign save stays separate.",
+      "open": "scroller/?scene=endless",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S4",
+      "title": "The basket and the lantern",
+      "try": "Compare the two new cutouts below with the temporary basket and lampposts in the walk. The preview gallery shows both on light and dark backgrounds.",
+      "open": "scroller/?scene=walk-01",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O3",
+      "title": "Market shutters at dusk",
+      "try": "The market shutters follow trading hours. The review gallery has six proposed roof finishes, from concrete to rusty tin. The game uses temporary finishes while they await approval.",
+      "open": "openworld/?scene=radio",
+      "date": "2026-12-16"
+    },
     {
       "id": "S4",
       "title": "The mango path in paint",

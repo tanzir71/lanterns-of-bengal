@@ -652,7 +652,7 @@
     {
       "id": "mus-nw-title",
       "kind": "music",
-      "game": "scroller",
+      "game": "both",
       "title": "Night Walk Title",
       "author": "tanziro · Suno",
       "source": "suno",
@@ -690,7 +690,7 @@
     {
       "id": "mus-nw-ch1",
       "kind": "music",
-      "game": "scroller",
+      "game": "both",
       "title": "Night Walk 1 Shondha",
       "author": "tanziro · Suno",
       "source": "suno",

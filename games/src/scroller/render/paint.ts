@@ -55,6 +55,8 @@ function rickshaw(c:Brush) {
 export const paint:Record<string,Painter>={
   ...effects,house:hut,ground,rickshaw,'anchor-sv-rickshaw':rickshaw,
   'anchor-sv-house':hut,
+  'part-sv-basket':c=>paint.mango!(c),
+  'part-sv-lantern':c=>paint.lamp!(c),
   'anchor-sv-banana':c=>{
     for(const x of [60,67]) line(c,'#788544',7,x,126,62,36)
     for(const [x,y] of [[4,60],[21,23],[46,6],[96,9],[124,43],[120,81],[18,95]] as const) {

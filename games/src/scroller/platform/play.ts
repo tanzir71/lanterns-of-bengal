@@ -1,4 +1,4 @@
-import { random } from '../../engine/core/game'
+import { endless } from '../sim/endless'
 import { hud, t, button, el, options } from '../../engine/platform/hud'
 import { params, run, testing } from '../../engine/platform/loop'
 import { saves } from '../../engine/platform/storage'
@@ -16,13 +16,6 @@ import credits from '../assets/audio/credits.json'
 
 const label=(key:string)=>names[key]?t(names[key]):key
 const bits=(mask:number)=>[1,2,4].filter(i=>mask&i).length
-function endless(seed:number):Route {
-  const rng={rng:seed}
-  const list=['bank','lane','steps','gap','bridge','stile','moving','marsh','pier','high']
-  return {...path,id:'endless',name:names.endless!,chunks:['lane',...Array.from({length:26},
-    ()=>list[Math.floor(random(rng)*list.length)]!),'lane'],jars:[4,11,19],keepsake:25,
-    threats:[6,10,15,21,24].map(at=>({kind:'drifter',safe:false,at}))}
-}
 export async function play(scene:string) {
   const h=hud('scroller')
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
@@ -34,10 +27,12 @@ export async function play(scene:string) {
   let progress=sandbox?fresh():await store.read().catch(()=>{h.toast(ui.failed);return undefined})??fresh()
   if(requested>=0) { sandbox=true;progress=fresh();choose(progress,requested);progress.unlocked=Math.min(14,requested) }
   const labs:Record<string,Route>={yard,path,art:{...path,id:'art'},endless:endless(21)}
+  let leg=0
   if(labs[scene]) progress=fresh()
+  if(scene==='endless') progress.unlocked=14
   let world=makeWorld(labs[scene]??routes[progress.current]!,progress)
   if(scene==='art') teleport(world,186,406)
-  const art=await import('../render/candidates').then(m=>m.approvedArt()).catch(()=>undefined)
+  const art=await import('../render/candidates').then(m=>m.approvedArt(h.quality.cap)).catch(()=>undefined)
   const view=riverScene(h.canvas,h.quality,art)
   const act=h.add('act'),jump=h.add('jump'),drop=h.add('drop')
   const save=()=>{ if(!sandbox) void store.write(progress).catch(()=>h.toast(ui.failed)) }
@@ -67,7 +62,7 @@ export async function play(scene:string) {
           paint(ctx)
         }
       }
-      el('div',p,label('memory')+' · '+progress.memories.filter(i=>i<15).length+'/15')
+      el('div',p,label('memory')+' · '+progress.memories.filter(i=>i<15).length+'/15   ✧ '+label('jar')+' · '+progress.collected.length)
       for(let chapter=0;chapter<5;chapter++) {
         const ids=[chapter*3,chapter*3+1,chapter*3+2]
         const sum=ids.reduce((n,i)=>n+bits(progress.wicks[i]??0),0)
@@ -113,12 +108,17 @@ export async function play(scene:string) {
     const current=progress.current
     if(current===14) mix.chooseMusic('mus-nw-dawn')
     h.modal(t(world.route.name),p=>{
+      if(world.route.id==='endless') el('strong',p,t(chapters[world.route.chapter-1]!)+' · '+(leg+1))
       if(current===14) morning(p,art)
       else panel(p,world.route.chapter)
       el('div',p,progress.lost?label('spent'):t(world.route.memory))
       score(p)
       if(world.route.id==='endless') button(p,t(ui.next),()=>{
-        world=makeWorld(endless(world.tick),fresh()); h.resume()
+        progress={...fresh(),unlocked:14,mode:progress.mode}
+        const next=endless(world.tick,++leg)
+        world=makeWorld(next,progress,world.tick)
+        h.resume()
+        h.toast(t(chapters[next.chapter-1]!)+' · '+(leg+1)+'\n'+t(next.request),5200)
       },'primary')
       else if(labs[scene]) button(p,label('replay'),()=>{world=makeWorld(labs[scene]!);h.resume()})
       else {

@@ -48,6 +48,10 @@
     {"id":"O3","title":"Morning at Majhir Ghat","try":"Walk past the palm to the painted rickshaw. Step down to the boat or head east to see the rice seedlings. The rental and this visit stay separate from your save.","open":"openworld/?scene=landing","date":"2026-12-16"},
     {"id":"S7","title":"First light over Jonakipur","try":"Follow the child home as the sun climbs over the water. The last delivery adds a picture to the story.","open":"scroller/?scene=walk-15","date":"2026-12-16"},
     {"id":"O3","title":"Down to the water","try":"Follow the brick road to the landing. Row away from the steps to see the wake, then compare the river and the pond. All fourteen surface paintings are in.","open":"openworld/?scene=landing","date":"2026-12-16"},
-    {"id":"S4","title":"The mango path in paint","try":"Walk past the tin house and banana plants. Jump for a firefly jar and watch the lantern follow the boy’s hand as he swings it. This visit leaves your save alone.","open":"scroller/?scene=walk-01","date":"2026-12-16"}
+    {"id":"S4","title":"The mango path in paint","try":"Walk past the tin house and banana plants. Jump for a firefly jar and watch the lantern follow the boy’s hand as he swings it. This visit leaves your save alone.","open":"scroller/?scene=walk-01","date":"2026-12-16"},
+    {"id":"O3","title":"Market shutters at dusk","try":"The market shutters follow trading hours. The review gallery has six proposed roof finishes, from concrete to rusty tin. The game uses temporary finishes while they await approval.","open":"openworld/?scene=radio","date":"2026-12-16"},
+    {"id":"S4","title":"The basket and the lantern","try":"Compare the two new cutouts below with the temporary basket and lampposts in the walk. The preview gallery shows both on light and dark backgrounds.","open":"scroller/?scene=walk-01","date":"2026-12-16"},
+    {"id":"S7","title":"Another bend in the path","try":"Finish a stretch, then choose Next for another chapter’s terrain and spirits. Your campaign save stays separate.","open":"scroller/?scene=endless","date":"2026-12-16"},
+    {"id":"O6","title":"The evening radio","try":"Ride east through the bazaar. Tap Phone to choose The Night Walk, Shondha, or let the radio change at sunrise and sunset. This ride leaves your save alone.","open":"openworld/?scene=radio","date":"2026-12-16"}
   ]
 }

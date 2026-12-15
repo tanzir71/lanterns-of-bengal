@@ -33,6 +33,10 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+2026-12-16 · Campaign fireflies persist across walks and return to the title. Imported saves gain the jars from each already-completed jar goal. Reduced motion leaves them still.
+
+- [x] 2026-12-16 01:28 Dhaka · GitHub Pages published `d844a86`, build `e064677`.
+
 - [x] 2026-12-16 · Day breaks over walks 13 to 15. The homecoming page uses the approved house, bank, banana and carrier. A deliberately placed or lost parcel persists at its own lamp if the player saves at another checkpoint.
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.

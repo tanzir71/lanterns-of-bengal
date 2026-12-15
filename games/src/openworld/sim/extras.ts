@@ -10,7 +10,7 @@ export type Contract='courier'|'conductor'|'driver'|'launch'|'civic'|'return'|'r
 type Run={kind:Contract,route:string[],pay:number,started:number,group:number,vehicle:Vehicle,passengers:number,via?:Point[]}
 export function additions() {
   return {
-    goods:{rice:0,mango:0,jute:0,catch:0},wallet:0,sent:0,home:0,coat:0,bell:0,hood:0,radio:true,
+    goods:{rice:0,mango:0,jute:0,catch:0},wallet:0,sent:0,home:0,coat:0,bell:0,hood:0,radio:true,station:0,
     speech:true,bilingual:false,teaDebt:0,caseZone:'',
     standingFloor:{majhi:0,middle:0,pal:0,bazaar:0},
     respondent:null as {x:number,y:number,goalX:number,goalY:number}|null,

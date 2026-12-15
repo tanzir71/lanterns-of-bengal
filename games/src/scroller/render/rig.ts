@@ -1,5 +1,5 @@
 import type { Stage } from '../../engine/render/stage'
-import { carrier } from './carrier'
+import { cargo, carrier } from './carrier'
 import { feet, type Walk } from '../sim/world'
 
 export const role = { id:'anchor-sv-boy', height:116 }
@@ -36,8 +36,8 @@ export function figure(stage:Stage,x:number,y:number,dir:number,scale:number,ste
   }
   if(pose && !ride && !air && Math.abs(pose.dx)<1 && !swing && !raised && !pose.land && stage.sprites.atlas.frames.has(role.id)) {
     stage.sprites.put(role.id,x,-y,5,29*dir*scale,role.height*scale,0,0,tint,1,36/58,0)
-    if(pose.cargo&&pose.route.item!=='child') part(pose.route.item==='oil'?'can':pose.route.item,16,-56,26,26,.12)
-    const lx=x-8*dir*scale,ly=-y+36*scale
+    if(pose.cargo&&pose.route.item!=='child') cargo(stage,pose.route.item,x-14*dir*scale,-y+58*scale,dir,scale)
+    const lx=x-4*dir*scale,ly=-y+36*scale
     stage.mask.put('glow',lx,ly,8,66,66,0,0,0xff9129,.52)
     stage.mask.put('disc',lx,ly,8,5,8,0,0,0xffe89e)
     return {x:lx,y:ly}

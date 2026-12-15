@@ -12,6 +12,8 @@ import { hour, named, night, type Vehicle, type Village } from '../sim/state'
 import { has, open } from '../sim/life'
 import { errand } from '../sim/neighbours'
 import { ground } from './ground'
+import { roofs, roofId } from './roofs'
+import { facade, walls } from './walls'
 import { paint, signboards } from './paint'
 
 const colors=[0xffb4a5,0x85d3da,0xffeaaa,0xcbb2e8,0xbdc970,0xf98c6e]
@@ -26,7 +28,7 @@ function lighting(w:Village) {
 }
 export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},lang:'en'|'bn'='en',art:Record<string,Painting>={}) {
   const boards=signboards(region.spots,lang)
-  const stage=new Stage(canvas,atlas({...paint,...ground,...art,...boards}),quality), eye=new StreetCamera()
+  const stage=new Stage(canvas,atlas({...paint,...ground,...roofs,...walls,...art,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
@@ -51,10 +53,11 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     const nightfall=hour(w)>=18 || hour(w)<6, time=w.tick/60
     function flat(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff,a=1,angle=0) {
       const aspect=art[id]?.aspect
-      if(aspect&&!id.startsWith('gnd-')&&id!=='anchor-ow-tin'&&id!=='anchor-ow-paddy') {
+      const repeated=id.startsWith('gnd-')||id.startsWith('roof-')||id==='anchor-ow-paddy'||id==='anchor-ow-tin'
+      if(aspect&&!repeated) {
         sw=Math.min(sw,sh*aspect);sh=sw/aspect
       }
-      const period=id.startsWith('gnd-')||id==='anchor-ow-paddy'||id==='anchor-ow-tin'?2:0
+      const period=repeated?2:0
       b.put(id,px,z,-py,sw,sh,1,angle,col,a,.5,.5,period)
     }
     function wick(px:number,py:number,h:number,range:number) {
@@ -165,9 +168,20 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     }
     for(const f of blocks) if(near(f.x,f.y,9)) {
       flat('white',f.x+.7,f.y-.7,0,f.w+.4,f.d+.2,0x242536,.22)
-      flat('anchor-ow-tin',f.x,f.y,f.h+.015,f.w+.3,f.d+.28,f.color)
-      flat('white',f.x,f.y-f.d*.25,f.h+.028,f.w+.3,f.d*.5,0x322535,.19)
-      flat('white',f.x,f.y,f.h+.038,f.w+.38,.17,0xbfc2ae)
+      const sign=f.x<472?'garage':f.x>520?'clerk':'bazaar'
+      const trading=open(w,sign)
+      facade(stage.cutouts,f,camera.position,trading,nightfall)
+      const roof=roofId(f)
+      flat(roof,f.x,f.y,f.h+.015,f.w+.3,f.d+.28)
+      if(roof.startsWith('roof-concrete')) {
+        for(const s of [-1,1]) {
+          flat('white',f.x+s*f.w/2,f.y,f.h+.08,.18,f.d+.3,0xd2c6af)
+          flat('white',f.x,f.y+s*f.d/2,f.h+.08,f.w+.3,.18,s<0?0xe3d9c1:0x887666)
+        }
+      } else {
+        flat('white',f.x,f.y-f.d*.25,f.h+.028,f.w+.3,f.d*.5,0x322535,.19)
+        flat('white',f.x,f.y,f.h+.038,f.w+.38,.17,roof==='roof-thatch'?0x967344:0xbfc2ae)
+      }
       if(f.h>6&&f.x>1600) {
         flat('disc',f.x+2.1,f.y+1.3,f.h+.05,2.2,2.2,0x223445)
         flat('disc',f.x+2.1,f.y+1.3,f.h+.95,1.94,1.94,0x485a5d)
@@ -175,9 +189,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       }
       if(nightfall) stage.pool.add(f.x,.1,-f.y+f.d/2+1,4,0xffac4e,.55,true)
       if(f.x>=448) {
-        const sign=f.x<472?'garage':f.x>520?'clerk':'bazaar'
         flat('white',f.x,f.y+(f.y<124?1:-1)*(f.d/2+.6),1.4,f.w*.8,1.25,
-          open(w,sign)?colors[Math.floor(f.x)%6]!:0x696464)
+          trading?colors[Math.floor(f.x)%6]!:0x696464)
       }
     }
     function tree(tx:number,ty:number,size:number,palm=false) {
