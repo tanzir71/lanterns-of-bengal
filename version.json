@@ -1,13 +1,139 @@
 {
-  "sourceHash": "c4ef078af1ab120d4ac41ef2d54e0f42f143f6eacdf668b54984a746441e8cfc",
-  "short": "c4ef078",
-  "builtAt": "2026-12-15T16:45:15.715Z",
-  "builtOnTopOf": "cac1d910cc905fee5425406913b637d9f846dc39",
+  "sourceHash": "9ff58e26ac076b0826827325a167a9c15f2fce0c4bd99ab3ec535227047dc108",
+  "short": "9ff58e2",
+  "builtAt": "2026-12-15T17:25:01.092Z",
+  "builtOnTopOf": "e66493500f6abbf90c5354387e3d1def85f68239",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O6",
+      "title": "Dolil, the lost deed",
+      "try": "Ferry five groups between the ghat and the char, then meet Anwar after dark. Open Dolil from Pause for your next lead.",
+      "open": "openworld/?scene=play",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "O5",
+      "title": "Your first taka",
+      "try": "Follow the arrow to Majhir Ghat. Carry sacks or rent a boat for ৳40.",
+      "open": "openworld/?scene=play",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "O4",
+      "title": "The day begins",
+      "try": "Meet the neighbours. Return home and choose to wait until night.",
+      "open": "openworld/?scene=play",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "O3",
+      "title": "A closer view",
+      "try": "Adjust the camera lean, night brightness or touch layout.",
+      "open": "openworld/?scene=settings",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "O2",
+      "title": "Find a route",
+      "try": "Pick a destination on the map. Follow the gold route on the radar.",
+      "open": "openworld/?scene=map",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "O1",
+      "title": "By wheel or boat",
+      "try": "Walk west to the bicycle, east to the rickshaw or south to the ghat.",
+      "open": "openworld/?scene=yard",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S7",
+      "title": "A village night",
+      "try": "Start a saved walk. Slide on the left and tap the right to jump. Light every lamp along the way.",
+      "open": "scroller/?scene=play",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S6",
+      "title": "Three calls",
+      "try": "Walk on while the caller speaks.",
+      "open": "scroller/?scene=walk-13",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S5",
+      "title": "The last boat",
+      "try": "Step onto the boat, steer across, then use the action button at the bank.",
+      "open": "scroller/?scene=walk-04",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S4",
+      "title": "Through Majhi Para",
+      "try": "Carry a mango basket past the huts and bamboo crossing.",
+      "open": "scroller/?scene=walk-01",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S3",
+      "title": "Choose an errand",
+      "try": "Explore every route without changing your campaign.",
+      "open": "scroller/?scene=select",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S2",
+      "title": "Lamp to lamp",
+      "try": "Swing at a drifting light and relight a lamp.",
+      "open": "scroller/?scene=path",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "S1",
+      "title": "The movement yard",
+      "try": "Try a short tap, a held jump and the moving platform.",
+      "open": "scroller/?scene=yard",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "A0",
+      "title": "The lantern bearer",
+      "try": "A code-drawn character and rickshaw study. Final artwork awaits review.",
+      "open": "scroller/?scene=art",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "O0",
+      "title": "A street from three angles",
+      "try": "Choose a camera preset and change the tilt.",
+      "open": "openworld/?scene=look",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "F3",
+      "title": "Street benchmark",
+      "try": "Switch between phone and laptop quality.",
+      "open": "openworld/?scene=bench",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "F3",
+      "title": "Lantern benchmark",
+      "try": "Adjust the number of lights and the canvas height.",
+      "open": "scroller/?scene=bench",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "F2",
+      "title": "Follow your thumb",
+      "try": "Drag the square or use the arrow keys.",
+      "open": "scroller/?scene=core",
+      "date": "2026-12-15"
+    },
     {
       "id": "F1",
       "title": "Two views of the river",

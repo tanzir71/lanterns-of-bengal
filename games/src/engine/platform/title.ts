@@ -2,6 +2,10 @@ import './typography.css'
 import '@fontsource/baloo-da-2/bengali-700.css'
 import '@fontsource/hind-siliguri/bengali-400.css'
 import './title.css'
+import './hud.css'
+import { readSetting, settings } from './storage'
+import { ui } from './words'
+import type { GameId } from '../core/game'
 import { drawQuad, type Paint } from '../render/quad'
 
 declare const __BUILD_ID__: string
@@ -9,7 +13,7 @@ declare const __BUILD_ID__: string
 type TitleStrings = Record<'series' | 'title' | 'back' | 'language' | 'build' | 'unsupported',
   { en: string, bn: string }>
 
-export function showTitle(strings: TitleStrings, paint: Paint) {
+export function showTitle(strings: TitleStrings, paint: Paint, game: GameId) {
   const main = document.querySelector('main')!
   main.innerHTML = `
     <canvas aria-hidden="true"></canvas>
@@ -23,6 +27,7 @@ export function showTitle(strings: TitleStrings, paint: Paint) {
       </button>
     </nav>
     <header><p></p><h1></h1></header>
+    <div class="play-menu"></div>
     <aside role="alert" hidden></aside>
     <footer><div><span></span> <code>${__BUILD_ID__}</code></div></footer>`
   const button = main.querySelector('button')!
@@ -41,9 +46,23 @@ export function showTitle(strings: TitleStrings, paint: Paint) {
     message.textContent = strings.unsupported[lang]
     button.lang = lang === 'en' ? 'bn' : 'en'
     button.querySelector('span')!.textContent = strings.language[lang]
+    const menu = main.querySelector<HTMLElement>('.play-menu')!
+    menu.replaceChildren()
+    const items = game === 'scroller' ? [['play', ui.play], ['book', ui.book]] as const
+      : [['play', ui.explore], ['map', ui.map]] as const
+    for (const [scene, label] of [...items, ['settings', ui.settings] as const]) {
+      const a = document.createElement('a')
+      a.href = '?scene=' + scene
+      a.textContent = label[lang]
+      menu.append(a)
+    }
+    settings('lob-shared', { lang })
   }
-  localize(navigator.language.startsWith('bn') ? 'bn' : 'en')
+  localize(readSetting('lob-shared', { lang: navigator.language.startsWith('bn') ? 'bn' : 'en' }).lang === 'bn' ? 'bn' : 'en')
   button.onclick = () => localize(document.documentElement.lang === 'bn' ? 'en' : 'bn')
 
-  if (!drawQuad(main.querySelector('canvas')!, paint)) message.hidden = false
+  if (!drawQuad(main.querySelector('canvas')!, paint)) {
+    message.hidden = false
+    main.querySelector<HTMLElement>('.play-menu')!.hidden = true
+  }
 }

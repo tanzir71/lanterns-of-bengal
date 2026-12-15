@@ -1,0 +1,96 @@
+{
+  "id": "walk-04",
+  "chapter": 2,
+  "bonus": false,
+  "name": {
+    "en": "Last boat out",
+    "bn": "শেষ নৌকা"
+  },
+  "item": "letter",
+  "request": {
+    "en": "The postman is waiting across the river. Keep this dry.",
+    "bn": "ওপারে ডাকপিয়ন আছে। চিঠিটা শুকনো রেখো।"
+  },
+  "memory": {
+    "en": "The envelope smells of mustard flowers.",
+    "bn": "খামটায় সর্ষে ফুলের গন্ধ।"
+  },
+  "jars": [
+    3,
+    22,
+    43
+  ],
+  "keepsake": 39,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "ferry",
+    "pier",
+    "ferry",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "ferry",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "ferry",
+    "steps",
+    "pier",
+    "ferry",
+    "gap",
+    "ferry",
+    "lane",
+    "bridge",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "aleya",
+      "safe": true
+    },
+    {
+      "at": 25,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 41,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 44,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

@@ -5,6 +5,24 @@
       "title": "Two views of the river",
       "try": "Check both title screens against the build ID above. Tap Preview to return, then Play. Do the IDs match, and do the new screens feel like the original?",
       "date": "2026-12-15"
-    }
+    },
+    {"id":"F2","title":"Follow your thumb","try":"Drag the square or use the arrow keys.","open":"scroller/?scene=core","date":"2026-12-15"},
+    {"id":"F3","title":"Lantern benchmark","try":"Adjust the number of lights and the canvas height.","open":"scroller/?scene=bench","date":"2026-12-15"},
+    {"id":"F3","title":"Street benchmark","try":"Switch between phone and laptop quality.","open":"openworld/?scene=bench","date":"2026-12-15"},
+    {"id":"O0","title":"A street from three angles","try":"Choose a camera preset and change the tilt.","open":"openworld/?scene=look","date":"2026-12-15"},
+    {"id":"A0","title":"The lantern bearer","try":"A code-drawn character and rickshaw study. Final artwork awaits review.","open":"scroller/?scene=art","date":"2026-12-15"},
+    {"id":"S1","title":"The movement yard","try":"Try a short tap, a held jump and the moving platform.","open":"scroller/?scene=yard","date":"2026-12-15"},
+    {"id":"S2","title":"Lamp to lamp","try":"Swing at a drifting light and relight a lamp.","open":"scroller/?scene=path","date":"2026-12-15"},
+    {"id":"S3","title":"Choose an errand","try":"Explore every route without changing your campaign.","open":"scroller/?scene=select","date":"2026-12-15"},
+    {"id":"S4","title":"Through Majhi Para","try":"Carry a mango basket past the huts and bamboo crossing.","open":"scroller/?scene=walk-01","date":"2026-12-15"},
+    {"id":"S5","title":"The last boat","try":"Step onto the boat, steer across, then use the action button at the bank.","open":"scroller/?scene=walk-04","date":"2026-12-15"},
+    {"id":"S6","title":"Three calls","try":"Walk on while the caller speaks.","open":"scroller/?scene=walk-13","date":"2026-12-15"},
+    {"id":"S7","title":"A village night","try":"Start a saved walk. Slide on the left and tap the right to jump. Light every lamp along the way.","open":"scroller/?scene=play","date":"2026-12-15"},
+    {"id":"O1","title":"By wheel or boat","try":"Walk west to the bicycle, east to the rickshaw or south to the ghat.","open":"openworld/?scene=yard","date":"2026-12-15"},
+    {"id":"O2","title":"Find a route","try":"Pick a destination on the map. Follow the gold route on the radar.","open":"openworld/?scene=map","date":"2026-12-15"},
+    {"id":"O3","title":"A closer view","try":"Adjust the camera lean, night brightness or touch layout.","open":"openworld/?scene=settings","date":"2026-12-15"},
+    {"id":"O4","title":"The day begins","try":"Meet the neighbours. Return home and choose to wait until night.","open":"openworld/?scene=play","date":"2026-12-15"},
+    {"id":"O5","title":"Your first taka","try":"Follow the arrow to Majhir Ghat. Carry sacks or rent a boat for ৳40.","open":"openworld/?scene=play","date":"2026-12-15"},
+    {"id":"O6","title":"Dolil, the lost deed","try":"Ferry five groups between the ghat and the char, then meet Anwar after dark. Open Dolil from Pause for your next lead.","open":"openworld/?scene=play","date":"2026-12-15"}
   ]
 }

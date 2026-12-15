@@ -1,0 +1,70 @@
+{
+  "id": "walk-18",
+  "chapter": 3,
+  "bonus": true,
+  "name": {
+    "en": "The reed basket",
+    "bn": "নলের ঝুড়ি"
+  },
+  "item": "fish",
+  "request": {
+    "en": "Bring the catch home.",
+    "bn": "মাছ বাড়িতে পৌঁছে দাও।"
+  },
+  "memory": {
+    "en": "The heron has gone to sleep.",
+    "bn": "বক ঘুমিয়ে পড়েছে।"
+  },
+  "jars": [
+    3,
+    10,
+    17
+  ],
+  "keepsake": 13,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "marsh",
+    "pier",
+    "marsh",
+    "stile",
+    "marsh",
+    "steps",
+    "marsh",
+    "marsh",
+    "bridge",
+    "marsh",
+    "lane",
+    "marsh",
+    "lane",
+    "marsh",
+    "lane",
+    "bridge",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 4,
+      "kind": "thief",
+      "safe": true
+    },
+    {
+      "at": 11,
+      "kind": "thief",
+      "safe": false
+    },
+    {
+      "at": 15,
+      "kind": "thief",
+      "safe": false
+    },
+    {
+      "at": 18,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

@@ -56,7 +56,7 @@ if (existsSync(notesFile)) {
     fail(`games/preview-notes.json is not valid JSON: ${error.message}`);
   }
 }
-const milestones = Array.isArray(notes.milestones) ? notes.milestones.slice(-8).reverse() : [];
+const milestones = Array.isArray(notes.milestones) ? notes.milestones.slice().reverse() : [];
 // An entry may carry "open": a link into one of the games, for example
 // "scroller/?scene=yard". Only links into a published game folder are accepted.
 for (const m of milestones) {
@@ -121,7 +121,7 @@ const gameCards = GAMES.map((game) => {
   const live = built.includes(game);
   const night = game.dir === 'scroller';
   const title = night ? 'The Night Walk' : 'Open World';
-  const blurb = live && titlePreview ? (night ? 'Night on the river' : 'Dawn on the river') : game.blurb;
+  const blurb = live && !titlePreview ? (night ? 'Carry a lantern through five chapters.' : 'Earn a living by the river in Jonakipur.') : game.blurb;
   const icon = night
     ? '<path d="M19 15a10 10 0 0 1-8-11 10 10 0 1 0 11 11z"/><path d="M20 2v6m-3-3h6M7 27h13"/>'
     : '<path d="M15 3v19m-3-15L4 19h8zm6-1 8 12h-8zM2 22h26l-5 5H8z"/>';
@@ -144,7 +144,7 @@ function openLink(m) {
   return `<a class="plain" href="../${m.open}${joiner}v=${short}">Open</a>`;
 }
 const milestoneRows = milestones.length
-  ? milestones.map((m) => `<li><span class="mono">${escapeHtml(m.id ?? '')}</span><div><strong>${escapeHtml(m.title ?? '')}</strong>` +
+  ? milestones.filter(m => titlePreview || m.id !== 'F1').map((m) => `<li><span class="mono">${escapeHtml(m.id ?? '')}</span><div><strong>${escapeHtml(m.title ?? '')}</strong>` +
       `<p>${escapeHtml(m.try ?? '')}</p><p class="meta">${escapeHtml(m.date ?? '')}</p></div>${openLink(m)}</li>`).join('\n    ')
   : '<li><div><p>No milestones recorded yet.</p></div></li>';
 
@@ -215,6 +215,7 @@ ${typography ? `<link rel="stylesheet" href="../${APP_DIR}/${typography}">` : ''
   </ul>
 
   ${reviewBlock}<h2>What to try</h2>
+  <p>Development preview with smooth, code-drawn artwork. English and বাংলা are available in both games. The campaign and village have separate saves.</p>
   <ul class="log">
     ${milestoneRows}
   </ul>

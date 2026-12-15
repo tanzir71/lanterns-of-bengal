@@ -1,0 +1,104 @@
+{
+  "id": "walk-03",
+  "chapter": 1,
+  "bonus": false,
+  "name": {
+    "en": "The tea seller’s wick",
+    "bn": "চা-ওয়ালার সলতে"
+  },
+  "item": "oil",
+  "request": {
+    "en": "Bring oil to the far end of the bridge.",
+    "bn": "সাঁকোর ওপারে তেল পৌঁছে দাও।"
+  },
+  "memory": {
+    "en": "Here. A wider glass for the river wind.",
+    "bn": "নাও, নদীর হাওয়ার জন্য বড় একটা চিমনি।"
+  },
+  "jars": [
+    3,
+    25,
+    51
+  ],
+  "keepsake": 47,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "lane",
+    "gap",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "lane",
+    "gap",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "drifter",
+      "safe": true
+    },
+    {
+      "at": 29,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 49,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 52,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

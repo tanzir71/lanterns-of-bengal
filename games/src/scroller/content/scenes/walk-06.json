@@ -1,0 +1,104 @@
+{
+  "id": "walk-06",
+  "chapter": 2,
+  "bonus": false,
+  "name": {
+    "en": "The far bank",
+    "bn": "ওপারের ঘাট"
+  },
+  "item": "child",
+  "request": {
+    "en": "Take my brother across. Keep him in your light.",
+    "bn": "ভাইকে পার করে দাও। আলোয় রেখো।"
+  },
+  "memory": {
+    "en": "Raise the light high. You can see the roofs of home.",
+    "bn": "আলো উঁচু করে ধরো। বাড়ির চাল দেখা যায়।"
+  },
+  "jars": [
+    3,
+    25,
+    51
+  ],
+  "keepsake": 47,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "ferry",
+    "lane",
+    "ferry",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "ferry",
+    "stile",
+    "gap",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "ferry",
+    "lane",
+    "bridge",
+    "ferry",
+    "lane",
+    "ferry",
+    "lane",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "aleya",
+      "safe": true
+    },
+    {
+      "at": 29,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 49,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 52,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

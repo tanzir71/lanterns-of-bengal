@@ -1,0 +1,164 @@
+import { random } from '../../engine/core/game'
+import { hud, t, button, el, options } from '../../engine/platform/hud'
+import { params, run, testing } from '../../engine/platform/loop'
+import { saves } from '../../engine/platform/storage'
+import { ui } from '../../engine/platform/words'
+import { chapters, path, routes, yard, type Route } from '../content/routes'
+import { names } from '../content/strings/play'
+import { riverScene } from '../render/scene'
+import { choose, feet, fresh, loadProgress, makeWorld, type Difficulty, type Progress } from '../sim/world'
+import { action, goals, teleport, tick } from '../sim/walk'
+import { workshop } from './tools'
+import { audio, attribution } from '../../engine/platform/audio'
+import table from '../assets/audio/audio.json'
+import credits from '../assets/audio/credits.json'
+
+const label=(key:string)=>names[key]?t(names[key]):key
+const bits=(mask:number)=>[1,2,4].filter(i=>mask&i).length
+function endless(seed:number):Route {
+  const rng={rng:seed}
+  const list=['bank','lane','steps','gap','bridge','stile','moving','marsh','pier','high']
+  return {...path,id:'endless',name:names.endless!,chunks:['lane',...Array.from({length:26},
+    ()=>list[Math.floor(random(rng)*list.length)]!),'lane'],jars:[4,11,19],keepsake:25,
+    threats:[6,10,15,21,24].map(at=>({kind:'drifter',safe:false,at}))}
+}
+export async function play(scene:string) {
+  const h=hud('scroller')
+  const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
+  h.credits(p=>attribution(p,credits))
+  const requested=routes.findIndex(s=>s.id===scene)
+  let sandbox=['yard','art','path','endless','editor','select'].includes(scene)||testing||requested>=0
+  const disk=saves('lob-sc',1,loadProgress)
+  const store={...disk,write:(p:Progress,slot=0)=>sandbox?Promise.resolve():disk.write(p,slot)}
+  let progress=sandbox?fresh():await store.read().catch(()=>{h.toast(ui.failed);return undefined})??fresh()
+  if(requested>=0) { sandbox=true;progress=fresh();choose(progress,requested);progress.unlocked=requested }
+  const labs:Record<string,Route>={yard,path,art:{...path,id:'art'},endless:endless(21)}
+  if(labs[scene]) progress=fresh()
+  let world=makeWorld(labs[scene]??routes[progress.current]!,progress)
+  if(scene==='art') teleport(world,186,406)
+  const view=riverScene(h.canvas,h.quality)
+  const act=h.add('act'),jump=h.add('jump'),drop=h.add('drop')
+  const save=()=>{ if(!sandbox) void store.write(progress).catch(()=>h.toast(ui.failed)) }
+  function load(i:number,restart=true) {
+    if(!routes[i]) return
+    if(restart) choose(progress,i)
+    world=makeWorld(routes[i]!,progress)
+    h.resume()
+    h.toast(t(world.route.name)+'\n'+t(world.route.request),5500)
+    save()
+  }
+  function book(all=false) {
+    h.modal(t(ui.book),p=>{
+      el('div',p,label('memory')+' · '+progress.memories.filter(i=>i<15).length+'/15')
+      for(let chapter=0;chapter<5;chapter++) {
+        const ids=[chapter*3,chapter*3+1,chapter*3+2]
+        const sum=ids.reduce((n,i)=>n+bits(progress.wicks[i]??0),0)
+        el('strong',p,(chapter+1)+' · '+t(chapters[chapter]!)+'    '+sum+'/9')
+        for(const i of [...ids,15+chapter]) {
+          const route=routes[i]!,bonus=i>=15
+          const enabled=all||(bonus?sum>=6:i<=progress.unlocked)
+          const b=button(p,(bonus?label('bonus')+' · ':'')+t(route.name)+'  '+[1,2,4].map(v=>(progress.wicks[i]??0)&v?'◆':'◇').join(''),()=>{
+            if(all) { sandbox=true;progress=fresh();progress.unlocked=Math.min(i,14) }
+            load(i,i!==progress.current||world.finish)
+          })
+          b.disabled=!enabled
+          if(progress.memories.includes(i)) el('div',p,t(route.memory))
+        }
+      }
+      if(progress.finished) button(p,label('endless'),()=>location.assign('?scene=endless'))
+      if(progress.finished && routes.slice(0,15).every((_,i)=>progress.memories.includes(i)))
+        button(p,t(chapters[4]!),ending)
+    })
+  }
+  function ending() {
+    h.modal(t(chapters[4]!),p=>{el('div',p,label('end')); button(p,t(ui.book),()=>book(), 'primary')},()=>book())
+  }
+  function score(p:HTMLElement) {
+    const marks=goals(world)
+    el('div',p,['jar','flame','lamps'].map((k,i)=>((marks&(1<<i))?'◆ ':'◇ ')+label(k)).join('  ·  '))
+  }
+  function complete() {
+    save()
+    const current=progress.current
+    h.modal(t(world.route.name),p=>{
+      el('div',p,progress.lost?label('lost'):t(world.route.memory))
+      score(p)
+      if(world.route.id==='endless') button(p,t(ui.next),()=>{
+        world=makeWorld(endless(world.tick),fresh()); h.resume()
+      },'primary')
+      else if(labs[scene]) button(p,label('replay'),()=>{world=makeWorld(labs[scene]!);h.resume()})
+      else {
+        if(current<14) button(p,t(ui.next),()=>load(current+1),'primary')
+        if(current===14 && routes.slice(0,15).every((_,i)=>progress.memories.includes(i))) button(p,t(chapters[4]!),ending,'primary')
+        button(p,label('replay'),()=>load(current))
+      }
+      button(p,t(ui.book),()=>book())
+    },()=>book())
+  }
+  const tools=workshop(h,()=>world,view.project,route=>{
+    sandbox=true
+    const next=makeWorld(route,progress)
+    teleport(next,world.x,world.y)
+    world=next
+  })
+  const menu=h.menu(view.stage,store,()=>progress,(p:Progress)=>{
+    progress=p;load(p.current,false)
+  },p=>{
+    el('div',p,t(world.route.name)+' · '+t(world.route.request))
+    score(p)
+    button(p,t(ui.book),()=>book())
+    button(p,t(ui.help),()=>h.modal(t(ui.help),body=>{el('div',body,label('help'))},menu.pause))
+    button(p,label('replay'),()=>labs[scene]?location.reload():load(progress.current))
+    if(params.has('debug')||scene==='editor'||scene==='yard') {
+      button(p,label('scene'),()=>book(true))
+      button(p,t(ui.editor),()=>{h.resume();tools.edit()})
+    }
+  },p=>{
+    const modes:Difficulty[]=['calm','story','dark']
+    options(p,label('mode'),modes.map(label),modes.indexOf(progress.mode),i=>{progress.mode=modes[i]!;save()})
+  })
+  if(scene==='yard') button(h.actions,t(ui.tune),tools.tune)
+  const loop=run({
+    game:'scroller',hz:120,input:h.input,canvas:h.canvas,
+    pause:menu.pause,hidden:save,
+    reset:seed=>{progress=fresh();world=makeWorld(labs[scene]??routes[Math.max(requested,0)]!,progress,seed)},
+    teleport:(x,y)=>teleport(world,x,y),
+    state:()=>({x:world.x,y:world.y,tick:world.tick,oil:world.oil,scene:world.route.id,
+      grounded:!!feet(world),rider:feet(world)?.tile,progress:world.progress,finish:world.finish,action:action(world)}),
+    world:()=>world,stats:()=>view.stage.stats(),
+    extensions:{loadScene:(id:string)=>{const route=routes.find(r=>r.id===id)??labs[id];if(route)world=makeWorld(route)},
+      spawn:(kind:string,x:number)=>world.spirits.push({kind,x,home:x,y:350,safe:false,at:0,warning:0,grab:0,dir:0,chase:false,gone:false})},
+    tick:cmd=>{
+      world.reduce=h.prefs.reduce
+      tick(world,cmd)
+      for(const event of world.events) {
+        mix.effect(event.kind)
+        if(['lamp','save','jar','memory','lost','wake'].includes(event.kind)) save()
+        if(['lamp','banish','hurt','jump','deliver'].includes(event.kind)) h.vibrate(event.kind==='hurt'?50:15)
+        if(['call','glint','lost','hands','missing','water','wake','memory'].includes(event.kind)) h.toast(label(event.kind))
+      }
+      if(world.finish&&!testing) complete()
+    },
+    render:(alpha,dt)=>{
+      view.render(world,alpha,dt)
+      mix.update(feet(world)?.tile==='boat'||world.wet?'amb-river':'amb-crickets',
+        world.finish&&progress.finished?'mus-nw-dawn':'mus-nw-ch'+world.route.chapter)
+      const a=action(world),item=world.route.item
+      act.textContent=label(a)
+      jump.hidden=!h.input.classic
+      drop.hidden=!(world.cargo && (item==='fish'||item==='oil'))
+      drop.textContent=item==='oil'?label('use'):t(ui.drop)
+      act.style.setProperty('--oil',world.oil+'%')
+      h.info.textContent=(world.cargo?label(item)+'  ·  ':'')+'✧ '+world.progress.jars.length+'/'+world.route.jars.length
+      h.hint.textContent=feet(world)?.tile==='boat'?label('board'):world.x<460?label('movement'):
+        a!=='swing'?label(a)+'  ·  X':''
+    },
+  })
+  h.bind(loop.pause)
+  window.addEventListener('pagehide',save)
+  if(scene==='book') book()
+  else if(scene==='settings') menu.setup()
+  else if(scene==='editor') tools.edit()
+  else if(scene==='select') book(true)
+  else if(!testing) h.toast(t(world.route.name)+'\n'+t(world.route.request),5400)
+}

@@ -1,0 +1,100 @@
+{
+  "id": "walk-08",
+  "chapter": 3,
+  "bonus": false,
+  "name": {
+    "en": "Water in the furrows",
+    "bn": "আলের ফাঁকে জল"
+  },
+  "item": "letter",
+  "request": {
+    "en": "Use the raised path. The ink runs in water.",
+    "bn": "আল দিয়ে যাও। জলে কালি ধুয়ে যায়।"
+  },
+  "memory": {
+    "en": "A whole year of news on a single page.",
+    "bn": "এক পাতায় সারা বছরের খবর।"
+  },
+  "jars": [
+    3,
+    23,
+    47
+  ],
+  "keepsake": 43,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "lane",
+    "bridge",
+    "marsh",
+    "gap",
+    "marsh",
+    "lane",
+    "marsh",
+    "lane",
+    "lane",
+    "marsh",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "marsh",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "marsh",
+    "bridge",
+    "marsh",
+    "gap",
+    "marsh",
+    "lane",
+    "bank",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "thief",
+      "safe": true
+    },
+    {
+      "at": 27,
+      "kind": "thief",
+      "safe": false
+    },
+    {
+      "at": 45,
+      "kind": "thief",
+      "safe": false
+    },
+    {
+      "at": 48,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

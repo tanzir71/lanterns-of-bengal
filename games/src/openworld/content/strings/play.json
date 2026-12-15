@@ -1,0 +1,406 @@
+{
+  "foot": {
+    "en": "On foot",
+    "bn": "হেঁটে"
+  },
+  "rickshaw": {
+    "en": "Rickshaw",
+    "bn": "রিকশা"
+  },
+  "bicycle": {
+    "en": "Bicycle",
+    "bn": "সাইকেল"
+  },
+  "nouka": {
+    "en": "Nouka",
+    "bn": "নৌকা"
+  },
+  "day": {
+    "en": "Day",
+    "bn": "দিন"
+  },
+  "fare": {
+    "en": "Take a passenger",
+    "bn": "যাত্রী নিই"
+  },
+  "load": {
+    "en": "Carry a sack",
+    "bn": "বস্তা বয়ে দিই"
+  },
+  "ferry": {
+    "en": "Ferry passengers",
+    "bn": "খেয়া পার করি"
+  },
+  "delivery": {
+    "en": "Deliver goods",
+    "bn": "মাল পৌঁছে দিই"
+  },
+  "available": {
+    "en": "Work nearby",
+    "bn": "কাছের কাজ"
+  },
+  "pay": {
+    "en": "Pay",
+    "bn": "মেটাই"
+  },
+  "finish": {
+    "en": "Hand over",
+    "bn": "পৌঁছে দিই"
+  },
+  "leave": {
+    "en": "Get off",
+    "bn": "নামি"
+  },
+  "enter": {
+    "en": "Get on",
+    "bn": "উঠি"
+  },
+  "rent": {
+    "en": "Rent today",
+    "bn": "আজ ভাড়া"
+  },
+  "buy": {
+    "en": "Buy",
+    "bn": "কিনি"
+  },
+  "tea": {
+    "en": "Tea for everyone",
+    "bn": "সবার চা"
+  },
+  "repair": {
+    "en": "Repair",
+    "bn": "সারাই"
+  },
+  "oil": {
+    "en": "Lantern oil",
+    "bn": "লণ্ঠনের তেল"
+  },
+  "sleep": {
+    "en": "Sleep until dawn",
+    "bn": "ভোর পর্যন্ত ঘুম"
+  },
+  "wait": {
+    "en": "Wait until night",
+    "bn": "রাত পর্যন্ত অপেক্ষা"
+  },
+  "assist": {
+    "en": "Assist",
+    "bn": "সহায়তা"
+  },
+  "slow": {
+    "en": "Slower traffic",
+    "bn": "ধীর যানবাহন"
+  },
+  "bright": {
+    "en": "Brighter nights",
+    "bn": "উজ্জ্বল রাত"
+  },
+  "steer": {
+    "en": "Steering help",
+    "bn": "চালাতে সহায়তা"
+  },
+  "moreTime": {
+    "en": "Extra delivery time",
+    "bn": "বাড়তি সময়"
+  },
+  "poor": {
+    "en": "You need more taka. Carry sacks at the ghat or bazaar.",
+    "bn": "আরও টাকা চাই। ঘাটে বা বাজারে বস্তা বয়ে আয় করো।"
+  },
+  "vehicle": {
+    "en": "Bring the right vehicle for this job.",
+    "bn": "এই কাজের উপযুক্ত যান নিয়ে আসো।"
+  },
+  "bank": {
+    "en": "Move closer to the bank.",
+    "bn": "পাড়ের কাছে চলো।"
+  },
+  "morning": {
+    "en": "Dawn in Jonakipur",
+    "bn": "জোনাকিপুরে ভোর"
+  },
+  "faint": {
+    "en": "You woke at home. Your savings are safe.",
+    "bn": "বাড়িতে ঘুম ভাঙল। জমানো টাকা অক্ষত আছে।"
+  },
+  "trouble": {
+    "en": "Complaint",
+    "bn": "অভিযোগ"
+  },
+  "fine": {
+    "en": "Fine",
+    "bn": "জরিমানা"
+  },
+  "sorry": {
+    "en": "Apologise",
+    "bn": "ক্ষমা চাই"
+  },
+  "standing": {
+    "en": "Standing",
+    "bn": "সুনাম"
+  },
+  "known": {
+    "en": "Familiar face",
+    "bn": "চেনা মুখ"
+  },
+  "stranger": {
+    "en": "Stranger",
+    "bn": "অচেনা"
+  },
+  "close": {
+    "en": "One of us",
+    "bn": "আপন"
+  },
+  "respect": {
+    "en": "Respected",
+    "bn": "সম্মান"
+  },
+  "abandon": {
+    "en": "Leave this job",
+    "bn": "কাজ ছাড়ি"
+  },
+  "fair": {
+    "en": "Fair price",
+    "bn": "ন্যায্য দর"
+  },
+  "counter": {
+    "en": "Counteroffer",
+    "bn": "পাল্টা দর"
+  },
+  "deal": {
+    "en": "Accept",
+    "bn": "রাজি"
+  },
+  "closed": {
+    "en": "Shutters down. Come back in the morning.",
+    "bn": "দোকান বন্ধ। সকালে এসো।"
+  },
+  "work": {
+    "en": "Work",
+    "bn": "কাজ"
+  },
+  "talk": {
+    "en": "Talk",
+    "bn": "কথা বলি"
+  },
+  "interact": {
+    "en": "Interact",
+    "bn": "কথা"
+  },
+  "go": {
+    "en": "Set route",
+    "bn": "পথ বাছি"
+  },
+  "route": {
+    "en": "Route",
+    "bn": "পথ"
+  },
+  "accepted": {
+    "en": "Follow the gold route.",
+    "bn": "সোনালি পথে চলো।"
+  },
+  "paid": {
+    "en": "Earned",
+    "bn": "আয়"
+  },
+  "hurt": {
+    "en": "You lost courage. Swing the lantern.",
+    "bn": "সাহস কমেছে। লণ্ঠন দোলাও।"
+  },
+  "stolen": {
+    "en": "The fish thief got your catch.",
+    "bn": "মেছো ভূত মাছ নিয়ে গেল।"
+  },
+  "dusk": {
+    "en": "Evening falls. Lamps are coming on.",
+    "bn": "সন্ধ্যা নামল। বাতি জ্বলছে।"
+  },
+  "dolil": {
+    "en": "Dolil · The deed",
+    "bn": "দলিল"
+  },
+  "grandmother": {
+    "en": "Dadi · The flood took our deed. Old Anwar kept half the village’s papers. Work five crossings for him at Majhir Ghat.",
+    "bn": "দাদি · বন্যায় আমাদের দলিল ভেসে গেছে। আনোয়ার মাঝির কাছে অর্ধেক গ্রামের কাগজ ছিল। মাঝির ঘাটে পাঁচবার খেয়া দাও।"
+  },
+  "boatman": {
+    "en": "Anwar · Take me over to the char after dark. Bring your boat to Majhir Ghat tonight.",
+    "bn": "আনোয়ার · আঁধার নামলে আমাকে চরে নাও। রাতে মাঝির ঘাটে নৌকা এনো।"
+  },
+  "crossing": {
+    "en": "A lamp with no reflection is an aleya. Land on the char and search the old hut tonight.",
+    "bn": "জলে যে আলোর ছায়া নেই তা আলেয়া। চরে নেমে আজ রাতেই পুরোনো কুঁড়েতে খোঁজো।"
+  },
+  "letter": {
+    "en": "A boat stamp on an old letter. Return home on a later night. A quiet walker knows the way.",
+    "bn": "পুরোনো চিঠিতে নৌকার ছাপ। অন্য এক রাতে বাড়ি ফিরো। নীরব পথিক পথ চেনে।"
+  },
+  "guide": {
+    "en": "Follow the wandering lantern north from home. Keep yours still. Wait until the walker reaches the banyan.",
+    "bn": "বাড়ি থেকে চলন্ত আলোটির পিছু নিয়ে উত্তরে চলো। আলো দোলাবে না। পথিক বটতলায় পৌঁছানো পর্যন্ত অপেক্ষা করো।"
+  },
+  "deed": {
+    "en": "A tin box between the roots. Carry the deed to the union clerk by day, between 08:00 and 17:00.",
+    "bn": "শিকড়ের মাঝে টিনের বাক্স। সকাল আটটা থেকে বিকেল পাঁচটার মধ্যে দলিলটি ইউনিয়ন দপ্তরে নিয়ে যাও।"
+  },
+  "recorded": {
+    "en": "The clerk closes the register. Your family’s name is in the book again. All future jobs earn a permanent tip.",
+    "bn": "কেরানি খাতা বন্ধ করলেন। তোমাদের নাম আবার খাতায় উঠেছে। এখন থেকে প্রতি কাজে বাড়তি বকশিশ পাবে।"
+  },
+  "story": {
+    "en": "Follow the story",
+    "bn": "গল্পের পথে"
+  },
+  "sacks": {
+    "en": "Sacks",
+    "bn": "বস্তা"
+  },
+  "paper": {
+    "en": "Paper",
+    "bn": "কাগজ"
+  },
+  "bricks": {
+    "en": "Bricks",
+    "bn": "ইট"
+  },
+  "fish": {
+    "en": "Hilsa",
+    "bn": "ইলিশ"
+  },
+  "passenger": {
+    "en": "Passenger",
+    "bn": "যাত্রী"
+  },
+  "pots": {
+    "en": "Clay pots",
+    "bn": "হাঁড়ি"
+  },
+  "basket": {
+    "en": "Basket",
+    "bn": "ঝুড়ি"
+  },
+  "mood": {
+    "en": "Mood",
+    "bn": "মেজাজ"
+  },
+  "details": {
+    "en": "Job details",
+    "bn": "কাজের বিবরণ"
+  },
+  "drop": {
+    "en": "Drop fish",
+    "bn": "মাছ রাখি"
+  },
+  "aleya": {
+    "en": "Real lights shine on the water.",
+    "bn": "আসল আলো জলে ঝলমল করে।"
+  },
+  "drifter": {
+    "en": "Something stirs in the dark.",
+    "bn": "অন্ধকারে কী যেন নড়ে।"
+  },
+  "thief": {
+    "en": "Protect the fish.",
+    "bn": "মাছ সামলে রেখো।"
+  },
+  "bump": {
+    "en": "A bump on the road",
+    "bn": "পথে ধাক্কা"
+  },
+  "intro": {
+    "en": "Slide on the left to move. Follow the gold arrow south to the river. At Majhir Ghat, carry sacks or rent a boat for ৳40.",
+    "bn": "বাঁ দিকে আঙুল সরিয়ে চলো। সোনালি তীর ধরে দক্ষিণে নদীর দিকে যাও। মাঝির ঘাটে বস্তা বও বা ৪০ টাকায় নৌকা ভাড়া নাও।"
+  },
+  "controls": {
+    "en": "Move with WASD, arrows or the left thumb. Shift runs. X interacts. E boards or leaves. B rings the bell. Space swings the lantern. P pauses. Tap the radar to choose a destination.",
+    "bn": "বাঁ দিকে আঙুল সরাও অথবা WASD ও তীর চিহ্ন। Shift দৌড়, X কথা, E ওঠানামা, B ঘণ্টা, Space আলো দোলানো, P বিরতি। গন্তব্য বাছতে মানচিত্রে চাপো।"
+  },
+  "majhi": {
+    "en": "Majhi Para",
+    "bn": "মাঝিপাড়া"
+  },
+  "middle": {
+    "en": "Modhdho Para",
+    "bn": "মধ্যপাড়া"
+  },
+  "pal": {
+    "en": "Pal Para",
+    "bn": "পালপাড়া"
+  },
+  "bandh": {
+    "en": "Embankment",
+    "bn": "বাঁধ"
+  },
+  "fields": {
+    "en": "Paddy fields",
+    "bn": "ধানখেত"
+  },
+  "yard": {
+    "en": "Try the bicycle to the west, the rickshaw to the east and the boat at the ghat.",
+    "bn": "পশ্চিমে সাইকেল, পূর্বে রিকশা আর ঘাটে নৌকা চালিয়ে দেখো।"
+  },
+  "bhor": {
+    "en": "Dawn",
+    "bn": "ভোর"
+  },
+  "shokal": {
+    "en": "Morning",
+    "bn": "সকাল"
+  },
+  "dupur": {
+    "en": "Noon",
+    "bn": "দুপুর"
+  },
+  "bikel": {
+    "en": "Afternoon",
+    "bn": "বিকেল"
+  },
+  "shondha": {
+    "en": "Dusk",
+    "bn": "সন্ধ্যা"
+  },
+  "raat": {
+    "en": "Night",
+    "bn": "রাত"
+  },
+  "north": {
+    "en": "N",
+    "bn": "উ"
+  },
+  "speed": {
+    "en": "Speed",
+    "bn": "গতি"
+  },
+  "price": {
+    "en": "Price",
+    "bn": "দর"
+  },
+  "lost": {
+    "en": "Spoiled",
+    "bn": "নষ্ট"
+  },
+  "bark0": {
+    "en": "Tea is ready. Sit a while.",
+    "bn": "চা তৈরি। একটু বসো।"
+  },
+  "bark1": {
+    "en": "Give the children room by the school.",
+    "bn": "স্কুলের কাছে বাচ্চাদের পথ দিও।"
+  },
+  "bark2": {
+    "en": "The water runs east today.",
+    "bn": "আজ স্রোত পুব দিকে।"
+  },
+  "bark3": {
+    "en": "Listen for the bell at the bend.",
+    "bn": "বাঁকে ঘণ্টা শুনে চলো।"
+  },
+  "bark4": {
+    "en": "Last light before the crossing.",
+    "bn": "পারাপারের আগে শেষ আলো।"
+  },
+  "bark5": {
+    "en": "That wandering flame casts no reflection.",
+    "bn": "ওই ঘুরে বেড়ানো আলোর ছায়া নেই।"
+  }
+}

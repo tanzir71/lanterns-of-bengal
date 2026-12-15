@@ -1,0 +1,65 @@
+{
+  "id": "walk-20",
+  "chapter": 5,
+  "bonus": true,
+  "name": {
+    "en": "Bread at dawn",
+    "bn": "ভোরের রুটি"
+  },
+  "item": "child",
+  "request": {
+    "en": "Walk together to the first bakery.",
+    "bn": "একসঙ্গে রুটির দোকানে চলো।"
+  },
+  "memory": {
+    "en": "The very first loaf is yours.",
+    "bn": "প্রথম রুটি তোমার।"
+  },
+  "jars": [
+    3,
+    10,
+    17
+  ],
+  "keepsake": 13,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "van",
+    "lane",
+    "bridge",
+    "lane",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "van",
+    "van",
+    "steps",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 4,
+      "kind": "caller",
+      "safe": true
+    },
+    {
+      "at": 11,
+      "kind": "caller",
+      "safe": false
+    },
+    {
+      "at": 19,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

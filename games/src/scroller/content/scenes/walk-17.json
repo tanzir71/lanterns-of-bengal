@@ -1,0 +1,70 @@
+{
+  "id": "walk-17",
+  "chapter": 2,
+  "bonus": true,
+  "name": {
+    "en": "Stars on the char",
+    "bn": "চরের তারা"
+  },
+  "item": "oil",
+  "request": {
+    "en": "Light the island landing.",
+    "bn": "চরের ঘাটে আলো জ্বালাও।"
+  },
+  "memory": {
+    "en": "The stars float with us.",
+    "bn": "তারাও আমাদের সঙ্গে ভাসে।"
+  },
+  "jars": [
+    3,
+    10,
+    17
+  ],
+  "keepsake": 13,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "ferry",
+    "lane",
+    "ferry",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "ferry",
+    "ferry",
+    "steps",
+    "gap",
+    "ferry",
+    "lane",
+    "ferry",
+    "lane",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 4,
+      "kind": "aleya",
+      "safe": true
+    },
+    {
+      "at": 11,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 15,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 18,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

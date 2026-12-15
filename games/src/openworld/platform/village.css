@@ -1,0 +1,10 @@
+.playing .radar { position: absolute; left: var(--edge); top: max(74px, 13%); padding: 3px; background: #081723ce; border: 1px solid #eed89a77; }
+.radar svg { height: clamp(70px, 19vh, 126px); width: auto; opacity: .89; }
+.region-map { width: 100%; aspect-ratio: 576/448; background: #13212d; touch-action: none; }
+.region-map svg { width: 100%; height: 100%; display: block; }
+.playing .panel .story-card { color: #f6dfb0; border-left: 2px solid #c08b4b; padding: 6px 14px; }
+.playing .route { text-align: left; padding: 4px 10px; color: #ffe09c; }
+@media (max-height: 460px) {
+  .playing .radar { top: 62px; }
+  .region-map { max-width: 44dvh; align-self: center; }
+}

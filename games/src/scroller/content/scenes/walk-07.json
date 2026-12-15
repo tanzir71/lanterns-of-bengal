@@ -1,0 +1,96 @@
+{
+  "id": "walk-07",
+  "chapter": 3,
+  "bonus": false,
+  "name": {
+    "en": "Silver scales",
+    "bn": "রুপালি আঁশ"
+  },
+  "item": "fish",
+  "request": {
+    "en": "Bring the hilsa. Swing when the scales flash.",
+    "bn": "ইলিশটা নিয়ে এসো। আঁশ চকচক করলেই আলো দোলাবে।"
+  },
+  "memory": {
+    "en": "One fish feeds three houses tonight.",
+    "bn": "আজ এক মাছে তিন বাড়ির ভাত হবে।"
+  },
+  "jars": [
+    3,
+    22,
+    43
+  ],
+  "keepsake": 39,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "bridge",
+    "stile",
+    "marsh",
+    "steps",
+    "marsh",
+    "lane",
+    "marsh",
+    "lane",
+    "lane",
+    "marsh",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "marsh",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "marsh",
+    "lane",
+    "marsh",
+    "lane",
+    "marsh",
+    "lane",
+    "bank",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "thief",
+      "safe": true
+    },
+    {
+      "at": 25,
+      "kind": "thief",
+      "safe": false
+    },
+    {
+      "at": 41,
+      "kind": "thief",
+      "safe": false
+    },
+    {
+      "at": 44,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

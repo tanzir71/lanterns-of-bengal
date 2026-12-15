@@ -23,7 +23,7 @@ function glow(c: Brush, x: number, y: number, r: number, color: string) {
   c.fillRect(x - r, y - r, 2 * r, 2 * r)
 }
 
-function palm(c: Brush, x: number, y: number, size: number, ink: string) {
+export function palm(c: Brush, x: number, y: number, size: number, ink: string) {
   c.save()
   c.translate(x, y)
   c.scale(size, Math.abs(size))
@@ -53,7 +53,7 @@ function palm(c: Brush, x: number, y: number, size: number, ink: string) {
   c.restore()
 }
 
-function boat(c: Brush, night: boolean) {
+export function boat(c: Brush, night: boolean) {
   const ink = '#0a1825'
   if (night) {
     // Woven canopy, bamboo hoops and a lamp at the bow.

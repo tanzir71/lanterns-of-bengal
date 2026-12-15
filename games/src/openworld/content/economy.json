@@ -1,0 +1,33 @@
+{
+  "start": 40,
+  "rent": {
+    "foot": 0,
+    "bicycle": 0,
+    "rickshaw": 60,
+    "nouka": 40
+  },
+  "buy": {
+    "foot": 0,
+    "bicycle": 300,
+    "rickshaw": 750,
+    "nouka": 1000
+  },
+  "tea": 15,
+  "oil": 25,
+  "repair": 40,
+  "fine": 50,
+  "pay": {
+    "fare": 30,
+    "delivery": 52,
+    "ferry": 10,
+    "load": 8
+  },
+  "premium": 1.6,
+  "tip": 0.15,
+  "tiers": [
+    0,
+    25,
+    50,
+    80
+  ]
+}

@@ -1,0 +1,53 @@
+# O3 · top down
+
+## Purpose
+
+Read houses, roofs, paths and river traffic through the day.
+
+## Context and orientation
+
+Read [O3 in the roadmap](../ROADMAP.md) with [the design](../openworld/GAME_DESIGN.md). The starting point is `games/src/openworld/main.ts`. The original game stays at the site root.
+
+## Steps
+
+Use flat sprites for road users and mesh buildings with shaded faces. Drive illumination from the clock.
+
+Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
+
+## Acceptance checklist
+
+- [ ] Open `/openworld/?scene=play` on a phone. Look for occlusion at the tong and compare dusk with night.
+- [ ] After the testing waiver ends, run `npm run verify` and record evidence against O3 in [the roadmap](../ROADMAP.md).
+
+## Owner's gate
+
+Look for occlusion at the tong and compare dusk with night. Feedback is deferred by request.
+
+## Out of scope
+
+Changes to the original game, new dependencies and automatic approval of artwork or music.
+
+## Interfaces and dependencies
+
+Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer reads state from `games/src/openworld/sim/` and the browser sends commands through `games/src/engine/platform/input.ts`.
+
+## Progress
+
+- [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [ ] Review and acceptance evidence.
+
+## Decision Log
+
+2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
+
+## Surprises and discoveries
+
+No observations from playtests.
+
+## Outcomes and retrospective
+
+The elevated roofs, trees, traffic, pedestrians, boat and player are code-drawn. Time of day controls the ambient buffer. Painted masters and sheets remain unapproved.
+
+## Unverified
+
+Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for O3. The owner requested the test waiver on 2026-12-15.

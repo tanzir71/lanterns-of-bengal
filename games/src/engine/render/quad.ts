@@ -1,5 +1,5 @@
 import {
-  CanvasTexture, NearestFilter, Mesh, MeshBasicMaterial, OrthographicCamera,
+  CanvasTexture, LinearFilter, Mesh, MeshBasicMaterial, OrthographicCamera,
   PlaneGeometry, Scene, SRGBColorSpace, WebGLRenderer,
 } from 'three'
 
@@ -24,17 +24,14 @@ export function drawQuad(canvas: HTMLCanvasElement, paint: Paint) {
     const width = Math.max(1, Math.round(canvas.clientWidth * ratio))
     const height = Math.max(1, Math.round(canvas.clientHeight * ratio))
     renderer.setSize(width, height, false)
-    // Keep the WebGL canvas at device resolution. Only the scenery uses
-    // chunky texels, so the browser still shapes small Bangla labels cleanly.
-    const pixel = Math.max(1, Math.round(Math.min(width, height) / 245))
-    surface.width = Math.round(width / pixel)
-    surface.height = Math.round(height / pixel)
+    surface.width = width
+    surface.height = height
     paint(ctx, surface.width, surface.height)
     material.map?.dispose()
     const texture = new CanvasTexture(surface)
     texture.colorSpace = SRGBColorSpace
     texture.generateMipmaps = false
-    texture.magFilter = texture.minFilter = NearestFilter
+    texture.magFilter = texture.minFilter = LinearFilter
     material.map = texture
     renderer.render(scene, camera)
     canvas.dataset.ready = '1'

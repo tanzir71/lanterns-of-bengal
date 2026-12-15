@@ -20,7 +20,8 @@
     "check:site": "node tools/check-site.mjs",
     "verify": "node tools/verify.mjs",
     "deploy:wait": "node tools/wait-for-deploy.mjs",
-    "art": "node tools/art/run.mjs"
+    "art": "node tools/art/run.mjs",
+    "audio:validate": "node tools/audio/run.mjs validate"
   },
   "dependencies": {
     "@fontsource/baloo-da-2": "5.3.1",

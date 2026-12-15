@@ -6,8 +6,8 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 | | |
 |---|---|
-| Milestone | F1 shipped. Awaiting the owner's phone check before F2 in a fresh session. |
-| Current plan | `docs/plans/foundation.md` |
+| Milestone | F2–O6 development preview. Acceptance and external artwork and music decisions remain open. |
+| Current plan | [Night walk](plans/s7-night-walk.md) and [open world](plans/o6-dolil.md) |
 | Last site commit and build | F1 `d034f9b`, build `c4ef078` confirmed live after 31 s |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
@@ -15,7 +15,11 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 ## Blockers and questions for the owner
 
-**F1 phone check.** Open [the preview](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=c4ef078). Do The Night Walk and Open World show the same build ID as the preview (`c4ef078`)? Does the original still play normally, and do the new screens feel like the original? Record the answer here before F2.
+The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
+
+- The games use code-drawn illustrations and locally hosted Doto and Intel One Mono. A0 smoke measurements and generated art approval are outstanding. No protected pipeline or art threshold was changed.
+- The shipped effects and ambience come from four CC0 sources. The Suno ledger has no kept takes. No original-game audio is included.
+- Campaign saves are separate. Direct links to scene selection, individual walks and the yards run without writing campaign autosaves.
 
 ## Decisions
 
@@ -23,6 +27,8 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 
 | Date | Decision | Where it applies |
 |---|---|---|
+| 2026-12-15 | "the visual don't need to be pixelated, just the text, fonts, etc is fine." | Keep the retro type. Use smooth scenery, characters and vehicles. |
+| 2026-12-15 | "skip all testing and just finish the whole roadmap" | Continue through the milestones without waiting for playtests or running test suites. Retain the push guard. |
 | 2026-12-15 | "try to preserve the existing font and retro gaming aesthetics of the original existing 2d game" | Both games and preview, `docs/ART_BIBLE.md` section 6 |
 | 2026-12-15 | "any music it needs should be generated via suno, and sound effects from open source resources"; "have it do it via built-in browser" | `docs/AUDIO.md` (ADR-025) |
 | 2026-12-15 | "never use github actions, directly push to main" | Shipping: the built site is committed and published from the branch root (ADR-020) |
@@ -88,7 +94,7 @@ Side-scroller report (delivery):
 
 ## Known issues
 
-(none yet)
+Phone behaviour, frame budgets, scene completion, handling and language review remain unverified. The preview still needs generated art approval and owner-selected music. The plans flag incomplete tools and artwork.
 
 ## Session log
 

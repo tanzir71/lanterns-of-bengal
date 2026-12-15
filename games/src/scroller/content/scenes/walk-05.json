@@ -1,0 +1,100 @@
+{
+  "id": "walk-05",
+  "chapter": 2,
+  "bonus": false,
+  "name": {
+    "en": "Lamps without shadows",
+    "bn": "ছায়াহীন আলো"
+  },
+  "item": "mango",
+  "request": {
+    "en": "Carry the basket past the lights that cast no reflection.",
+    "bn": "যে আলোর ছায়া নেই, তার পাশ দিয়ে ঝুড়ি নিয়ে যাও।"
+  },
+  "memory": {
+    "en": "We count the lamps by their reflections.",
+    "bn": "জলে আলো গুনেই আমরা পথ চিনি।"
+  },
+  "jars": [
+    3,
+    23,
+    47
+  ],
+  "keepsake": 43,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "ferry",
+    "lane",
+    "ferry",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "ferry",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "ferry",
+    "pier",
+    "lane",
+    "ferry",
+    "bridge",
+    "ferry",
+    "lane",
+    "bridge",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "aleya",
+      "safe": true
+    },
+    {
+      "at": 27,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 45,
+      "kind": "aleya",
+      "safe": false
+    },
+    {
+      "at": 48,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

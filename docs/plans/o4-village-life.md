@@ -1,0 +1,53 @@
+# O4 · village life
+
+## Purpose
+
+Find the people of Jonakipur as they go to work and head home.
+
+## Context and orientation
+
+Read [O4 in the roadmap](../ROADMAP.md) with [the design](../openworld/GAME_DESIGN.md). The starting point is `games/src/openworld/main.ts`. The original game stays at the site root.
+
+## Steps
+
+Advance a 24-minute clock and named schedules. Vary traffic, crowds and shop access by place and time.
+
+Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
+
+## Acceptance checklist
+
+- [ ] Open `/openworld/?scene=play` on a phone. Follow a rickshaw on the left and return to a shuttered shop at dawn.
+- [ ] After the testing waiver ends, run `npm run verify` and record evidence against O4 in [the roadmap](../ROADMAP.md).
+
+## Owner's gate
+
+Follow a rickshaw on the left and return to a shuttered shop at dawn. Feedback is deferred by request.
+
+## Out of scope
+
+Changes to the original game, new dependencies and automatic approval of artwork or music.
+
+## Interfaces and dependencies
+
+Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer reads state from `games/src/openworld/sim/` and the browser sends commands through `games/src/engine/platform/input.ts`.
+
+## Progress
+
+- [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [ ] Review and acceptance evidence.
+
+## Decision Log
+
+2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
+
+## Surprises and discoveries
+
+No observations from playtests.
+
+## Outcomes and retrospective
+
+`openworld/sim/life.ts` maintains schedules, crowd and traffic populations, shop hours and the day cycle. Characters offer bilingual ambient lines. River and cricket beds respond to place and time.
+
+## Unverified
+
+Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for O4. The owner requested the test waiver on 2026-12-15.

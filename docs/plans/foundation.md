@@ -91,17 +91,19 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 - [x] 2026-12-15 22:34 Dhaka. F1.3 confirmed no workflow, hook path `.codex/git-hooks`, clean frozen paths and `i/lf w/crlf` for all six frozen text files.
 - [x] 2026-12-15 22:37 Dhaka. F1.4 shipped `cac1d91`, build `01f6104`, live in 21 s. Chromium followed both live links and returned to the preview.
 - [x] 2026-12-15 22:47 Dhaka. F1 visual revision `d034f9b`, build `c4ef078`, live in 31 s. A second clean clone passed `npm ci`, `npm run check:site` and all six steps of `npm run verify`. The live `node tests/e2e/titles.mjs` check confirmed both local fonts, languages, WebGL 2 and build IDs. Inspected the new captures and tested movement in the original again.
-- [ ] F2.1 Core
-- [ ] F2.2 Platform
+- [x] 2026-12-15 23:24 Dhaka. F2.1 Core source and replay harness added.
+- [x] 2026-12-15 23:24 Dhaka. F2.2 Platform, input and deterministic hook added.
 - [ ] F2.3 Headless WebGL spike
 - [ ] F2.4 Verify complete; shipped
-- [ ] F3.1 Canvas and tiers
-- [ ] F3.2 Sprite batch
-- [ ] F3.3 Light buffer
+- [x] 2026-12-15 23:24 Dhaka. F3.1 Canvas and tiers implemented.
+- [x] 2026-12-15 23:24 Dhaka. F3.2 Sprite batch implemented.
+- [x] 2026-12-15 23:24 Dhaka. F3.3 Light buffer implemented.
 - [ ] F3.4 Benchmarks; shipped
 - [ ] Gate F3 decisions recorded in `docs/STATUS.md`
 
 ## Decision Log
+
+- 2026-12-15 F2–F3. The owner waived tests and asked for continuous delivery. Added the smoke runner without executing it. The owner clarified that the retro effect belongs in the typography. Use linear filtering and device-resolution illustration in both games.
 
 - 2026-12-15 F1. Vite injects the first seven characters of `computeSourceHash()`. The displayed ID identifies the loaded code even if a newer version is already available. The title art is drawn in code on resize. The labels use DOM text and bundled fonts.
 - 2026-12-15 F1. `node tests/e2e/titles.mjs [project-root-URL]` follows the actual preview links and switches languages. F2 adds the deterministic hook and browser step to verify.
@@ -124,4 +126,4 @@ F1 proved branch publishing, including files under `_app/`. The title pages are 
 
 ## Unverified
 
-F1 still needs the owner's phone check. Chromium emulation covers navigation, WebGL 2 and the language switch. The F2 simulation hook and F3 hardware performance checks come later.
+The owner waived the phone check and further test runs. Runtime behaviour from F2 onward and the F3 hardware performance targets are unverified.

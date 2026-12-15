@@ -1,0 +1,53 @@
+# S3 · scenes
+
+## Purpose
+
+Follow three errands, keep a notebook and return to a checkpoint.
+
+## Context and orientation
+
+Read [S3 in the roadmap](../ROADMAP.md) with [the design](../scroller/DESIGN.md). The starting point is `games/src/scroller/main.ts`. The original game stays at the site root.
+
+## Steps
+
+Describe reusable terrain and scene order in data. Assemble it in the sim and expose placement and export in an editor.
+
+Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
+
+## Acceptance checklist
+
+- [ ] Open `/scroller/?scene=book` on a phone. Complete a handoff and revisit the memory from the notebook. Export an edited route and saved progress.
+- [ ] After the testing waiver ends, run `npm run verify` and record evidence against S3 in [the roadmap](../ROADMAP.md).
+
+## Owner's gate
+
+Complete a handoff and revisit the memory from the notebook. Export an edited route and saved progress. Feedback is deferred by request.
+
+## Out of scope
+
+Changes to the original game, new dependencies and automatic approval of artwork or music.
+
+## Interfaces and dependencies
+
+Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer reads state from `games/src/scroller/sim/` and the browser sends commands through `games/src/engine/platform/input.ts`.
+
+## Progress
+
+- [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [ ] Review and acceptance evidence.
+
+## Decision Log
+
+2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
+
+## Surprises and discoveries
+
+No observations from playtests.
+
+## Outcomes and retrospective
+
+Scene JSON, terrain templates and a schema feed `scroller/sim/world.ts`. `?scene=editor` adjusts terrain and drags objects between chunks. The notebook reads persistent wicks and memories. Full route bot coverage remains open.
+
+## Unverified
+
+Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for S3. The owner requested the test waiver on 2026-12-15.

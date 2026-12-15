@@ -1,0 +1,95 @@
+{
+  "id": "walk-14",
+  "chapter": 5,
+  "bonus": false,
+  "name": {
+    "en": "The market van",
+    "bn": "বাজারের ভ্যান"
+  },
+  "item": "pots",
+  "request": {
+    "en": "Ride with the potter to the waking market.",
+    "bn": "কুমোরের সঙ্গে ভ্যানে করে বাজারে যাও।"
+  },
+  "memory": {
+    "en": "Listen. The shutters are going up.",
+    "bn": "শোনো। দোকানের ঝাঁপ খুলছে।"
+  },
+  "jars": [
+    3,
+    23,
+    47
+  ],
+  "keepsake": 43,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "van",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "lane",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "van",
+    "van",
+    "steps",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "caller",
+      "safe": true
+    },
+    {
+      "at": 27,
+      "kind": "caller",
+      "safe": false
+    },
+    {
+      "at": 49,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "walk-01",
+  "chapter": 1,
+  "bonus": false,
+  "name": {
+    "en": "The mango path",
+    "bn": "আমবাগানের পথ"
+  },
+  "item": "mango",
+  "request": {
+    "en": "Take these mangoes to the tea stall.",
+    "bn": "চায়ের দোকানে আমগুলো দিয়ে এসো।"
+  },
+  "memory": {
+    "en": "Your father always saved the smallest mango for me.",
+    "bn": "তোমার বাবা সবচেয়ে ছোট আমটা আমার জন্য রাখতেন।"
+  },
+  "jars": [
+    3,
+    22,
+    43
+  ],
+  "keepsake": 39,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "lane",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "lane",
+    "steps",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "drifter",
+      "safe": true
+    },
+    {
+      "at": 25,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 41,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 44,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "foot": {
+    "speed": 6,
+    "loaded": 6,
+    "accel": 5.5,
+    "brake": 7.5,
+    "turn": 9,
+    "radius": 0.32,
+    "grip": 1
+  },
+  "bicycle": {
+    "speed": 18,
+    "loaded": 16,
+    "accel": 2.2,
+    "brake": 4,
+    "turn": 2.8,
+    "radius": 0.45,
+    "grip": 0.84
+  },
+  "rickshaw": {
+    "speed": 14,
+    "loaded": 11,
+    "accel": 1.6,
+    "brake": 3,
+    "turn": 1.7,
+    "radius": 0.7,
+    "grip": 0.72
+  },
+  "nouka": {
+    "speed": 7,
+    "loaded": 6,
+    "accel": 0.9,
+    "brake": 0.52,
+    "turn": 1.08,
+    "radius": 0.72,
+    "grip": 0.32
+  }
+}

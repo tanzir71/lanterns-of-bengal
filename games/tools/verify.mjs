@@ -8,9 +8,12 @@ const steps = [
   ['typecheck'],
   ['check:layers'],
   ['check:legacy'],
-  ['test', '--passWithNoTests'],
+  ['test'],
+  ['art', 'validate'],
+  ['audio:validate'],
   ['build:site'],
   ['check:site'],
+  ['test:e2e'],
 ]
 
 const dir = join(gamesRoot, '.verify')

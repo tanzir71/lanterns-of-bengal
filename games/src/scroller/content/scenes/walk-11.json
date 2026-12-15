@@ -1,0 +1,100 @@
+{
+  "id": "walk-11",
+  "chapter": 4,
+  "bonus": false,
+  "name": {
+    "en": "The hanging root",
+    "bn": "ঝুরি"
+  },
+  "item": "child",
+  "request": {
+    "en": "Take the child to the banyan. Catch the hanging root.",
+    "bn": "শিশুটিকে বটতলায় নাও। ঝুরি ধরো।"
+  },
+  "memory": {
+    "en": "That root was my swing when I was young.",
+    "bn": "ছোটবেলায় এই ঝুরিটাই ছিল আমার দোলনা।"
+  },
+  "jars": [
+    3,
+    23,
+    47
+  ],
+  "keepsake": 43,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "rope",
+    "lane",
+    "steps",
+    "stile",
+    "high",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "high",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "rope",
+    "steps",
+    "gap",
+    "high",
+    "lane",
+    "bank",
+    "high",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "bamboo",
+      "safe": true
+    },
+    {
+      "at": 27,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 45,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 48,
+      "kind": "guide",
+      "safe": false
+    }
+  ]
+}

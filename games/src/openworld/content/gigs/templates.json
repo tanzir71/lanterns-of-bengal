@@ -1,0 +1,81 @@
+{
+  "load": {
+    "from": [
+      "ghat",
+      "shed",
+      "bazaar",
+      "depot"
+    ],
+    "to": [
+      "shed",
+      "ghat",
+      "depot",
+      "bazaar"
+    ],
+    "payload": [
+      "sacks"
+    ],
+    "seconds": 40
+  },
+  "fare": {
+    "from": [
+      "shop",
+      "garage",
+      "bazaar",
+      "school",
+      "ghat",
+      "pots"
+    ],
+    "to": [
+      "shop",
+      "school",
+      "pots",
+      "ghat",
+      "garage"
+    ],
+    "payload": [
+      "passenger"
+    ],
+    "seconds": 170
+  },
+  "delivery": {
+    "from": [
+      "shop",
+      "bazaar",
+      "fish",
+      "pots",
+      "pond",
+      "home",
+      "school",
+      "garage"
+    ],
+    "to": [
+      "pots",
+      "school",
+      "home",
+      "shop",
+      "pond"
+    ],
+    "payload": [
+      "fish",
+      "pots",
+      "paper",
+      "bricks"
+    ],
+    "seconds": 180
+  },
+  "ferry": {
+    "from": [
+      "ghat",
+      "char"
+    ],
+    "to": [
+      "char",
+      "ghat"
+    ],
+    "payload": [
+      "passenger"
+    ],
+    "seconds": 130
+  }
+}

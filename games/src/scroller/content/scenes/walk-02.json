@@ -1,0 +1,100 @@
+{
+  "id": "walk-02",
+  "chapter": 1,
+  "bonus": false,
+  "name": {
+    "en": "Clay on the bandh",
+    "bn": "বাঁধের মাটির হাঁড়ি"
+  },
+  "item": "pots",
+  "request": {
+    "en": "Take the pots over the steps. Land softly.",
+    "bn": "সিঁড়ি পেরিয়ে হাঁড়িগুলো নিয়ে যাও। আস্তে নামবে।"
+  },
+  "memory": {
+    "en": "The potter left his thumbprint under every rim.",
+    "bn": "প্রতিটি হাঁড়ির কানায় কুমোরের আঙুলের ছাপ।"
+  },
+  "jars": [
+    3,
+    23,
+    47
+  ],
+  "keepsake": 43,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "lane",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "pier",
+    "lane",
+    "lane",
+    "bridge",
+    "steps",
+    "gap",
+    "bridge",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "steps",
+    "stile",
+    "lane",
+    "lane",
+    "lane",
+    "lane",
+    "steps",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "drifter",
+      "safe": true
+    },
+    {
+      "at": 27,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 45,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 48,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

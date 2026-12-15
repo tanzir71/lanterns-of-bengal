@@ -1,0 +1,70 @@
+{
+  "id": "walk-19",
+  "chapter": 4,
+  "bonus": true,
+  "name": {
+    "en": "Under the roots",
+    "bn": "শিকড়ের তলায়"
+  },
+  "item": "letter",
+  "request": {
+    "en": "Deliver a letter to the grove.",
+    "bn": "বাঁশবনে চিঠি দিয়ে এসো।"
+  },
+  "memory": {
+    "en": "The roots keep our secrets.",
+    "bn": "শিকড় আমাদের গোপন কথা রাখে।"
+  },
+  "jars": [
+    3,
+    10,
+    17
+  ],
+  "keepsake": 13,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "high",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "rope",
+    "pier",
+    "high",
+    "rope",
+    "lane",
+    "lane",
+    "high",
+    "lane",
+    "steps",
+    "high",
+    "bridge",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 4,
+      "kind": "bamboo",
+      "safe": true
+    },
+    {
+      "at": 11,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 15,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 18,
+      "kind": "guide",
+      "safe": false
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "walk-10",
+  "chapter": 4,
+  "bonus": false,
+  "name": {
+    "en": "A path above the grove",
+    "bn": "বাঁশঝাড়ের ওপর দিয়ে"
+  },
+  "item": "mango",
+  "request": {
+    "en": "Use the upper path over the fallen bamboo.",
+    "bn": "পড়া বাঁশের ওপর দিয়ে উঁচু পথে যাও।"
+  },
+  "memory": {
+    "en": "Even the wind goes around this grove.",
+    "bn": "এমনকি হাওয়াও এই ঝাড় ঘুরে যায়।"
+  },
+  "jars": [
+    3,
+    22,
+    43
+  ],
+  "keepsake": 39,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "rope",
+    "lane",
+    "bridge",
+    "stile",
+    "high",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "high",
+    "bank",
+    "steps",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "rope",
+    "bank",
+    "steps",
+    "high",
+    "lane",
+    "gap",
+    "high",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "bamboo",
+      "safe": true
+    },
+    {
+      "at": 25,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 41,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 44,
+      "kind": "guide",
+      "safe": false
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "walk-12",
+  "chapter": 4,
+  "bonus": false,
+  "name": {
+    "en": "Another lantern",
+    "bn": "আরেকটি লণ্ঠন"
+  },
+  "item": "oil",
+  "request": {
+    "en": "Follow the quiet walker to the old tree.",
+    "bn": "চুপচাপ পথিককে অনুসরণ করে পুরোনো গাছে যাও।"
+  },
+  "memory": {
+    "en": "He remembers every turn. Let him walk.",
+    "bn": "প্রতিটি বাঁক তাঁর মনে আছে। তাঁকে চলতে দাও।"
+  },
+  "jars": [
+    3,
+    25,
+    51
+  ],
+  "keepsake": 47,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "rope",
+    "pier",
+    "bridge",
+    "stile",
+    "high",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "steps",
+    "high",
+    "bridge",
+    "lane",
+    "lane",
+    "bank",
+    "lane",
+    "lane",
+    "pier",
+    "bridge",
+    "stile",
+    "gap",
+    "steps",
+    "steps",
+    "lane",
+    "bridge",
+    "lane",
+    "lane",
+    "rope",
+    "lane",
+    "lane",
+    "high",
+    "bridge",
+    "stile",
+    "high",
+    "steps",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 13,
+      "kind": "bamboo",
+      "safe": true
+    },
+    {
+      "at": 29,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 49,
+      "kind": "bamboo",
+      "safe": false
+    },
+    {
+      "at": 52,
+      "kind": "guide",
+      "safe": false
+    }
+  ]
+}

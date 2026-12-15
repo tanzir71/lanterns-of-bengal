@@ -1,0 +1,53 @@
+# O6 · dolil
+
+## Purpose
+
+Stay out at night to follow the trail of a lost family deed.
+
+## Context and orientation
+
+Read [O6 in the roadmap](../ROADMAP.md) with [the design](../openworld/GAME_DESIGN.md). The starting point is `games/src/openworld/main.ts`. The original game stays at the site root.
+
+## Steps
+
+Wire night spirits and courage to the clock. Advance the story through ferries, the island, a guide and the clerk.
+
+Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
+
+## Acceptance checklist
+
+- [ ] Open `/openworld/?scene=play` on a phone. Begin at home, complete five ferry jobs and track the letter to the old banyan.
+- [ ] After the testing waiver ends, run `npm run verify` and record evidence against O6 in [the roadmap](../ROADMAP.md).
+
+## Owner's gate
+
+Begin at home, complete five ferry jobs and track the letter to the old banyan. Feedback is deferred by request.
+
+## Out of scope
+
+Changes to the original game, new dependencies and automatic approval of artwork or music.
+
+## Interfaces and dependencies
+
+Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer reads state from `games/src/openworld/sim/` and the browser sends commands through `games/src/engine/platform/input.ts`.
+
+## Progress
+
+- [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [ ] Review and acceptance evidence.
+
+## Decision Log
+
+2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
+
+## Surprises and discoveries
+
+No observations from playtests.
+
+## Outcomes and retrospective
+
+The Dolil sequence uses Ink knots and a village state machine. Follow the story from home through five crossings, the letter, the guide and the clerk. The story has text cards. Portrait art and the Suno score remain outstanding.
+
+## Unverified
+
+Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for O6. The owner requested the test waiver on 2026-12-15.

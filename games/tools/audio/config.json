@@ -1,0 +1,6 @@
+{
+  "music": { "target": -20, "reason": "Keep streamed themes behind actions and spoken rhythm." },
+  "ambience": { "target": -26, "reason": "Leave space for warning sounds above a continuous bed." },
+  "sfx": { "target": -3, "reason": "Reserve three dB of peak headroom before the individual mix gain." },
+  "budget": 1500000
+}

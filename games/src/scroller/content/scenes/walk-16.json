@@ -1,0 +1,70 @@
+{
+  "id": "walk-16",
+  "chapter": 1,
+  "bonus": true,
+  "name": {
+    "en": "A cup kept warm",
+    "bn": "গরম চা"
+  },
+  "item": "mango",
+  "request": {
+    "en": "Bring fruit to the last customer.",
+    "bn": "শেষ খদ্দেরকে ফল দিয়ে এসো।"
+  },
+  "memory": {
+    "en": "A warm cup waits for you.",
+    "bn": "তোমার জন্য এক কাপ গরম চা।"
+  },
+  "jars": [
+    3,
+    10,
+    17
+  ],
+  "keepsake": 13,
+  "chunks": [
+    "lane",
+    "stile",
+    "lane",
+    "pier",
+    "lane",
+    "gap",
+    "lane",
+    "lane",
+    "bridge",
+    "lane",
+    "steps",
+    "lane",
+    "bridge",
+    "stile",
+    "bank",
+    "lane",
+    "pier",
+    "lane",
+    "lane",
+    "lane",
+    "bank",
+    "lane"
+  ],
+  "threats": [
+    {
+      "at": 4,
+      "kind": "drifter",
+      "safe": true
+    },
+    {
+      "at": 11,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 15,
+      "kind": "drifter",
+      "safe": false
+    },
+    {
+      "at": 18,
+      "kind": "drifter",
+      "safe": false
+    }
+  ]
+}

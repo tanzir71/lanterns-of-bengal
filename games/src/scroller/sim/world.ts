@@ -1,0 +1,80 @@
+import { clamp, idle, type Signal } from '../../engine/core/game'
+import { base, feel, routes, terrain, width, type Route } from '../content/routes'
+export interface Ground { x:number, y:number, w:number, one:boolean, tile:string, origin:number, area:number }
+export type Difficulty = 'calm'|'story'|'dark'
+export type Progress = {
+  current:number, unlocked:number, mode:Difficulty, memories:number[], wicks:Record<number,number>,
+  finished:boolean, checkpoint:number, lit:number[], jars:number[], out:boolean, lost:boolean,
+}
+export const fresh = ():Progress => ({current:0, unlocked:0, mode:'story', memories:[], wicks:{}, finished:false,
+  checkpoint:0, lit:[], jars:[], out:false, lost:false})
+export function loadProgress(data: unknown): Progress {
+  const p = data as Progress
+  if(!p || !Number.isInteger(p.current) || !routes[p.current] || !Number.isInteger(p.unlocked) || p.unlocked<0 ||
+      p.unlocked>=15 || !['story','dark','calm'].includes(p.mode) ||
+      ![p.memories,p.jars,p.lit].every(a=>Array.isArray(a)&&a.every(Number.isInteger)) ||
+      !Number.isInteger(p.checkpoint) || p.checkpoint<0 || p.checkpoint>=routes[p.current]!.chunks.length ||
+      !p.wicks || typeof p.wicks!=='object') throw Error('walk')
+  return {...fresh(), ...p}
+}
+export function choose(p:Progress, i:number) {
+  Object.assign(p,{current:i,checkpoint:0,lit:[],jars:[],out:false,lost:false})
+}
+export function makeWorld(route: Route, progress = fresh(), seed = 1) {
+  const ground: Ground[] = []
+  const lamps = route.chunks.map((tile,area)=>{
+    const origin = area*width
+    for (const cell of terrain[tile]!) {
+      const [offset=0,w=0,h=0,one=0]=cell
+      ground.push({x:origin+offset,y:base-h,w,one:!!one,tile,origin,area})
+    }
+    if (['moving','ferry','van'].includes(tile)) ground.push({
+      x:origin+(tile==='moving'?166:90), y:base-(tile==='van'?35:0), w:tile==='moving'?122:142,
+      one:true,tile:tile==='moving'?'platform':tile==='ferry'?'boat':'cart',origin,area,
+    })
+    return {x:origin+48,y:base,lit:area%3!==1 || progress.lit.includes(area),area}
+  })
+  const start = lamps[progress.checkpoint] ?? lamps[0]!
+  start.lit=true
+  const spirits=route.threats.map(v=>({...v,x:v.at*width+290,home:v.at*width+290,y:base-56,
+    warning:0, gone:false,chase:false,dir:0,grab:0}))
+  const pickups = route.chunks.flatMap((tile,i)=>{
+    const items:{kind:string,x:number,y:number,got:boolean,area:number}[]=[]
+    const add=(kind:string,got=false)=>items.push({kind, x:i*width+(tile==='ferry'?472:365),
+      y:base-(tile==='steps'||tile==='high'?112:tile==='pier'?94:50), got, area:i})
+    if(route.jars.includes(i)) add('jar',progress.jars.includes(i))
+    else if(route.keepsake===i) add('memory',progress.memories.includes(progress.current))
+    else if(i%5===2) add('can')
+    return items
+  })
+  return {
+    route,progress,ground,lamps,spirits,pickups,rng:seed,tick:0, events:[] as Signal[], prev:idle(),
+    x:start.x,y:start.y,oldX:start.x,oldY:start.y,dx:0,dy:0,rx:0,ry:0,face:1,walk:0,hold:0,cut:false,
+    rider:ground.findIndex(g=>g.x<=start.x&&g.x+g.w>start.x&&g.y===start.y),coyote:0,jump:0,action:0,
+    safeX:start.x,safeY:start.y,safeTicks:0,fallStart:start.y,invuln:0,oil:100,swing:0,raise:0,raised:false,
+    cargo:!progress.lost,dropAt:-1,child:start.x-32,finish:false,saved:false,gate:route.id!=='walk-01'||start.area>0,
+    rope:0,ropeX:0,wet:false,feedback:0,freeze:0,reduce:false,feel:{...feel},land:0,
+    length:route.chunks.length*width, end:(route.chunks.length-1)*width+180,
+  }
+}
+export type Walk = ReturnType<typeof makeWorld>
+export const emit = (w:Walk, kind:string, x=w.x, y=w.y) => { w.events.push({kind,x,y}) }
+export const feet = (w:Walk) => w.ground[w.rider]
+export const areaAt = (w:Walk) => clamp(Math.floor(w.x/width),0,w.lamps.length-1)
+export const radius = (w:Walk) => (90+1.3*w.oil)*(w.progress.unlocked>=3?1.15:1)*(w.raised?1.25:1)
+export function moveTo(w: Walk, x:number,y:number) {
+  Object.assign(w,{x,oldX:x,y,oldY:y,dx:0,dy:0,rx:0,ry:0,rider:-1,rope:0,fallStart:y})
+}
+export function loseCargo(w:Walk) {
+  if (!w.cargo) return
+  w.cargo=false; w.progress.lost=true; emit(w,'lost')
+}
+export function wake(w: Walk, water:boolean) {
+  const lamp = w.lamps[w.progress.checkpoint]!
+  moveTo(w,water?w.safeX:lamp.x,water?w.safeY:lamp.y)
+  w.invuln=120
+  if(!water) { w.oil=50; w.progress.out=true }
+  if(water && w.route.item==='letter') loseCargo(w)
+  w.child=w.x-20
+  emit(w, water?'water':'wake')
+}
