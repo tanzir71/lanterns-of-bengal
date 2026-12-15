@@ -11,7 +11,7 @@ After F1, a commit pushed to `main` shows up on the owner's phone within minutes
 - The repository root holds a frozen Canvas 2D prototype (`index.html`, `style.css`, `game.js`, `assets/`). Do not change it. `AGENTS.md` lists the frozen paths, the generated paths and the guard files.
 - The site is the repository root on `main`, published by GitHub Pages from the branch. There is no CI and there must be no workflow file. `docs/SHIPPING.md` is the procedure; the skill `lob-ship` packages it.
 - `games/` already contains: `package.json` and `package-lock.json` with every dependency pinned and install-tested; `.gitignore`; `site.config.json`; `preview-notes.json`; and finished, tested tools: `tools/check-legacy.mjs`, `tools/check-layers.mjs`, `tools/site-lib.mjs`, `tools/build-site.mjs`, `tools/check-site.mjs`, `tools/wait-for-deploy.mjs`. Three of them are pinned guard files; do not edit those.
-- `package.json` names scripts whose tools do not exist yet: `verify` (`tools/verify.mjs`) and `art` (milestone S4). F1 writes the first.
+- F1 supplies `tools/verify.mjs`. The handover already includes `tools/art/run.mjs`.
 - The owner has done pre-flight (`docs/KICKOFF.md`): Pages set to the branch, the ruleset, `npm ci`, Playwright's Chromium, the old workflow removed, the hook enabled, the first push made. `docs/STATUS.md` says if any of that is missing.
 - Contracts: `docs/ARCHITECTURE.md` sections 2 to 6 (layout, layers, shared engine, simulation core, rendering core), 14 (test hook), 15 (verify), 16 (build and site). Budgets: `docs/PROJECT.md` section 3.
 - Facts measured while preparing this handover, with the pinned versions: a two-entry Vite build with `base: './'` and `assetsDir: '_app'` produces `dist/scroller/index.html`, `dist/openworld/index.html` and shared hashed files in `dist/_app/` referenced as `../_app/...`; the built pages load when the repository root is served under a subpath; three.js and shared code together were about 131 kB gzipped (531 kB raw); `tsc --noEmit` passes with TypeScript 7.0.2.
@@ -51,9 +51,9 @@ After F1, a commit pushed to `main` shows up on the owner's phone within minutes
 
 F1
 - [ ] `npm run verify` exits 0 from a clean clone with dependencies installed, and prints every step as passed.
-- [ ] `check:legacy` passes; `git status` shows no change under any frozen path.
-- [ ] No file exists under `.github/workflows/`.
-- [ ] Root `scroller/index.html` and `openworld/index.html` exist, reference only `../_app/...` files that exist, and three.js is in its own chunk.
+- [x] `npm run check:legacy` matched all seven paths to `15d13fc`. `git status --short -- index.html style.css game.js assets .htaccess .nojekyll .gitattributes` was empty.
+- [x] `git ls-files .github/workflows` was empty and `Test-Path .github/workflows` returned false.
+- [x] `npm run build` and `npm run check:site` passed. Both root game pages link only to existing `../_app/` resources, including the separate `three-Bx6fc7mc.js` (129.43 kB gzipped).
 - [ ] The ship loop ran; `docs/STATUS.md` records the commit, the build id and "live" (with the time it took) or the reason it could not be confirmed.
 - [ ] The route's outcome is recorded in `docs/RISKS.md`: unattended commit and push worked, or which fallback is in use.
 
@@ -85,9 +85,10 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 
 ## Progress
 
-- [ ] F1.1 Scaffold
-- [ ] F1.2 Verify, first version
-- [ ] F1.3 Set-up confirmed
+- [x] 2026-12-15 22:26 Dhaka. Pre-flight commit `42d64cb`, preview build `474b6fd` live after 31 s. Live prototype matched.
+- [x] 2026-12-15 22:30 Dhaka. F1.1 passed typecheck, layer check and Vite build. Both entries draw a single textured quad.
+- [x] 2026-12-15 22:31 Dhaka. F1.2 ran all six steps in the foreground. See `games/.verify/report.json`.
+- [x] 2026-12-15 22:34 Dhaka. F1.3 confirmed no workflow, hook path `.codex/git-hooks`, clean frozen paths and `i/lf w/crlf` for all six frozen text files.
 - [ ] F1.4 First ship (commit, build id, live or not)
 - [ ] F2.1 Core
 - [ ] F2.2 Platform
@@ -101,13 +102,17 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 
 ## Decision Log
 
+- 2026-12-15 F1. Vite injects the first seven characters of `computeSourceHash()`. The displayed ID identifies the loaded code even if a newer version is already available. The title art is drawn in code on resize. The labels use DOM text and bundled fonts.
+- 2026-12-15 F1. `node tests/e2e/titles.mjs [project-root-URL]` follows the actual preview links and switches languages. F2 adds the deterministic hook and browser step to verify.
+
 - 2026-12-15 (handover): two games in one Vite project with a shared engine; the night walk first (ADR-016).
 - 2026-12-15 (handover): no GitHub Actions; the built site is committed and served from the branch root (ADR-020, the owner's instruction).
 - 2026-12-15 (handover): dependencies pinned and installed together; no ESLint because typescript-eslint 8.76.0 does not accept TypeScript 7.0.2 (ADR-008); in-house seeded generator (ADR-007).
 
 ## Surprises and discoveries
 
-(none yet)
+- The first phone screenshot hid the bow lamp behind a palm. The framing test in `games/tests/unit/titles.test.ts` failed at 360 × 800 before the fix. It now passes at four sizes. Inspected `games/.verify/screens/preview.png`, `scroller.png`, `openworld.png` and the `-bn`, `-844` and `-1366` variants of each game.
+- Vite warns about the 524 kB minified three.js chunk. Its compressed size is well inside the 600 kB per-game JavaScript budget. The warning threshold is unchanged.
 
 ## Outcomes and retrospective
 
@@ -115,4 +120,4 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 
 ## Unverified
 
-(list anything the gates must cover: real-phone frame rate, touch input, how the night looks on a phone screen, time from push to live)
+F1 still needs the owner's phone check. Chromium emulation covers navigation, WebGL 2 and the language switch. The F2 simulation hook and F3 hardware performance checks come later.

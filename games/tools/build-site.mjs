@@ -116,12 +116,20 @@ if (reviewSheets.length) {
 const version = { sourceHash, short, builtAt, builtOnTopOf: parent, games: built.map((g) => g.dir), milestones };
 writeFileSync(join(repoRoot, 'version.json'), JSON.stringify(version, null, 2) + '\n');
 
+const titlePreview = milestones[0]?.id === 'F1';
 const gameCards = GAMES.map((game) => {
   const live = built.includes(game);
+  const night = game.dir === 'scroller';
+  const title = night ? 'The Night Walk' : 'Open World';
+  const blurb = live && titlePreview ? (night ? 'Night on the river' : 'Dawn on the river') : game.blurb;
+  const icon = night
+    ? '<path d="M19 15a10 10 0 0 1-8-11 10 10 0 1 0 11 11z"/><path d="M20 2v6m-3-3h6M7 27h13"/>'
+    : '<path d="M15 3v19m-3-15L4 19h8zm6-1 8 12h-8zM2 22h26l-5 5H8z"/>';
   const link = live
-    ? `<a class="go" href="../${game.dir}/?v=${short}">Open</a>`
+    ? `<a class="go" href="../${game.dir}/?v=${short}" aria-label="Open ${title}">Open</a>`
     : '<span class="soon">Not built yet</span>';
-  return `<li><div><strong>${escapeHtml(game.title)}</strong><p>${escapeHtml(game.blurb)}</p></div>${link}</li>`;
+  return `<li><svg class="${game.dir}" viewBox="0 0 30 30" aria-hidden="true">${icon}</svg>
+    <div><strong>${title}</strong><p>${escapeHtml(blurb)}</p></div>${link}</li>`;
 }).join('\n    ');
 
 const reviewBlock = reviewSheets.length
@@ -148,16 +156,26 @@ const previewHtml = `<!doctype html>
 <meta name="robots" content="noindex">
 <title>Lanterns of Bengal: preview</title>
 <style>
-  :root { color-scheme: dark; --bg: #050815; --text: rgba(226,220,208,.88); --muted: rgba(226,220,208,.6); --line: rgba(146,170,167,.18); --accent: #f6c36b; }
+  :root { color-scheme: dark; --bg: #050815; --text: #fff5df; --muted: #afb9c7; --line: rgba(146,170,167,.22); --accent: #f6c36b; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { width: min(680px, 92vw); margin: 0 auto; padding: 40px 0 64px; }
-  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
-  h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 36px 0 8px; }
+  body { margin: 0; background: radial-gradient(ellipse at 25% 0%, #142a40, transparent 540px), var(--bg); min-height: 100vh; color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: min(600px, 89vw); margin: 0 auto; padding: clamp(28px, 6vh, 64px) 0; }
+  h1 { font-size: clamp(26px, 7vw, 38px); letter-spacing: -.035em; margin: 2px 0 8px; }
+  h2, .label { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 32px 0 8px; }
+  .label { margin: 0; }
+  .stamp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+  .stamp p:first-child { color: var(--text); font-size: 15px; }
   p { margin: 2px 0 0; color: var(--muted); }
   ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   li { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  li > div { min-width: 0; }
+  li > div { min-width: 0; flex: 1; }
+  svg { flex: none; width: 30px; height: 30px; color: var(--muted); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scroller { color: #a6d8ed; }
+  .openworld { color: #ffa468; }
+  .games p { font-size: 14px; }
+  .games a { min-height: 44px; display: grid; place-items: center; }
+  .games a:focus-visible, .games a:hover { outline: 2px solid var(--text); outline-offset: 3px; }
+  @media (max-width: 360px) { .games li { gap: 10px; } .games svg { width: 22px; } }
   strong { font-weight: 600; color: var(--text); }
   .mono, .meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
   .mono { color: var(--muted); min-width: 3.5em; align-self: flex-start; padding-top: 2px; }
@@ -170,18 +188,26 @@ const previewHtml = `<!doctype html>
 </head>
 <body>
 <main>
-  <h1>Lanterns of Bengal: preview</h1>
+  <p class="label">Preview</p>
+  <h1>Lanterns of Bengal</h1>
+  <div class="stamp">
   <p class="meta">Build ${escapeHtml(short)}</p>
   <p class="meta" id="when" data-built="${escapeHtml(builtAt)}" data-hash="${escapeHtml(sourceHash)}">Built ${escapeHtml(builtAt)}</p>
+  </div>
   <p id="stale">A newer build is published. <a href="?v=new" id="reload" style="color: var(--accent)">Reload</a></p>
 
-  <h2>Play</h2>
-  <ul>
+  <h2>${titlePreview ? 'Title screens' : 'Games'}</h2>
+  <ul class="games">
     ${gameCards}
-    <li><div><strong>The original prototype</strong><p>Unchanged, at the site root.</p></div><a class="plain" href="../">Open</a></li>
   </ul>
 
-  ${reviewBlock}<h2>Latest milestones</h2>
+  <h2>Original game</h2>
+  <ul class="games">
+    <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M12 7V5a3 3 0 0 1 6 0v2M9 7h12l3 4H6zm0 5-2 12h16l-2-12M6 27h18M15 15c-1 2-4 5 0 6 4-1 1-4 0-6Z"/></svg>
+    <div><strong>Play the prototype</strong><p>Original side-scroller</p></div><a class="plain" href="../" aria-label="Play the prototype">Play</a></li>
+  </ul>
+
+  ${reviewBlock}<h2>What to try</h2>
   <ul class="log">
     ${milestoneRows}
   </ul>
@@ -190,7 +216,8 @@ const previewHtml = `<!doctype html>
   const el = document.getElementById('when');
   const built = new Date(el.dataset.built);
   const minutes = Math.round((Date.now() - built.getTime()) / 60000);
-  el.textContent = 'Built ' + built.toLocaleString() + ' (' + (minutes < 1 ? 'just now' : minutes < 120 ? minutes + ' min ago' : Math.round(minutes / 60) + ' h ago') + ')';
+  el.textContent = 'Built ' + (minutes < 1 ? 'just now' : minutes < 120 ? minutes + ' min ago' : built.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }));
+  el.title = built.toLocaleString();
   // This page may be cached for a few minutes; version.json is fetched fresh to say so.
   fetch('../version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((v) => {
     if (v.sourceHash && v.sourceHash !== el.dataset.hash) {

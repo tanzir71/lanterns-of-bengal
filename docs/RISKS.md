@@ -31,14 +31,18 @@ What could sink the project, how each risk is contained, and which milestone ret
 | 25 | Sound licences | Free sound sites mix CC0, CC-BY, non-commercial and custom licences on the same page of results; a wrong licence is a takedown waiting to happen. | Allow-list of CC0 and CC-BY only, read from each sound's own page; every file in the audio manifest with its licence and source; `validate` in verify refuses anything else; credits generated from the manifest; the prototype's unlicensed audio is never shipped. | S2, ongoing |
 | 26 | The built-in browser | Music and sound work depends on the Codex desktop app's built-in browser: not in the CLI or IDE extension; sign-ins, CAPTCHAs and site changes stop a run; Suno's form labels were last confirmed in the owner's December 2026 runs. | The owner signs in once; the agent stops and hands over at any check; the Suno ledger is the resume point; one Create click at a time, verified by the credit count. | S2, S4 |
 
+## F1 checks on Windows, 15 December 2026
+
+- **3.** Both title pages rendered in Chromium with Playwright's software WebGL flags. F2 still needs the simulation smoke test inside verify.
+- **16.** Pre-flight staging, `git commit -F` and `git push origin main` ran without prompts. The draft policy parsed and returned allow for a normal push and forbidden for a force push. The kickoff fallback kept the draft inactive. This session had full filesystem and network access. A restricted sandbox may behave differently.
+- **17.** The active [branch ruleset](https://github.com/tanzir71/lanterns-of-bengal/rules/29600586) applies only deletion and non-fast-forward restrictions. Git for Windows ran the pinned hook, which printed both checks. The checkout allows ordinary Windows users read and execute access. The owner can still write the hook.
+- **18.** Pages already served `main` from the root. The first preview `474b6fd` went live after 31 s and `deploy:wait` matched all three live files to the baseline.
+
 ## Not verified by the research
 
 Carry these as open questions until a milestone answers them:
 
-- A real push to GitHub and the live Pages address: Pages was not enabled when this handover was written. The pipeline was tested end to end in a scratch repository only.
-- The Codex rules file's syntax against the installed Codex version.
-- Whether `.codex/` is read-only inside the sandbox on this machine (the hook's tamper resistance rests on it), and whether Git for Windows runs the hook when Codex starts the push.
-- Whether Codex can commit inside its sandbox without an approval prompt.
+- Whether a restricted sandbox protects `.codex/` and allows unattended commits and pushes.
 - Whether WebGL renders in the Codex desktop app's built-in browser.
 - What Codex's image tool returns today when transparency is requested, and whether its files carry C2PA credentials: the first smoke-test images answer both.
 - Whether Suno's form keeps a Lyrics field with Instrumental on (the cue sheet works either way; the ledger records which), how instrumental cues sound with this wording, and whether Suno's MP3s loop cleanly with a crossfade: the nw-1 trial at S4 answers all three.

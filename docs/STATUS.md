@@ -6,16 +6,16 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 | | |
 |---|---|
-| Milestone | Pre-flight setup checked. F1 follows the first push. |
+| Milestone | F1 site and ship loop. The next step after the phone check is F2 in a fresh session. |
 | Current plan | `docs/plans/foundation.md` |
-| Last pushed commit and build | none yet |
+| Last pushed commit and build | Pre-flight `42d64cb`, build `474b6fd` confirmed live after 31 s |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
 
 ## Blockers and questions for the owner
 
-(none)
+**F1 phone check.** Open [the preview](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=01f6104). Do The Night Walk and Open World both show `01f6104` like the preview, and does the original prototype still play normally? Record the answer here before F2.
 
 ## Decisions
 

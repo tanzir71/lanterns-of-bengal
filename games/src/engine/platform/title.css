@@ -1,0 +1,89 @@
+:root {
+  color-scheme: dark;
+  background: #050815;
+  color: #fff5df;
+  font: 400 16px/1.4 Inter, 'Hind Siliguri', sans-serif;
+  --gold: #f6c36b;
+}
+body, h1, p { margin: 0; }
+main { position: relative; min-height: max(100dvh, 300px); isolation: isolate; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+nav {
+  display: flex;
+  align-items: center;
+  padding: max(12px, 3vh, env(safe-area-inset-top)) max(5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+a, button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  min-height: 44px;
+}
+[hidden] { display: none; }
+button { margin-left: auto; padding: 0 16px; border: 1px solid #fff5df55; }
+button:lang(bn), a:lang(bn) { font-size: 17px; }
+a:active, button:active { color: var(--gold); border-color: currentColor; }
+@media (hover: hover) {
+  a:hover, button:hover { color: var(--gold); border-color: currentColor; }
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+header {
+  position: absolute;
+  top: 30%;
+  transform: translateY(-50%);
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 2px 18px #05081533;
+}
+p {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25em;
+  font-size: clamp(11px, 1.25vw, 16px);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+}
+p::before, p::after {
+  content: "";
+  width: min(10vw, 76px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+p::after { transform: rotate(180deg); }
+h1 {
+  margin-top: clamp(6px, 1.4vh, 20px);
+  font: 700 min(11.7vw, 12vh, 124px)/1.05 'Space Grotesk', 'Baloo Da 2', sans-serif;
+  letter-spacing: -.055em;
+}
+p:lang(bn) { font-size: clamp(17px, 2vw, 24px); letter-spacing: normal; }
+h1:lang(bn) { letter-spacing: normal; line-height: 1.18; }
+aside { position: absolute; top: 50%; width: 100%; text-align: center; }
+footer {
+  position: absolute;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  text-shadow: 0 1px 6px #050815;
+}
+code { margin-left: .25em; font: 14px ui-monospace, monospace; letter-spacing: .06em; }
+@media (max-height: 480px) {
+  nav { padding-top: max(4px, env(safe-area-inset-top)); }
+  header { top: 29%; }
+  p { font-size: 10px; }
+  h1 { font-size: 10.5vh; }
+  footer { bottom: max(3%, env(safe-area-inset-bottom)); }
+}
