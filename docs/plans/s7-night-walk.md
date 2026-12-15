@@ -33,6 +33,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Day breaks over walks 13 to 15. The homecoming page uses the approved house, bank, banana and carrier. A deliberately placed or lost parcel persists at its own lamp if the player saves at another checkpoint.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.

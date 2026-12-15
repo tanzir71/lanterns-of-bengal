@@ -7,8 +7,9 @@ export function sprites(map: Texture, cutout: boolean) {
     premultipliedAlpha: !cutout, alphaTest: cutout ? .5 : 0,
     vertexShader: `
       attribute vec4 pose, extent, rect, colour;
-      attribute float kind;
+      attribute float kind, period;
       varying vec2 lookup;
+      varying vec4 tileBounds;
       varying vec4 tint;
       void main() {
         vec2 p = (uv - extent.zw) * extent.xy;
@@ -21,15 +22,23 @@ export function sprites(map: Texture, cutout: boolean) {
           mv += viewMatrix * vec4(delta, 0.);
         }
         gl_Position = projectionMatrix * mv;
-        lookup = rect.xy + uv * rect.zw;
+        tileBounds = period > 0. ? rect : vec4(0.);
+        lookup = period > 0. ? uv * abs(extent.xy) / period : rect.xy + uv * rect.zw;
         tint = colour;
       }`,
     fragmentShader: `
       uniform sampler2D atlas;
       varying vec2 lookup;
+      varying vec4 tileBounds;
       varying vec4 tint;
       void main() {
-        vec4 src = texture2D(atlas, lookup);
+        // Repeat only inside this image. Keep bilinear samples off the empty gutter.
+        vec2 coord = lookup;
+        if (tileBounds.z > 0.) {
+          vec2 edge = .5 / vec2(textureSize(atlas, 0));
+          coord = tileBounds.xy + clamp(fract(lookup) * tileBounds.zw, edge, tileBounds.zw - edge);
+        }
+        vec4 src = texture2D(atlas, coord);
         float a = src.a * tint.a;
         if (a < ${cutout ? '0.5' : '0.003'}) discard;
         vec3 col = sRGBTransferEOTF(vec4(src.rgb / max(src.a, .001), 1.)).rgb;

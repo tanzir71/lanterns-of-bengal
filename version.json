@@ -1,13 +1,34 @@
 {
-  "sourceHash": "8cf2842f0532a200cb522564fae19d15610b63735585eacfba612627ebdcaf1e",
-  "short": "8cf2842",
-  "builtAt": "2026-12-15T19:06:48.581Z",
-  "builtOnTopOf": "c343c88b8051a092596d74101df7c0a41a5eea03",
+  "sourceHash": "e06467733239d09f687cbb838c1515fc8d63618d86a905b40cfa401e7347971c",
+  "short": "e064677",
+  "builtAt": "2026-12-15T19:27:31.252Z",
+  "builtOnTopOf": "33e4bb84c72997f8bea709fd5b9e47c0a1733c37",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "S4",
+      "title": "The mango path in paint",
+      "try": "Walk past the tin house and banana plants. Jump for a firefly jar and watch the lantern follow the boy’s hand as he swings it. This visit leaves your save alone.",
+      "open": "scroller/?scene=walk-01",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O3",
+      "title": "Down to the water",
+      "try": "Follow the brick road to the landing. Row away from the steps to see the wake, then compare the river and the pond. All fourteen surface paintings are in.",
+      "open": "openworld/?scene=landing",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S7",
+      "title": "First light over Jonakipur",
+      "try": "Follow the child home as the sun climbs over the water. The last delivery adds a picture to the story.",
+      "open": "scroller/?scene=walk-15",
+      "date": "2026-12-16"
+    },
     {
       "id": "O3",
       "title": "Morning at Majhir Ghat",

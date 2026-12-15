@@ -40,6 +40,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Decision Log
 
+2026-12-16 · Use the approved master directly for the moving carrier, the polygon and joint approach in route 3. This avoids generating a second likeness. The requested testing waiver leaves the geometry measurements open. No exploded-sheet comparison was made.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
@@ -48,7 +50,7 @@ Four generations of the boy and three of the rickshaw. The magenta versions trip
 
 ## Outcomes and retrospective
 
-The ruling was “Approve the boy and painted rickshaw”. Both original masters, prompts and hashes are catalogued in the [manifest](../../games/art-src/manifest.json). One three.js model supplied the side and top comparisons. The runtime atlas contains the approved paintings. The player uses the painted pose at rest and a code-drawn moving rig. The contact sheet preserves the model comparison.
+The ruling was “Approve the boy and painted rickshaw”. Both original masters, prompts and hashes are catalogued in the [manifest](../../games/art-src/manifest.json). One three.js model supplied the side and top comparisons. The runtime atlas contains the approved paintings. The player uses the full painting at rest. On the move, the renderer masks nine sections of the same portrait and draws only the hidden joint overlaps, retaining the older brushes as a fallback. The contact sheet preserves the model comparison.
 
 ## Unverified
 

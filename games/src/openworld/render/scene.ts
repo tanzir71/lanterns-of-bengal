@@ -4,13 +4,14 @@ import type { Painting } from '../../engine/render/paintings'
 import { atlas } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
 import { buildings, StreetCamera } from '../../engine/render/street'
-import { boatKind, chunkId, map, region, ring, spot, water } from '../sim/region'
+import { boatKind, chunkId, flooding, map, region, ring, spot, water } from '../sim/region'
 import { marketDay, festival, monsoon, stop, weather } from '../sim/extras'
 import rules from '../content/world/night.json'
 import islands from '../content/islands.json'
 import { hour, named, night, type Vehicle, type Village } from '../sim/state'
 import { has, open } from '../sim/life'
 import { errand } from '../sim/neighbours'
+import { ground } from './ground'
 import { paint, signboards } from './paint'
 
 const colors=[0xffb4a5,0x85d3da,0xffeaaa,0xcbb2e8,0xbdc970,0xf98c6e]
@@ -25,7 +26,7 @@ function lighting(w:Village) {
 }
 export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},lang:'en'|'bn'='en',art:Record<string,Painting>={}) {
   const boards=signboards(region.spots,lang)
-  const stage=new Stage(canvas,atlas({...paint,...art,...boards}),quality), eye=new StreetCamera()
+  const stage=new Stage(canvas,atlas({...paint,...ground,...art,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
@@ -50,10 +51,11 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     const nightfall=hour(w)>=18 || hour(w)<6, time=w.tick/60
     function flat(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff,a=1,angle=0) {
       const aspect=art[id]?.aspect
-      if(aspect&&id!=='anchor-ow-tin'&&id!=='anchor-ow-paddy') {
+      if(aspect&&!id.startsWith('gnd-')&&id!=='anchor-ow-tin'&&id!=='anchor-ow-paddy') {
         sw=Math.min(sw,sh*aspect);sh=sw/aspect
       }
-      b.put(id,px,z,-py,sw,sh,1,angle,col,a)
+      const period=id.startsWith('gnd-')||id==='anchor-ow-paddy'||id==='anchor-ow-tin'?2:0
+      b.put(id,px,z,-py,sw,sh,1,angle,col,a,.5,.5,period)
     }
     function wick(px:number,py:number,h:number,range:number) {
       flat('lamp',px,py,h,.52,.68)
@@ -66,24 +68,21 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     }
     const tile=(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff)=>{
       if(!near(px,py,Math.max(sw,sh)/2)) return
-      const nx=Math.ceil(sw/6),ny=Math.ceil(sh/6)
-      for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) {
-        const tx=px-sw/2+(i+.5)*sw/nx,ty=py-sh/2+(j+.5)*sh/ny
-        if(near(tx,ty,5)) flat(id,tx,ty,z,sw/nx+.03,sh/ny+.03,col)
-      }
+      flat(id,px,py,z,sw,sh,col)
     }
     for(let i=Math.floor((cx-radius)/8);i<=(cx+radius)/8;i++) for(let j=Math.floor((cy-radius)/8);j<=(cy+radius)/8;j++) {
       const tx=i*8+4,ty=j*8+4
       const field=ty>260||tx>402
-      if(field&&art['anchor-ow-paddy']&&Math.abs(tx-cx)<32&&Math.abs(ty-cy)<26&&eye.height<=38) {
-        for(let di=-3;di<=3;di+=2) for(let dj=-3;dj<=3;dj+=2)
-          flat('anchor-ow-paddy',tx+di,ty+dj,-.14,2.02,2.02,(i+j)%2?0xfffcd8:0xd9edaa)
-      } else flat(field?'anchor-ow-paddy':'meadow',tx,ty,-.14,8.03,8.03,field?(i+j)%2?0xe4f08f:0xb1cb66:0xb8cb93)
+      const id=field?(i*3+j)%7===0?'gnd-paddy-stubble':'anchor-ow-paddy':'gnd-grass'
+      flat(id,tx,ty,-.14,8.01,8.01,field?(i+j)%2?0xfffddc:0xdeddaf:0xe0edca)
       if(field) {flat('white',tx,ty+3.9,-.13,8,.24,0x6d7c43);flat('white',tx+3.9,ty,-.13,.25,8,0x717c41)}
     }
-    for(const h of region.homesteads) tile('earth',h[0]!,h[1]!,-.1,21,17)
-    tile('earth',510,127,-.1,126,32)
-    tile('earth',110,108,-.1,35,16)
+    for(const h of region.homesteads) tile('gnd-courtyard-earth',h[0]!,h[1]!,-.1,21,17)
+    tile('gnd-market-ground',510,127,-.1,126,32)
+    tile('gnd-market-ground',635,185,-.1,53,30)
+    tile('gnd-market-ground',426,152,-.1,23,36)
+    tile('gnd-mud-bank',region.size[0]!/2,101,-.11,region.size[0]!,4)
+    tile('gnd-courtyard-earth',110,108,-.1,35,16)
     for(const r of region.water) {
       const [ax=0,ay=0,bx=0,by=0]=r
       const left=Math.max(ax,cx-radius),right=Math.min(bx,cx+radius)
@@ -91,20 +90,35 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       if(left<right&&bottom<top) {
         for(let i=Math.floor(left/8);i*8<right;i++) for(let j=Math.floor(bottom/8);j*8<top;j++) {
           const x0=Math.max(ax,8*i),x1=Math.min(bx,8*i+8),y0=Math.max(ay,8*j),y1=Math.min(by,8*j+8)
-          flat('water',(x0+x1)/2,(y0+y1)/2,-.07,x1-x0+.01,y1-y0+.01)
-          for(let k=0;k<3;k++) flat('disc',x0+((time*.5+7*k+i*j)%8),y0+1+k*2.6,-.065,1.4,.09,0xd0efda,.38)
+          const river=ay===0||ax===317, sw=x1-x0, sh=y1-y0
+          flat(river?'gnd-water-river':'gnd-water-pond',(x0+x1)/2,(y0+y1)/2,-.07,sw+.01,sh+.01)
+          if(!river) {
+            // Keep bank vegetation inside the same water bounds the boat uses.
+            const band=Math.min(sw,sh,1.25+.45*Math.cos(i*7+j*3))
+            if(x0===ax||x1===bx) flat('gnd-marsh-grass',x0===ax?ax+band/2:bx-band/2,(y0+y1)/2,-.064,band,sh)
+            if(y0===ay||y1===by) flat('gnd-marsh-grass',(x0+x1)/2,y0===ay?ay+band/2:by-band/2,-.063,sw,band)
+          }
+          if(sw<1.6||sh<.5) continue
+          for(let k=0;k<3;k++) {
+            const beat=i*7.3+j*4.1+k*5.8+(reduce?0:time*(river?.72:.33))
+            const ripple=x0+.76+(sw-1.52)*(.5+.5*Math.sin(beat))
+            flat('disc',ripple,y0+sh*(k+.5)/3,-.06,.96+.47*Math.cos(beat),.068,0xd0efda,.28+.15*Math.sin(beat*4))
+          }
         }
       }
     }
     if(monsoon(w)) {
-      tile('water',261,297,-.055,46,58)
-      tile('water',334,297,-.055,92,58)
+      tile('gnd-water-pond',261,297,-.055,46,58)
+      tile('gnd-water-pond',334,297,-.055,92,58)
     }
-    tile('earth',250,45,-.05,120,30,0xffeab1)
+    tile('gnd-sand',250,45,-.05,120,30)
     for(const road of map.surfaces) {
       if(!near(road.x,road.y,Math.max(road.w,road.d)*.5)) continue
       flat('white',road.x,road.y,-.04,road.w+.7,road.d+.7,0x916d50)
-      tile(road.kind==='brick'?'brick':'path',road.x,road.y,-.02,road.w,road.d)
+      const paved=road.x>576&&road.kind!=='trail'
+      tile(paved?'gnd-asphalt-worn':road.kind==='brick'?'gnd-brick-herringbone':'gnd-dirt-track',road.x,road.y,-.02,road.w,road.d)
+      if(road.x>1600&&road.w>road.d) for(const sign of [-1,1])
+        tile('gnd-footpath-slab',road.x,road.y+sign*(road.d/2+.78),-.01,road.w,1.56)
     }
     if(near(119,108,8)) {
       // A small rice nursery on the dry side of the landing steps.
@@ -112,7 +126,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       for(let i=0;i<4;i++) for(let j=0;j<3;j++)
         flat('anchor-ow-paddy',116+i*2,106+j*2,.012,2.015,2.015,0xc2cc88)
     }
-    for(let i=0;i<6;i++) flat('white',110,100.3+i*.42,0,7,.36,i%2?0x9f694c:0xc38c68)
+    tile('gnd-ghat-steps',110,101.3,0,7,2.55)
     for(let i=0;i<4;i++) flat('white',104+4*i,99,0,.22,3,0x745036)
     if(near(555,118,6)) flat('bus',555,116,.6,2.5,10,0xffffff,1,Math.PI/2)
     for(const id of ['launch','port','launchcity']) {
@@ -244,6 +258,17 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       }
     }
     const angle=w.heading+(w.kind==='foot'&&!reduce?Math.sin(w.walk*6)*.07:0)
+    if(boatKind(w.kind)&&w.speed>.22&&!reduce) {
+      const dx=Math.sin(angle),dy=Math.cos(angle), strength=Math.min(1,w.speed/3)
+      const beam=w.kind==='launch'?1.64:.65
+      for(let n=0;n<9;n++) for(const side of [-1,1]) {
+        const t=((time*.64+n/9)%1), trail=(w.kind==='launch'?4:1.5)+t*(1.8+strength*4)
+        const spread=side*(beam+t*1.38)
+        const px=x-dx*trail+dy*spread,py=y-dy*trail-dx*spread
+        if(water(px,py)||monsoon(w)&&flooding(px,py)) flat('disc',px,py,.01,.09+t*.13,.69,
+          0xe1f4db,strength*.65*(1-t),angle-side*.28)
+      }
+    }
     vehicle(w.kind,x,y,angle,w.kind==='foot'?0xffffff:islands.paint[w.extras.coat]!)
     if(w.job?.escort&&w.kind==='foot') person(x-.91*Math.cos(angle),y+.91*Math.sin(angle),angle,0xe89560)
     if(w.job?.type==='fare'||w.job?.type==='ferry'||w.stage===2&&w.kind==='nouka') {
@@ -274,8 +299,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     const sky=weather(w)
     if(sky===1||sky===3) m.put('white',cx,6,-cy,160,100,1,0,0x9caab0,sky===1?.31:.12)
     if(sky>=2) for(let i=0;i<(sky===3?235:115);i++) {
-      const offset=i*31.7
-      const px=cx+((offset+time*2)%80)-40,py=cy+20-((i*13.67+time*17)%40)
+      const offset=i*31.7, fall=reduce?0:time
+      const px=cx+((offset+fall*2)%80)-40,py=cy+20-((i*13.67+fall*17)%40)
       m.put('white',px,3,-py,.025,.72,1,-.2,0xbfdce1,.46)
     }
     stage.draw(camera,lighting(w),0x334a50,dt)

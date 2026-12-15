@@ -33,6 +33,10 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 · Fifteen generations produced fourteen ground paintings. The owner approved the full sheet. Use a two-metre tile repeat, restrict marsh to the wet side of the shore, and draw wakes as the player rows.
+
+- [x] 2026-12-16 01:07 Dhaka · Published the editor and painting update, `33e4bb8`, build `8cf2842`.
+
 - [x] 2026-12-16 00:57 Dhaka · Development preview `c343c88`, build `ee2268a`, live on GitHub Pages.
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
@@ -51,8 +55,8 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The player, cycle rickshaw, nouka, paddy, coconut canopy and tin roofs use six approved paintings. The renderer resolves frame bounds from the packed maps and retains a fallback for each object. Time of day controls the light buffer. Other category batches remain open.
+The player, cycle rickshaw, nouka, paddy, coconut canopy and tin roofs use six approved paintings. The renderer resolves frame bounds from the packed maps and retains a fallback for each object. The approved surfaces cover dry paths, courtyards, market, fields, landing steps and water. Time of day controls the light buffer. Other category batches remain open.
 
 ## Unverified
 
-Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for O3. The owner requested the test waiver on 2026-12-15.
+Runtime behaviour, phone performance, remaining category approvals and all machine acceptance checks for O3. The owner requested the test waiver on 2026-12-15.

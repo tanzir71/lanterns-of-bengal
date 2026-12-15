@@ -8,7 +8,7 @@ import { names } from '../content/strings/play'
 import { riverScene } from '../render/scene'
 import { blocked, choose, feet, fresh, loadProgress, makeWorld, puzzleStart, type Difficulty, type Progress } from '../sim/world'
 import { action, goals, teleport, tick } from '../sim/walk'
-import { panel } from './panel'
+import { morning, panel } from './panel'
 import { workshop } from './tools'
 import { audio, attribution } from '../../engine/platform/audio'
 import table from '../assets/audio/audio.json'
@@ -98,7 +98,11 @@ export async function play(scene:string) {
   }
   function ending() {
     mix.chooseMusic('mus-nw-dawn')
-    h.modal(t(chapters[4]!),p=>{el('div',p,label('end')); button(p,t(ui.book),()=>book(), 'primary')},()=>book())
+    h.modal(t(chapters[4]!),p=>{
+      morning(p,art)
+      el('div',p,label('end'))
+      button(p,t(ui.book),()=>book(),'primary')
+    },()=>book())
   }
   function score(p:HTMLElement) {
     const marks=goals(world)
@@ -109,7 +113,8 @@ export async function play(scene:string) {
     const current=progress.current
     if(current===14) mix.chooseMusic('mus-nw-dawn')
     h.modal(t(world.route.name),p=>{
-      panel(p,world.route.chapter)
+      if(current===14) morning(p,art)
+      else panel(p,world.route.chapter)
       el('div',p,progress.lost?label('spent'):t(world.route.memory))
       score(p)
       if(world.route.id==='endless') button(p,t(ui.next),()=>{
@@ -166,6 +171,10 @@ export async function play(scene:string) {
       tick(world,cmd)
       for(const event of world.events) {
         mix.effect(event.kind)
+        if(!h.prefs.reduce&&(event.kind==='water'||event.kind==='wake')) {
+          const duration=event.kind==='water'?310:690
+          h.canvas.animate([{opacity:0},{opacity:0,offset:.12},{opacity:1}],{duration,easing:'ease-out'})
+        }
         if(['lamp','save','jar','memory','lost','spent','wake'].includes(event.kind)) save()
         if(['lamp','banish','hurt','jump','deliver'].includes(event.kind)) h.vibrate(event.kind==='hurt'?50:15)
         if(['call','glint','lost','hands','missing','water','wake','memory','wrong','opened','spent','waitChild','needLamp','callsOver'].includes(event.kind)) h.toast(label(event.kind))

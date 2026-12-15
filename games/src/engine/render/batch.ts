@@ -89,12 +89,13 @@ export class Batch extends Instances {
   extent = this.attribute('extent', 4)
   rect = this.attribute('rect', 4)
   kind = this.attribute('kind', 1)
+  period = this.attribute('period', 1)
   constructor(page: Atlas, capacity = 4096, cutout = false) {
     super(sprites(page.map, cutout), capacity)
     this.atlas = page
   }
   put(id: string, x: number, y: number, z: number, width: number, height: number, mode: Mode = 0,
-      angle = 0, tint = 0xffffff, alpha = 1, anchorX = .5, anchorY = .5) {
+      angle = 0, tint = 0xffffff, alpha = 1, anchorX = .5, anchorY = .5, period = 0) {
     const f = this.atlas.frames.get(id)
     if (!f) throw Error('Unknown sprite ' + id)
     if (this.count >= this.capacity) throw Error('Sprite capacity exceeded')
@@ -103,6 +104,7 @@ export class Batch extends Instances {
     this.extent.setXYZW(i, width, height, anchorX, anchorY)
     this.rect.setXYZW(i, f[0], f[1], f[2], f[3])
     this.kind.setX(i, mode)
+    this.period.setX(i, period)
     this.tint(i, tint, alpha)
   }
 }

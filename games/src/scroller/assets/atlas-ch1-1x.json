@@ -15,20 +15,96 @@
       {
         "index": 0,
         "image": "atlas-ch1-1x-0.webp",
-        "w": 256,
-        "h": 256,
-        "sha256": "ceb31d3d8a45ecdee6b04ec9eaaf253ffb4a6d97590a951f6ee3803286122790",
+        "w": 1024,
+        "h": 512,
+        "sha256": "1e5388a4e8b2ec61294207415d769ff77bce638d8952d46b1ee41b1618a3d07d",
         "mips": []
       }
     ]
   },
   "frames": {
+    "anchor-sv-banana": {
+      "id": "anchor-sv-banana",
+      "page": 0,
+      "frame": {
+        "x": 406,
+        "y": 2,
+        "w": 252,
+        "h": 240
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 303,
+        "h": 303
+      },
+      "spriteSourceSize": {
+        "x": 25,
+        "y": 31,
+        "w": 252,
+        "h": 240
+      },
+      "pivot": {
+        "x": 152,
+        "y": 271
+      },
+      "pivotInFrame": {
+        "x": 127,
+        "y": 240
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "height": 3
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-sv-bank": {
+      "id": "anchor-sv-bank",
+      "page": 0,
+      "frame": {
+        "x": 662,
+        "y": 2,
+        "w": 240,
+        "h": 61
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 240,
+        "h": 241
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 89,
+        "w": 240,
+        "h": 61
+      },
+      "pivot": {
+        "x": 120,
+        "y": 120
+      },
+      "pivotInFrame": {
+        "x": 120,
+        "y": 31
+      },
+      "kind": "strip",
+      "wrap": "x",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 3
+      },
+      "source": "image",
+      "status": "approved"
+    },
     "anchor-sv-boy": {
       "id": "anchor-sv-boy",
       "page": 0,
       "frame": {
-        "x": 2,
-        "y": 134,
+        "x": 906,
+        "y": 2,
         "w": 29,
         "h": 116
       },
@@ -61,12 +137,89 @@
       "source": "image",
       "status": "approved"
     },
+    "anchor-sv-house": {
+      "id": "anchor-sv-house",
+      "page": 0,
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 400,
+        "h": 297
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 474,
+        "h": 474
+      },
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 104,
+        "w": 400,
+        "h": 297
+      },
+      "pivot": {
+        "x": 237,
+        "y": 401
+      },
+      "pivotInFrame": {
+        "x": 200,
+        "y": 297
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 5,
+        "height": 3.5
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-sv-jar": {
+      "id": "anchor-sv-jar",
+      "page": 0,
+      "frame": {
+        "x": 2,
+        "y": 435,
+        "w": 32,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 61,
+        "h": 60
+      },
+      "spriteSourceSize": {
+        "x": 14,
+        "y": 13,
+        "w": 32,
+        "h": 36
+      },
+      "pivot": {
+        "x": 30,
+        "y": 49
+      },
+      "pivotInFrame": {
+        "x": 16,
+        "y": 36
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "height": 0.45
+      },
+      "source": "image",
+      "status": "approved"
+    },
     "anchor-sv-rickshaw": {
       "id": "anchor-sv-rickshaw",
       "page": 0,
       "frame": {
         "x": 2,
-        "y": 2,
+        "y": 303,
         "w": 192,
         "h": 128
       },

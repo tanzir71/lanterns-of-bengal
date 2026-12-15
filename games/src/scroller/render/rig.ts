@@ -1,4 +1,5 @@
 import type { Stage } from '../../engine/render/stage'
+import { carrier } from './carrier'
 import { feet, type Walk } from '../sim/world'
 
 export const role = { id:'anchor-sv-boy', height:116 }
@@ -41,6 +42,7 @@ export function figure(stage:Stage,x:number,y:number,dir:number,scale:number,ste
     stage.mask.put('disc',lx,ly,8,5,8,0,0,0xffe89e)
     return {x:lx,y:ly}
   }
+  if(pose && stage.sprites.atlas.frames.has('carrier-face')) return carrier(stage,pose,x,y,dir,scale,tint)
   arm(.46+stride*.55,true)
   leg(false);leg(true)
   part('torso',0,-66,29,45,stride*.03)

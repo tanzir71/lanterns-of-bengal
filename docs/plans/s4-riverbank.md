@@ -35,12 +35,16 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Nine runtime masks reuse the approved portrait at the same height when the boy walks, jumps, swings and poles the nouka. The hidden parts of the joints are drawn beneath the portrait. The lamp’s glow tracks its handle.
+
+- [x] 2026-12-16 · The owner approved the banana plant, house, jar and riverbank in cells 1, 4, 5 and 2. All four now use their atlas aspect ratios in the scene.
+
 - [x] 2026-12-16 00:57 Dhaka · Development preview `c343c88`, build `ee2268a`, live on GitHub Pages.
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
-- [x] 2026-12-16 00:00 Dhaka · Generated four Suno v6 instrumentals each for the title and Shondha, 40 credits in total. The form instructs leaving Lyrics empty for instrumentals. Eight links and durations are in the music ledger. Downloads await the owner's choice.
+- [x] 2026-12-16 00:00 Dhaka · Generated four Suno v6 instrumentals each for the title and Shondha, 40 credits in total. The form instructs leaving Lyrics empty for instrumentals. Eight links and durations are in the music ledger. The owner delegated selection. Both second takes shipped.
 
 ## Decision Log
 
@@ -52,8 +56,8 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The riverbank uses layers of sky, water, palms, houses, grass and paths. The painted boy appears on the title screen, in the notebook and at rest. The approved rickshaw appears in the notebook and along the path. The moving rig and environmental paintings remain provisional. Both selected trial themes shipped in `ac6cbbc`.
+The riverbank uses layers of sky, water, palms, houses, grass and paths. The painted boy appears on the title screen, in the notebook and at rest. The approved rickshaw appears in the notebook and along the path. The house and banana plant frame the path, the bank follows each solid platform and the firefly jars use the approved painting. Both selected trial themes shipped in `ac6cbbc`.
 
 ## Unverified
 
-Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for S4. The owner requested the test waiver on 2026-12-15.
+Runtime behaviour, phone performance, remaining production artwork and all machine acceptance checks for S4. The owner requested the test waiver on 2026-12-15.

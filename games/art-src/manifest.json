@@ -324,7 +324,7 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "candidate",
+      "status": "approved",
       "source": "image",
       "alphaRoute": "auto",
       "keyColour": "green",
@@ -372,7 +372,7 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "candidate",
+      "status": "approved",
       "source": "image",
       "alphaRoute": "auto",
       "keyColour": "green",
@@ -472,7 +472,7 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "candidate",
+      "status": "approved",
       "source": "image",
       "alphaRoute": "auto",
       "keyColour": "green",
@@ -521,7 +521,7 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "candidate",
+      "status": "approved",
       "source": "image",
       "alphaRoute": "auto",
       "keyColour": "green",
@@ -624,6 +624,650 @@
         "modelNamedByAgent": "GPT-6"
       },
       "notes": "Owner approved cell 2 on 2026-12-15. The model is retained as a comparison only. The painted silhouette has 3.7% margin and 12.3% aspect difference."
+    },
+    {
+      "id": "gnd-asphalt-worn",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "The surface of a worn bitumen road seen straight down, warm charcoal grey with fine chalk grey aggregate and faint bleached granular mottling. An uninterrupted texture with no lane markings or large cracks. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-asphalt-worn-v1.png",
+      "sha256": "2e70a7149af377f82d5f29ccf8daae0b874980cbd6fa196fe6a63fc873641050",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "The surface of a worn bitumen road seen straight down, warm charcoal grey with fine chalk grey aggregate and faint bleached granular mottling. An uninterrupted texture with no lane markings or large cracks. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-6634981b-8954-4991-97b4-c0a68aba9bbc.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-brick-herringbone",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "An unbroken Bengali herringbone brick paving pattern viewed straight down. Small weathered burnt sienna and muted terracotta rectangular pavers laid edge to edge in a precise interlocking diagonal chevron weave, very fine warm brown joints, subtle contrast. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-brick-herringbone-v1.png",
+      "sha256": "8feb026deb172b5ae9a3d0f2286670c8872071b5b22410688182d663c3afd3b9",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An unbroken Bengali herringbone brick paving pattern viewed straight down. Small weathered burnt sienna and muted terracotta rectangular pavers laid edge to edge in a precise interlocking diagonal chevron weave, very fine warm brown joints, subtle contrast. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-ada47308-15be-48c1-930f-2539279897e1.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-courtyard-earth",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A Bengali homestead courtyard floor of smooth earth packed by many feet. An even ochre clay surface, subtle rounded sweeps of a hand broom and tiny muted sandy flecks with restrained contrast throughout. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-courtyard-earth-v1.png",
+      "sha256": "aedfea0c770cccced06d18b694a7cfe488e8dd8d1b39ce0a2d637a5e7a3b2b3c",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A Bengali homestead courtyard floor of smooth earth packed by many feet. An even ochre clay surface, subtle rounded sweeps of a hand broom and tiny muted sandy flecks with restrained contrast throughout. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-36dd6043-ca93-44f7-83e9-7710b4b1f229.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-dirt-track",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "An unpaved village lane viewed straight down, pale cinnamon dusty dry packed earth, warm sand-coloured grit and very small rounded stones dispersed evenly in shallow scuffs, no directional tracks. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-dirt-track-v1.png",
+      "sha256": "4b804716b2f2b3c94dc5ae878b84c8c7a04559bf5b75ec2f0976b14057973c51",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An unpaved village lane viewed straight down, pale cinnamon dusty dry packed earth, warm sand-coloured grit and very small rounded stones dispersed evenly in shallow scuffs, no directional tracks. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-901753ef-03e6-4b6c-96db-0ff20d08219f.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-footpath-slab",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A pavement of square concrete slabs in a muted warm ivory-grey, seen directly overhead, four by four identical squares divided by very narrow low contrast lines. Lightly stippled ageing concrete, no large marks. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-footpath-slab-v1.png",
+      "sha256": "6652141cf83a0d1dd11c16644f8539d340a0f5c9ed599f4c7cf38d7e902c3a30",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A pavement of square concrete slabs in a muted warm ivory-grey, seen directly overhead, four by four identical squares divided by very narrow low contrast lines. Lightly stippled ageing concrete, no large marks. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-8079ac57-6868-47c2-b8ab-628affc5ceaf.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-ghat-steps",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "The tops of four long weathered horizontal masonry treads at a ferry landing in Bengal seen straight down. Four evenly spaced dusty terracotta bands with thin muted sienna horizontal joints, soft tawny stone grain and very subtle hints of moss, no visible side faces. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-ghat-steps-v1.png",
+      "sha256": "a94aa7edb59306bae81517a0d42385762afd98f86eda7e1fef78c60a7c28527b",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "The tops of four long weathered horizontal masonry treads at a ferry landing in Bengal seen straight down. Four evenly spaced dusty terracotta bands with thin muted sienna horizontal joints, soft tawny stone grain and very subtle hints of moss, no visible side faces. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-de0235f0-107e-4809-86c4-d516741f01b9.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-grass",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A lush short, trampled village lawn viewed directly from above, sage and muted yellow-green, made of very fine even stippling with scattered small tufts. Low contrast, entirely grassy. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-grass-v1.png",
+      "sha256": "45854aaa4c8e9b2805205a259c43786dad254c6410bc0f5c54a4e8cfdb679df8",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A lush short, trampled village lawn viewed directly from above, sage and muted yellow-green, made of very fine even stippling with scattered small tufts. Low contrast, entirely grassy. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-e723d3e4-2613-4e36-85fc-c3fae5d99544.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-market-ground",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Village bazaar floor directly from above, medium warm brown dusty packed soil flecked evenly with tiny chips of fallen red brick, muted yellow straw and dark mahogany grains. Continuous quiet pattern in small marks, without any debris of recognizable shape. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-market-ground-v1.png",
+      "sha256": "4ed1e22fce16e51f4e9fa7558834a152ffb9da77fefc115bcd986d059396741a",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Village bazaar floor directly from above, medium warm brown dusty packed soil flecked evenly with tiny chips of fallen red brick, muted yellow straw and dark mahogany grains. Continuous quiet pattern in small marks, without any debris of recognizable shape. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-58930ecd-2b6a-4837-a673-7b8547dfa4af.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-marsh-grass",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Dark teal blue water with sparse starbursts of short pointed emerald sedges and tiny paired round duckweed leaves floating on it. Two thirds of this texture must be the dark water showing through, no gold, no crops, no drooping seed heads, no rice stalks. Match the reference's painting technique only.",
+      "file": "openworld/ground/gnd-marsh-grass-v2.png",
+      "sha256": "9bd12c160f03c87c467e3c1877fd04cf578e775a06aaac6b402498d5d46a8262",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Dark teal blue water with sparse starbursts of short pointed emerald sedges and tiny paired round duckweed leaves floating on it. Two thirds of this texture must be the dark water showing through, no gold, no crops, no drooping seed heads, no rice stalks. Match the reference's painting technique only.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-91ac63da-4f6f-4ca1-84a6-bba28a91cee4.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-mud-bank",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Wet alluvial riverbank mud seen from above. Soft warm umber silt, tiny cracks and loose grey brown grains in a consistent all-over pattern, subdued earthy colour. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-mud-bank-v1.png",
+      "sha256": "bf350b4140152e22aea9b523d8d694b3481732aa934f7b3054fc2ede9fdc6c5c",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Wet alluvial riverbank mud seen from above. Soft warm umber silt, tiny cracks and loose grey brown grains in a consistent all-over pattern, subdued earthy colour. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-2a1e8560-6042-4516-8cef-18e74300c9c1.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-paddy-stubble",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "The flat surface of a just harvested Bengal rice field, golden straw stubble against muted tawny olive mud. Short overlapping little strokes, evenly scattered fine cut ends and tiny tufts with varied directions, viewed straight down. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-paddy-stubble-v1.png",
+      "sha256": "1e3554a7c2c2ff1bf96beb4c2df3f1fb5c6336eb55e9f4888909d150f5cdb88c",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "The flat surface of a just harvested Bengal rice field, golden straw stubble against muted tawny olive mud. Short overlapping little strokes, evenly scattered fine cut ends and tiny tufts with varied directions, viewed straight down. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-5fae0ec8-8684-49b2-8ad0-1c35591de771.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-sand",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Fine warm buff river sand on a Bengal char seen directly overhead. Tiny cream, sienna and grey flecks on pale straw gold with evenly distributed soft short brush marks, uniformly quiet. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-sand-v1.png",
+      "sha256": "46daae74759fc5f47163cb674f45991f0665eda346b18c3154bb9d08eec2ca53",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Fine warm buff river sand on a Bengal char seen directly overhead. Tiny cream, sienna and grey flecks on pale straw gold with evenly distributed soft short brush marks, uniformly quiet. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-8dc76c55-b13b-43c1-aef1-8899e6f89c0a.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-water-pond",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Still green water over a shallow village pond seen directly from overhead. A very subtle, fine-grained gently marbled wash of dark jade and desaturated malachite, quiet and even everywhere, no reflections or surface highlights. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-water-pond-v1.png",
+      "sha256": "2deef987322d846a34595cf8f28474553e9b3695e83d417a98effbac7336ffa6",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Still green water over a shallow village pond seen directly from overhead. A very subtle, fine-grained gently marbled wash of dark jade and desaturated malachite, quiet and even everywhere, no reflections or surface highlights. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-e7310e26-1a90-4299-825a-dea538e38c65.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "gnd-water-river",
+      "game": "openworld",
+      "category": "ground",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A very quiet blue-grey teal river water base seen directly from above. Closely spaced, fine and low contrast strokes of muted slate turquoise and silty green running horizontally across the full width, no foam, reflections, or bright ripples. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.",
+      "file": "openworld/ground/gnd-water-river-v1.png",
+      "sha256": "bc767d58e024fbfcff6e39daed3b0c8299d4d295c8d3b3aa7bfe5e56fbddfb3d",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A very quiet blue-grey teal river water base seen directly from above. Closely spaced, fine and low contrast strokes of muted slate turquoise and silty green running horizontally across the full width, no foam, reflections, or bright ripples. Use the reference for gouache brushwork only. Keep the entire image absolutely even in value right to all four edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-paddy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-75eaa750-ac80-436d-8025-1b500c151216.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
     }
   ]
 }

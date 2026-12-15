@@ -45,6 +45,9 @@
     {"id":"O6","title":"Follow the lantern","try":"Leave home on foot. Follow the lantern north, turn east with it, and look for the tin box under the banyan. This visit leaves your campaign alone.","open":"openworld/?scene=guide","date":"2026-12-16"},
     {"id":"S3","title":"Shape a walk","try":"Choose a section, edit terrain or drag a pickup. Select New to add a spirit. Undo or export your draft without changing your campaign.","open":"scroller/?scene=editor","date":"2026-12-16"},
     {"id":"O2","title":"Edit the village","try":"Pick a homestead, road, building, place, water body or zone. Drag the gold handles and export a separate village file.","open":"openworld/?scene=editor","date":"2026-12-16"},
-    {"id":"O3","title":"Morning at Majhir Ghat","try":"Walk past the palm to the painted rickshaw. Step down to the boat or head east to see the rice seedlings. The rental and this visit stay separate from your save.","open":"openworld/?scene=landing","date":"2026-12-16"}
+    {"id":"O3","title":"Morning at Majhir Ghat","try":"Walk past the palm to the painted rickshaw. Step down to the boat or head east to see the rice seedlings. The rental and this visit stay separate from your save.","open":"openworld/?scene=landing","date":"2026-12-16"},
+    {"id":"S7","title":"First light over Jonakipur","try":"Follow the child home as the sun climbs over the water. The last delivery adds a picture to the story.","open":"scroller/?scene=walk-15","date":"2026-12-16"},
+    {"id":"O3","title":"Down to the water","try":"Follow the brick road to the landing. Row away from the steps to see the wake, then compare the river and the pond. All fourteen surface paintings are in.","open":"openworld/?scene=landing","date":"2026-12-16"},
+    {"id":"S4","title":"The mango path in paint","try":"Walk past the tin house and banana plants. Jump for a firefly jar and watch the lantern follow the boy’s hand as he swings it. This visit leaves your save alone.","open":"scroller/?scene=walk-01","date":"2026-12-16"}
   ]
 }

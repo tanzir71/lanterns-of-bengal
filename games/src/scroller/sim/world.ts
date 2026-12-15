@@ -4,7 +4,7 @@ export interface Ground { x:number, y:number, w:number, one:boolean, tile:string
 export type Difficulty = 'calm'|'story'|'dark'
 export type Progress = {
   current:number, unlocked:number, mode:Difficulty, memories:number[], wicks:Record<number,number>,
-  finished:boolean, checkpoint:number, lit:number[], jars:number[], out:boolean, lost:boolean,
+  finished:boolean, checkpoint:number, lit:number[], jars:number[], out:boolean, lost:boolean, parcelLamp?:number,
 }
 export const fresh = ():Progress => ({current:0, unlocked:0, mode:'story', memories:[], wicks:{}, finished:false,
   checkpoint:0, lit:[], jars:[], out:false, lost:false})
@@ -15,9 +15,13 @@ export function loadProgress(data: unknown): Progress {
       ![p.memories,p.jars,p.lit].every(a=>Array.isArray(a)&&a.every(Number.isInteger)) ||
       !Number.isInteger(p.checkpoint) || p.checkpoint<0 || p.checkpoint>=routes[p.current]!.chunks.length ||
       !p.wicks || typeof p.wicks!=='object') throw Error('walk')
-  return {...fresh(), ...p}
+  const saved={...fresh(), ...p}
+  if(saved.parcelLamp!==undefined && (!Number.isInteger(saved.parcelLamp)||!routes[p.current]!.chunks[saved.parcelLamp]))
+    delete saved.parcelLamp
+  return saved
 }
 export function choose(p:Progress, i:number) {
+  delete p.parcelLamp
   Object.assign(p,{current:i,checkpoint:0,lit:[],jars:[],out:false,lost:false})
 }
 export const puzzleStart=width+160
@@ -42,6 +46,8 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     return {x:origin+48,y:base,lit:area%3!==1 || progress.lit.includes(area),area}
   })
   const start = lamps[progress.checkpoint] ?? lamps[0]!
+  const parcel=route.item==='oil'?undefined:progress.parcelLamp===undefined?
+    (progress.lost?start:undefined):lamps[progress.parcelLamp]
   const order=lanternOrders[route.id]??[]
   start.lit=true
   const spirits=route.threats.map(v=>({...v,x:v.at*width+290,home:v.at*width+290,y:base-56,
@@ -61,7 +67,7 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     x:start.x,y:start.y,oldX:start.x,oldY:start.y,dx:0,dy:0,rx:0,ry:0,face:1,walk:0,hold:0,cut:false,
     rider:ground.findIndex(g=>g.x<=start.x&&g.x+g.w>start.x&&g.y===start.y),coyote:0,jump:0,action:0,
     safeX:start.x,safeY:start.y,safeTicks:0,fallStart:start.y,invuln:0,oil:100,swing:0,raise:0,raised:false,
-    cargo:!progress.lost,dropAt:progress.lost&&route.item!=='oil'?start.x:-1,dropY:start.y,child:start.x-32,finish:false,saved:false,gate:route.id!=='walk-01'||start.area>0,
+    cargo:!progress.lost&&!parcel,dropAt:parcel?.x??-1,dropY:parcel?.y??start.y,child:start.x-32,finish:false,saved:false,gate:route.id!=='walk-01'||start.area>0,
     rope:0,ropeX:0,wet:false,feedback:0,freeze:0,reduce:false,feel:{...feel},land:0,
     length:route.chunks.length*width, end:(route.chunks.length-1)*width+180,
   }
@@ -79,6 +85,7 @@ export function loseCargo(w:Walk) {
   w.cargo=false;w.progress.lost=true
   if(w.route.item==='oil') {emit(w,'spent');return}
   const lamp=w.lamps[w.progress.checkpoint]!
+  w.progress.parcelLamp=lamp.area
   w.dropAt=lamp.x;w.dropY=lamp.y
   emit(w,'lost')
 }

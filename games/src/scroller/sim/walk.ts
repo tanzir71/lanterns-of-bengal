@@ -53,6 +53,7 @@ function startAction(w:Walk) {
       w.rope=100; w.ropeX=w.x; w.rider=-1; emit(w,'jump'); return
     case 'pick':
       w.cargo=true;w.dropAt=-1;w.progress.lost=false
+      delete w.progress.parcelLamp
       emit(w,'save');return
     case 'swing':
       if(w.cargo && w.route.item==='pots') { emit(w,'hands'); return }
@@ -157,7 +158,12 @@ export function tick(w:Walk,c:Command) {
     if(w.route.item==='oil' && w.cargo) { loseCargo(w); w.oil=Math.min(100,w.oil+25) }
     else if(w.cargo && w.route.item!=='child') {
       if(!feet(w)||!safe(w,w.x)||w.y>base||['cart','boat','platform'].includes(feet(w)!.tile)) emit(w,'needLamp')
-      else {w.cargo=false;w.dropAt=w.x;w.dropY=w.y}
+      else {
+        const safeLamp=w.lamps.find(l=>l.lit&&Math.abs(w.x-l.x)<120)!
+        w.cargo=false; w.dropAt=w.x; w.dropY=w.y
+        w.progress.parcelLamp=safeLamp.area
+        emit(w,'save')
+      }
     } else if(action(w)==='pick') startAction(w)
   }
   const recovery=w.progress.unlocked>=9?.06:w.feel.recovery
