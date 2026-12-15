@@ -1,4 +1,5 @@
 {
+  "soundtrack": [{"title":"Night Walk Title","takes":[["e203ddb5-f805-47c9-927c-044cb3409789","2:30"],["a012330d-3959-4dda-8807-e299a25b3be0","2:43"],["c4a68472-4cff-41e0-ba2a-a50eeae0a53b","2:57"],["7a616ed4-4bda-481f-9ca2-20983a020653","2:55"]]},{"title":"Chapter 1 · Shondha","takes":[["3ec84769-9d85-4101-ad5a-b73bea1f64b8","2:27"],["a6b8d844-2e85-4b29-bc39-3657eaa94550","2:33"],["882690d8-0ec2-4586-9dba-5684994fea39","2:39"],["5c58c4a9-b335-40e7-b00d-adf6152817b5","2:18"]]}],
   "milestones": [
     {
       "id": "F1",
@@ -33,6 +34,7 @@
     {"id":"Delta","title":"Jahanabad","try":"Start in the capital. Explore the old town and follow the map to the central station.","open":"openworld/?scene=capital","date":"2026-12-15"},
     {"id":"Delta","title":"Boats at Bhatirghat","try":"Hire an engine boat or take a launch along the river to the city landing.","open":"openworld/?scene=port","date":"2026-12-15"},
     {"id":"Delta","title":"Lonthonganj","try":"Start with ৳500 in a separate visit. Hire an easybike at the market and ride to the weavers’ lane.","open":"openworld/?scene=town","date":"2026-12-15"},
-    {"id":"Night","title":"Three lights on the char","try":"Carry the mail across the sandbar. Follow the fireflies to light three lanterns and lift the gate. The next two walks change the order.","open":"scroller/?scene=char-1","date":"2026-12-15"}
+    {"id":"Night","title":"Three lights on the char","try":"Carry the mail across the sandbar. Follow the fireflies to light three lanterns and lift the gate. The next two walks change the order.","open":"scroller/?scene=char-1","date":"2026-12-15"},
+    {"id":"S4","title":"The first two music cues","try":"Choose one take per cue above or skip either. Tell us what you would change before the remaining chapters. Music remains off until a take is selected.","date":"2026-12-16"}
   ]
 }

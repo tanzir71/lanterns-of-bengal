@@ -138,6 +138,18 @@ const reviewBlock = reviewSheets.length
       `<a class="plain" href="review/${encodeURIComponent(file)}?v=${short}">View</a></li>`).join('\n    ') + '\n  </ul>\n\n  '
   : '';
 
+const musicRows = (notes.soundtrack ?? []).map(({ title, takes }) => {
+  const buttons = takes.map(([id, duration], index) => {
+    if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id) || !/^\d+:\d{2}$/.test(duration))
+      fail('Invalid music preview link or duration.');
+    return `<a href="https://suno.com/song/${id}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(title)}, take ${index+1}, ${duration}">${index+1} <small>${duration}</small></a>`;
+  }).join('');
+  return `<li><div><strong>${escapeHtml(title)}</strong><div class="takes">${buttons}</div></div></li>`;
+}).join('');
+const music = musicRows ? `<section id="music"><h2>Music · Night Walk</h2>
+  <p>Listen on Suno. Pick one take for each cue, or skip a cue. These recordings are awaiting selection.</p>
+  <ul>${musicRows}</ul></section>` : '';
+
 function openLink(m) {
   if (!m.open) return '';
   const joiner = m.open.includes('?') ? '&' : '?';
@@ -188,6 +200,11 @@ ${typography ? `<link rel="stylesheet" href="../${APP_DIR}/${typography}">` : ''
   .mono { color: var(--muted); min-width: 3.5em; align-self: flex-start; padding-top: 2px; }
   .go, .plain { flex: none; color: var(--text); font: 700 16px/1.4 'Space Grotesk', sans-serif; background: rgba(17,25,39,.35); border: 1px solid rgba(246,195,107,.45); text-decoration: none; padding: 8px 18px; }
   .plain { border-color: var(--line); }
+  .takes { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 9px; }
+  .takes a { color: var(--accent); border: 1px solid var(--line); display: flex; align-items: center; min-height: 44px; gap: 6px; justify-content: center; font: 16px var(--mono); text-decoration: none; }
+  .takes small { font-size: 12px; color: var(--muted); }
+  .takes a:hover, .takes a:focus-visible { border-color: var(--accent); background: #181d2c; }
+  #music p { margin-bottom: 14px; }
   .soon { flex: none; color: var(--muted); font-size: 14px; }
   ul.log li { justify-content: flex-start; }
   #stale { display: none; margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 6px; color: var(--text); }
@@ -214,6 +231,7 @@ ${typography ? `<link rel="stylesheet" href="../${APP_DIR}/${typography}">` : ''
     <div><strong>Play the prototype</strong><p>Original side-scroller</p></div><a class="plain" href="../" aria-label="Play the prototype">Play</a></li>
   </ul>
 
+  ${music}
   ${reviewBlock}<h2>What to try</h2>
   <p>Development preview in English and বাংলা. The two games have separate saves. The char, market, transit and city visits below leave your saved campaigns untouched.</p>
   <ul class="log">

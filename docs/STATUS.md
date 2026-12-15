@@ -8,7 +8,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 |---|---|
 | Milestone | Development preview through O6 and the island cards. Content, music and release review remain open. |
 | Current plan | [Night walk](plans/s7-night-walk.md), [char](plans/island-char.md), [open world](plans/o6-dolil.md) and [offline edition](plans/island-offline.md) |
-| Last site commit and build | `0a19411`, build `9ff58e2`, GitHub Pages reported built at 23:26 Dhaka |
+| Last site commit and build | `5f17cbc`, [build 3f82583](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=3f82583), GitHub Pages reported built at 23:55 Dhaka |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -18,7 +18,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
 
 - The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. Further anchors, production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
-- The shipped effects and ambience come from four CC0 sources. The Suno ledger has no kept takes. No original-game audio is included.
+- The shipped effects and ambience come from four CC0 sources. [Eight Suno links](../games/audio-src/music/LEDGER.md) are ready for selection. The trial used 40 credits. No take was kept or downloaded. The owner chooses which tracks can be downloaded and whether to keep the cue wording for the next batch. No original-game audio is included.
 - Campaign saves are separate. Direct links to scene selection, individual walks and the yards run without writing campaign autosaves.
 
 ## Decisions
@@ -100,6 +100,8 @@ Phone behaviour, frame budgets, scene completion, handling, save migration, offl
 ## Session log
 
 One line per session: date, milestone, what was pushed (commit, build id, live or not), what is next.
+
+- 2026-12-15 23:55 Dhaka. Pushed `5f17cbc`. GitHub Pages reported the same commit built at 23:55:35. The hook confirmed all seven legacy paths unchanged and matching generated files (2.5 MB). No post-F1 gameplay tests were run. Next is the Suno trial and approval of further art.
 
 - 2026-12-15 23:53 Dhaka. Built both games and a separate offline package (`3f82583`). The char has three lamp puzzles without a named spirit. The expansion adds haat trade, town, port, capital, monsoon, fishing, jobs, buses, family and wallet features, four encounters and festival games. Seven image generations produced two approved masters. The offline archive and masters stay local.
 

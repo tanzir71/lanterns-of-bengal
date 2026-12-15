@@ -1,13 +1,19 @@
 {
-  "sourceHash": "3f82583ef09c42b13d3137e5d8d722bff53c232732b87213bf261192f7d29160",
-  "short": "3f82583",
-  "builtAt": "2026-12-15T17:53:11.922Z",
-  "builtOnTopOf": "0a19411778539feec152b1991134b6b8c6dc2abe",
+  "sourceHash": "161bea409707e047e8bbb9c8d62676fb378b3ae4424217ba4a9563bf80abe2dc",
+  "short": "161bea4",
+  "builtAt": "2026-12-15T18:00:32.148Z",
+  "builtOnTopOf": "5f17cbc1ef0eae601394bc83c8c0e41eb8536d05",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "S4",
+      "title": "The first two music cues",
+      "try": "Choose one take per cue above or skip either. Tell us what you would change before the remaining chapters. Music remains off until a take is selected.",
+      "date": "2026-12-16"
+    },
     {
       "id": "Night",
       "title": "Three lights on the char",
