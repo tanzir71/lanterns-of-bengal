@@ -1,5 +1,6 @@
 import { approach, clamp, distance, type Command } from '../../engine/core/game'
-import { advance, complaint, enter, leave, location, nearest, parked, sleep, traffic } from './life'
+import { advance, carry, complaint, enter, leave, location, nearest, parked, sleep, traffic } from './life'
+import { response } from './community'
 import { PhysicsPort } from './physics/port'
 import { boatKind, passable, spot, zone } from './region'
 import { extraStep, monsoon, weather } from './extras'
@@ -22,6 +23,7 @@ function bell(w:Village,c:Command) {
     w.beeps=w.ring>0?w.beeps+1:1
     w.ring=34;emit(w,w.beeps>=2?'double':'bell')
     if(w.job&&w.beeps>=3) w.job.mood=Math.max(0,w.job.mood-6)
+    if(w.beeps===4&&w.crowd.some(p=>distance(w,p)<4)) complaint(w)
   }
   w.bell=c.bell?w.bell+1:0
   if(w.bell===36) {w.ring=60;emit(w,'long')}
@@ -63,6 +65,7 @@ function drive(w:Village,c:Command,physics:PhysicsPort) {
   if((bump||pedestrian)&&!w.bump&&w.speed>.85) {
     if(!foot) w.wear=Math.min(100,w.wear+3)
     if(pedestrian) { complaint(w);pedestrian.dir=Math.atan2(pedestrian.x-w.x,pedestrian.y-w.y) }
+    else if(!foot&&!boat&&w.cars.some(v=>distance(w,v)<(v.kind==='bus'?5.8:2.5))) complaint(w,true)
     if(w.job) {
       w.job.mood=Math.max(0,w.job.mood-17)
       if(w.job.payload==='pots'&&w.speed>2.1) w.job.spoiled=true
@@ -126,7 +129,6 @@ export function storyAction(w:Village,id:string) {
 export function step(w:Village,c:Command,physics:PhysicsPort) {
   w.tick++;w.seconds+=1/60
   w.oldX=w.x;w.oldY=w.y
-  if(w.trouble===1&&--w.complaint<=0) w.trouble=0
   if(w.swing>0) w.swing--
   if(c.use&&!w.prev.use) ride(w)
   if(c.act&&!w.prev.act) {
@@ -141,7 +143,9 @@ export function step(w:Village,c:Command,physics:PhysicsPort) {
     w.ghosts=w.ghosts.filter(s=>s.kind!=='thief')
     w.job.pay=Math.round(w.job.pay*.8);w.job.payload='basket'
   }
-  bell(w,c);traffic(w);if(w.extras.trip?.kind!=='conductor') drive(w,c,physics);spirits(w);extraStep(w)
+  bell(w,c);traffic(w)
+  if(w.extras.trip?.kind!=='conductor') drive(w,c,physics)
+  carry(w);response(w);spirits(w);extraStep(w)
   if(w.tick%1800===0) emit(w,'save')
   w.prev={...c}
 }

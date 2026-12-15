@@ -12,6 +12,8 @@ Read [O4 in the roadmap](../ROADMAP.md) with [the design](../openworld/GAME_DESI
 
 Advance a 24-minute clock and named schedules. Vary traffic, crowds and shop access by place and time.
 
+Split authored roads at crossing points. Keep directions separate, place riders on the left, reserve junctions, and use shoulder paths for walkers. Include the bus stand and the ghat in daily routines. Keep streamable actors in the save and rebuild older traffic from the local district.
+
 Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
 
 ## Acceptance checklist
@@ -45,9 +47,11 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 No observations from playtests.
 
+2026-12-16 · Source review showed traffic was confined to y=124 and people could wander across side streets. Move those routines to the authored street network and use small collision bodies only near the player.
+
 ## Outcomes and retrospective
 
-`openworld/sim/life.ts` maintains schedules, crowd and traffic populations, shop hours and the day cycle. Characters offer bilingual ambient lines. River and cricket beds respond to place and time.
+`openworld/sim/streets.ts` splits roads into directed lanes. Riders keep left, reserve junctions and slow near the school. Physics bodies follow nearby vehicles. `traffic.ts` handles shoulder paths, queues, bells and density by district. The ten residents have individual dialogue that varies with time, weather and standing. A setting shows both languages. River and cricket beds respond to place and time.
 
 ## Unverified
 

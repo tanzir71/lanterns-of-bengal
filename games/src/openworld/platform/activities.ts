@@ -6,6 +6,8 @@ import { enter, garage, has, location, spend } from '../sim/life'
 import { boatKind, spot } from '../sim/region'
 import { day, economy, night, type Vehicle, type Village } from '../sim/state'
 import { text } from './map'
+import { fair } from './fair'
+import { limits, resolve } from '../sim/community'
 
 const money=(n:number)=>'৳'+n
 export function activities(h:HUD,get:()=>Village,save:()=>void) {
@@ -41,7 +43,7 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
         if(rush(w)) button(p,text('rush')+' · '+money(83),finish(()=>{
           contract(w,'rush',[w.x>345?'shop':'garage'],83)
         }))
-        if(w.kind==='motorbike'||w.kind==='cng') {
+        if(w.kind==='motorbike'||w.kind==='cng'||w.kind==='bicycle') {
           const to=w.x<1030?'factory':w.x<1600?'office':'station'
           button(p,text('courier')+' → '+text(to)+' · '+money(115),finish(()=>contract(w,'courier',[to],115)))
         }
@@ -55,6 +57,7 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
     const w=get(),e=w.extras
     h.modal(text('wallet'),p=>{
       el('div',p,money(w.cash)+'  ·  '+text('wallet')+' '+money(e.wallet)+'\n'+text('sent')+' '+money(e.sent))
+      el('div',p,text('cashFee')+' · '+economy.cashOutFee*100+'%')
       for(const k of ['deposit','withdraw','send'] as const) {
         const row=el('div',p,'','row')
         el('span',row,text(k))
@@ -74,45 +77,6 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
       })
     },phone)
   }
-  function pastime(i:number) {
-    const w=get(),e=w.extras
-    const id=['kite','carrom','cricket'][i]!, speed=[1.7,2.3,3.1][i]!
-    let attempts=0,score=0,position=0
-    h.modal(text(id),p=>{
-      el('div',p,text('timing'))
-      const field=el('div',p,'','pastime '+id)
-      const goal=el('div',field,'','band')
-      const token=el('div',field,['◆','●','•'][i]!,'piece')
-      const points=el('div',p)
-      const start=performance.now()
-      let target=.5
-      const display=()=>{
-        points.textContent=text('score')+' '+score+'  ·  '+attempts+'/3  ·  '+text('result')+' '+e.games[i]
-        goal.style.left=(target*100)+'%'
-      }
-      const frame=(now:number)=>{
-        if(!field.isConnected||attempts>=3||!h.paused()) return
-        position=.5+.46*Math.sin((now-start)*.001*speed)
-        token.style.left=(position*100)+'%'
-        if(i===0) token.style.bottom=25+Math.cos(now*.004)*16+'%'
-        requestAnimationFrame(frame)
-      }
-      display();requestAnimationFrame(frame)
-      const play=button(p,text('strike'),()=>{
-        if(attempts>=3) return
-        const hit=Math.abs(position-target)
-        score+=hit<.095?3:hit<.15?1:0
-        attempts++;target=attempts===1?.71:.31
-        if(attempts===3) {
-          play.disabled=true;e.games[i]=Math.max(e.games[i]!,score)
-          if(score>=6&&festival(w)&&e.festival!==day(w)) { e.festival=day(w);w.cash+=20;h.toast('+৳20') }
-          save()
-          button(p,t(ui.next),h.resume)
-        }
-        h.vibrate();display()
-      },'primary')
-    })
-  }
   function services(p:HTMLElement,id:string) {
     const w=get(),e=w.extras,free=!w.job&&!e.trip
     if(id==='home') {
@@ -126,7 +90,7 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
     if(['haat','school','field'].includes(id)) {
       el('strong',p,text(festival(w)?'festival':'game'))
       const row=el('div',p,'','row')
-      ;['kite','carrom','cricket'].forEach((k,i)=>button(row,text(k),()=>pastime(i)))
+      ;['kite','carrom','cricket'].forEach((k,i)=>button(row,text(k),()=>fair(h,w,i,save)))
     }
     if(id==='banyan'&&!night(w)) button(p,text('offering'),finish(()=>{e.goods.mango--;e.offering=true})).disabled=!e.goods.mango
     if(cfg.tokens.includes(id)&&!e.tokens.includes(id)) button(p,text('token'),finish(()=>{e.tokens.push(id);h.toast('✧ '+e.tokens.length)}))
@@ -169,8 +133,11 @@ export function activities(h:HUD,get:()=>Village,save:()=>void) {
       w.expiry.launch=day(w)
       if(enter(w,'launch',{x:spot(id).x,y:98})) contract(w,'launch',stops,160)
     }))
-    if(w.trouble>=3&&['union','repair'].includes(id)) button(p,text(w.trouble===3?'arbitration':'impound')+' '+money(w.fine),
-      finish(()=>{if(spend(w,w.fine)){w.trouble=w.fine=e.trafficCase=0;e.impounded=false}}))
+    if(w.trouble>=2&&limits.serviceLocations.includes(id)) {
+      button(p,text(w.cash<w.fine?'partial':w.trouble===4?'impound':'fine')+' · '+money(w.fine),
+        finish(()=>resolve(w))).disabled=!w.cash
+      button(p,text('workOff')+' · '+money(Math.min(w.fine,limits.communityCredit)),finish(()=>resolve(w,true)))
+    }
     if(!free&&e.trip) button(p,text('abandon'),finish(()=>{e.trip=null}))
   }
   function climate(p:HTMLElement) {

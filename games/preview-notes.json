@@ -1,5 +1,5 @@
 {
-  "soundtrack": [{"title":"Night Walk Title","takes":[["e203ddb5-f805-47c9-927c-044cb3409789","2:30"],["a012330d-3959-4dda-8807-e299a25b3be0","2:43"],["c4a68472-4cff-41e0-ba2a-a50eeae0a53b","2:57"],["7a616ed4-4bda-481f-9ca2-20983a020653","2:55"]]},{"title":"Chapter 1 · Shondha","takes":[["3ec84769-9d85-4101-ad5a-b73bea1f64b8","2:27"],["a6b8d844-2e85-4b29-bc39-3657eaa94550","2:33"],["882690d8-0ec2-4586-9dba-5684994fea39","2:39"],["5c58c4a9-b335-40e7-b00d-adf6152817b5","2:18"]]}],
+  "soundtrack": [{"title":"Night Walk Title","takes":[["e203ddb5-f805-47c9-927c-044cb3409789","2:30"],["a012330d-3959-4dda-8807-e299a25b3be0","2:43"],["c4a68472-4cff-41e0-ba2a-a50eeae0a53b","2:57"],["7a616ed4-4bda-481f-9ca2-20983a020653","2:55"]],"selected":2},{"title":"Chapter 1 · Shondha","takes":[["3ec84769-9d85-4101-ad5a-b73bea1f64b8","2:27"],["a6b8d844-2e85-4b29-bc39-3657eaa94550","2:33"],["882690d8-0ec2-4586-9dba-5684994fea39","2:39"],["5c58c4a9-b335-40e7-b00d-adf6152817b5","2:18"]],"selected":2},{"title":"Chapter 2 · Ghat","takes":[["e1bff978-5a63-4883-b192-3bec0a642600","2:57"],["7a343850-fdd3-44b7-a4d2-4fc7e79af9a9","2:31"],["1e57cba5-f071-4304-bdd1-3982530c5d7a","2:30"],["df92e815-eaef-4542-85fe-f0b97d0f3d7e","3:03"]]},{"title":"Chapter 3 · Beel","takes":[["0c8dbbc5-a010-4511-9455-d9e6bcec8f28","3:19"],["c7874a99-1674-4ddc-b8c7-15b99fdf474f","3:24"],["f402fcc0-52e1-4585-9211-19d577ed8e33","3:10"],["33453f10-1929-4ca0-bec2-b03e26139c9a","3:18"]]},{"title":"Chapter 4 · Bash Bagan","takes":[["53e049f8-4a64-432b-a3b2-8597cb271fea","1:00"],["3dc57bf4-6920-4417-80e3-9801d173aa49","1:02"],["a89a3ca2-c5a5-4ed5-a6fa-712b351a0a60","3:15"],["d67a59ff-3c40-48d0-a1db-a8c6f923bf1b","1:03"]]}],
   "milestones": [
     {
       "id": "F1",
@@ -35,6 +35,9 @@
     {"id":"Delta","title":"Boats at Bhatirghat","try":"Hire an engine boat or take a launch along the river to the city landing.","open":"openworld/?scene=port","date":"2026-12-15"},
     {"id":"Delta","title":"Lonthonganj","try":"Start with ৳500 in a separate visit. Hire an easybike at the market and ride to the weavers’ lane.","open":"openworld/?scene=town","date":"2026-12-15"},
     {"id":"Night","title":"Three lights on the char","try":"Carry the mail across the sandbar. Follow the fireflies to light three lanterns and lift the gate. The next two walks change the order.","open":"scroller/?scene=char-1","date":"2026-12-15"},
-    {"id":"S4","title":"The first two music cues","try":"Choose one take per cue above or skip either. Tell us what you would change before the remaining chapters. Music remains off until a take is selected.","date":"2026-12-16"}
+    {"id":"S4","title":"The first two music cues","try":"Tap Music on the Night Walk title screen to hear the theme. Shondha begins on the first walk after you move.","date":"2026-12-16"},
+    {"id":"O4","title":"Tea at the junction","try":"Meet Rafiq at the tea stall. Follow the left-hand traffic into a side street. Turn on bilingual street talk in Settings.","open":"openworld/?scene=tong","date":"2026-12-16"},
+    {"id":"O5","title":"Jobs for neighbours","try":"Raise your standing to unlock personal errands. Carry papers under cover when the rain starts, or walk a neighbour home after dark.","open":"openworld/?scene=play","date":"2026-12-16"},
+    {"id":"Delta","title":"A day at the fair","try":"Tap Talk at the playing field. Keep a kite in the wind, line up a shot at carrom, or bat three balls. This visit uses its own pocket money.","open":"openworld/?scene=festival","date":"2026-12-16"}
   ]
 }

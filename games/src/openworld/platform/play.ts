@@ -16,13 +16,14 @@ import { audio, attribution } from '../../engine/platform/audio'
 import table from '../assets/audio/audio.json'
 import credits from '../assets/audio/credits.json'
 import { illustration } from './story-card'
+import { speech } from './speech'
 
 export async function play(scene:string) {
   const h=hud('openworld'),yard=scene==='yard'||scene==='stress',stress=scene==='stress'||params.has('stress')
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
   h.credits(p=>attribution(p,credits))
   const visits=new Map([['town','market'],['haat','haat'],['port','port'],['capital','capital'],
-    ['bus','bus'],['flood','flood'],['courier','repair']])
+    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop']])
   const visit=visits.get(scene)
   const sandbox=testing||yard||scene==='editor'||!!visit
   const disk=saves('lob-ow',3,migrate)
@@ -38,6 +39,7 @@ export async function play(scene:string) {
   await document.fonts.load(document.documentElement.lang==='bn'?'20px "Hind Siliguri"':'20px "Intel One Mono"').catch(()=>{})
   const view=scenery(h.canvas,h.quality,document.documentElement.lang==='bn'?'bn':'en')
   const map=navigatorMap(h,()=>w)
+  const talk=speech(h,view.eye)
   const act=h.add('act'),use=h.add('use'),bell=h.add('bell'),runButton=h.add('run'),drop=h.add('drop')
   const save=()=>{ if(!sandbox) void store.write(w).catch(()=>h.toast(ui.failed)) }
   const jobs=workMenu(h,()=>w,save,()=>map.show())
@@ -52,6 +54,8 @@ export async function play(scene:string) {
     if(params.has('debug')||yard) button(p,t(ui.editor),()=>map.show(true))
   },p=>{
     jobs.climate(p)
+    toggle(p,text('streetSpeech'),w.extras.speech,v=>{w.extras.speech=v;save()})
+    toggle(p,text('twoLanguages'),w.extras.bilingual,v=>{w.extras.bilingual=v;save()})
     el('strong',p,text('assist'))
     for(const key of Object.keys(w.assists) as (keyof typeof w.assists)[])
       toggle(p,text(key),w.assists[key],v=>{w.assists[key]=v;save()})
@@ -67,6 +71,7 @@ export async function play(scene:string) {
       if(k==='interact'&&!testing) jobs.interact()
       if(k==='story'&&!testing) jobs.story()
       if(k==='paid') h.toast(text(k)+' · '+price(event.value!))
+      if(k==='lost'||k==='late'||k==='release') h.toast(text(k))
       if(['accepted','poor','bank','closed','vehicle','bump','trouble','dusk','hurt','faint','morning','drifter','aleya','thief','stolen','nextStop','cast','caught','escaped','full','arbitration','impound','besho','mamdo','nishi','brahmo'].includes(k))
         h.toast(text(k))
       if(['bell','bump','paid','swing','hurt'].includes(k)) h.vibrate()
@@ -88,6 +93,7 @@ export async function play(scene:string) {
     },
     render:(alpha,dt)=>{
       view.render(w,alpha,dt,h.prefs.reduce)
+      talk(w)
       const dest=map.refresh()
       const at=nearest(w), boat=parked(w), dark=night(w)
       mix.update(w.y<115||boatKind(w.kind)?'amb-river':dark?'amb-crickets':'',dark?'mus-ow-night':'mus-ow-title')

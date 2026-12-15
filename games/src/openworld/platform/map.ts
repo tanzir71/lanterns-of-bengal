@@ -7,10 +7,13 @@ import { extent, map, region, route, spot } from '../sim/region'
 import type { Village } from '../sim/state'
 import strings from '../content/strings/play.json'
 import expanded from '../content/strings/estuary.json'
+import street from '../content/strings/street.json'
+import fair from '../content/strings/fair.json'
 import './village.css'
 
-const messages:Record<string,Words>={...strings,...expanded}
-export const text=(k:string)=>t(messages[k]??region.spots.find(s=>s.id===k)?.name??{en:k,bn:k})
+const messages:Record<string,Words>={...strings,...expanded,...street,...fair}
+export const message=(k:string)=>messages[k]??region.spots.find(s=>s.id===k)?.name??{en:k,bn:k}
+export const text=(k:string)=>t(message(k))
 const unit=(v:number)=>Math.round(v*10)/10
 const box=(x:number,y:number,w:number,d:number,fill:string)=>
   '<rect x="'+x+'" y="'+(448-y-d)+'" width="'+w+'" height="'+d+'" fill="'+fill+'"/>'

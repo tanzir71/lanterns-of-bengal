@@ -3,12 +3,36 @@
 .region-map { width: 100%; aspect-ratio: 576/448; background: #13212d; touch-action: none; }
 .region-map svg { width: 100%; height: 100%; display: block; }
 .playing .panel .story-card { color: #f6dfb0; border-left: 2px solid #c08b4b; padding: 6px 14px; }
-.pastime { height: 108px; position: relative; overflow: hidden; background: #354f49; border: 2px solid #936840; }
-.pastime.carrom { background: #a97949; box-shadow: inset 0 0 0 8px #714525; }
-.pastime.kite { background: linear-gradient(#355983,#d78d62); }
-.pastime .band { position: absolute; top: 0; bottom: 0; width: 19%; background: #ffce6290; transform: translateX(-50%); }
-.pastime .piece { position: absolute; color: white; bottom: 32%; transform: translateX(-50%); font-size: 27px; text-shadow: 1px 2px #181e2c; }
+.panel:has(.fair-game) { width: min(84vw, 680px); max-height: 82dvh; padding: 12px; }
+.fair-game { display: grid; grid-template-columns: min(51%, 59dvh) 1fr; gap: 14px; align-items: center; }
+.fair-game .fair-board { width: 100%; aspect-ratio: 1; touch-action: none; cursor: crosshair; }
+.fair-board svg { width: 100%; height: 100%; display: block; }
+.fair-controls { display: grid; gap: 7px; min-width: 0; }
+.fair-controls [aria-pressed=true] { color: var(--gold); border-color: currentColor; }
+.fair-controls strong { color: var(--gold); font-weight: 400; }
+.fair-controls .row button { padding: 0 6px; }
+@media (orientation: portrait) {
+  .fair-game { grid-template-columns: 1fr; }
+  .fair-board { max-width: 36dvh; justify-self: center; }
+}
+@media (max-height: 430px) {
+  .panel:has(.fair-game) { gap: 5px; }
+  .fair-controls { gap: 3px; font-size: 12px; }
+  .fair-controls:lang(bn) { font-size: 14px; }
+}
 .playing .route { text-align: left; padding: 4px 10px; color: #ffe09c; }
+.playing .speech {
+  position: absolute; pointer-events: none; transform: translate(-50%,calc(-100% - 16px));
+  text-align: center; width: max-content; max-width: min(230px,49vw); white-space: pre-line;
+  color: #fff1c3; font: 13px/1.42 var(--mono); background: #101e2aec; border: 1px solid #dfbf74;
+  padding: 5px 9px; box-shadow: 2px 3px #1b141780;
+}
+.playing .speech:lang(bn) { font-size: 16px; }
+.speech::after {
+  content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: #101e2a;
+  border: solid #dfbf74; border-width: 0 1px 1px 0; position: absolute; left: 49%; bottom: -5px;
+}
+.playing.photo .speech { display: none; }
 @media (max-height: 460px) {
   .playing .radar { top: 62px; }
   .region-map { max-width: 44dvh; align-self: center; }

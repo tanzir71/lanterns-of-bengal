@@ -1,17 +1,38 @@
 {
-  "sourceHash": "161bea409707e047e8bbb9c8d62676fb378b3ae4424217ba4a9563bf80abe2dc",
-  "short": "161bea4",
-  "builtAt": "2026-12-15T18:00:32.148Z",
-  "builtOnTopOf": "5f17cbc1ef0eae601394bc83c8c0e41eb8536d05",
+  "sourceHash": "ac6cbbc883f2083b55f6365cdfe6c659ef4360eb7beea0a4a183d263deac4e31",
+  "short": "ac6cbbc",
+  "builtAt": "2026-12-15T18:27:02.826Z",
+  "builtOnTopOf": "2c6a946449f4bf35c797d831ceae48e475588bd1",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
     {
+      "id": "Delta",
+      "title": "A day at the fair",
+      "try": "Tap Talk at the playing field. Keep a kite in the wind, line up a shot at carrom, or bat three balls. This visit uses its own pocket money.",
+      "open": "openworld/?scene=festival",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O5",
+      "title": "Jobs for neighbours",
+      "try": "Raise your standing to unlock personal errands. Carry papers under cover when the rain starts, or walk a neighbour home after dark.",
+      "open": "openworld/?scene=play",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O4",
+      "title": "Tea at the junction",
+      "try": "Meet Rafiq at the tea stall. Follow the left-hand traffic into a side street. Turn on bilingual street talk in Settings.",
+      "open": "openworld/?scene=tong",
+      "date": "2026-12-16"
+    },
+    {
       "id": "S4",
       "title": "The first two music cues",
-      "try": "Choose one take per cue above or skip either. Tell us what you would change before the remaining chapters. Music remains off until a take is selected.",
+      "try": "Tap Music on the Night Walk title screen to hear the theme. Shondha begins on the first walk after you move.",
       "date": "2026-12-16"
     },
     {

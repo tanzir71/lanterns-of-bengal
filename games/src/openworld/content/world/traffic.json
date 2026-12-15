@@ -1,0 +1,33 @@
+{
+  "mix": {
+    "local": ["bicycle", "rickshaw", "bicycle", "rickshaw", "motorbike"],
+    "bazaar": ["rickshaw", "bicycle", "rickshaw", "easybike", "cng", "motorbike"],
+    "town": ["easybike", "motorbike", "cng", "rickshaw", "bicycle"],
+    "port": ["cng", "motorbike", "cng", "bicycle"],
+    "capital": ["cng", "motorbike", "cng", "motorbike", "easybike"],
+    "highway": ["cng", "motorbike", "bus", "motorbike", "cng"]
+  },
+  "density": {
+    "local": [10, 28], "bandh": [16, 32], "bazaar": [19, 62], "fields": [2, 6],
+    "haat": [7, 17], "market": [16, 72], "char": [0, 6], "river": [0, 0],
+    "ghat": [8, 36], "banyan": [2, 5], "beel": [1, 5], "grove": [1, 4],
+    "town": [21, 54], "port": [14, 33], "capital": [30, 75]
+  },
+  "motion": {
+    "bicycle": [3.6, 1.95, 0.72], "rickshaw": [3.3, 2.55, 1.18],
+    "easybike": [5.4, 3.25, 1.65], "motorbike": [7.5, 2, 0.82],
+    "cng": [6.4, 3.25, 1.65], "bus": [8.8, 10, 2.5]
+  },
+  "strip": 0.7, "near": 11, "spawn": 35, "outer": 78, "walkOuter": 48,
+  "tail": 0.72, "braking": 5.5, "bellRanges": [3.2, 5, 8], "school": [230,240,26],
+  "queues": [
+    ["ghat", 106, 102, 0, 0.94, 7],
+    ["bus", 548, 118, -0.95, 0, 6],
+    ["shop", 247, 128, -0.8, 0, 4],
+    ["market", 640, 189, 0.95, 0, 8],
+    ["station", 825, 302, 0.95, 0, 6],
+    ["launch", 956, 103, -0.95, 0, 4],
+    ["port", 1165, 103, -0.95, 0, 6],
+    ["launchcity", 1805, 103, -0.95, 0, 7]
+  ]
+}

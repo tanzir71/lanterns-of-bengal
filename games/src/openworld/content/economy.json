@@ -24,6 +24,11 @@
   },
   "premium": 1.6,
   "tip": 0.15,
+  "wrap": 3,
+  "cashOutFee": 0.02,
+  "escort": 39,
+  "wetSeconds": 20,
+  "extraDistance": 42,
   "tiers": [
     0,
     25,

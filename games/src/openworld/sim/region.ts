@@ -53,7 +53,7 @@ export function bake(data=region) {
     add(x+7,y-1,4,5,2.4)
   }
   for(let i=0;i<12;i++) {
-    add(455+i*9,136,8,7,i%3?3.4:6,true)
+    add(i===0?452:455+i*9,136,i===1?7:8,7,i%3?3.4:6,true)
     if(i%2) add(456+i*9,112,7,6,3.2,true)
   }
   for(let x=586;x<extent-6;x+=16) {

@@ -8,17 +8,20 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
   const voices=new Set<AudioBufferSourceNode>()
   const beds=new Map<string,GainNode>()
   let ctx:AudioContext,main:GainNode,world:GainNode,amb:GainNode,music:GainNode,ui:GainNode
-  let bed='',cue='', stopMusic:undefined|(()=>void),last=0
+  let bed='',cue='',wanted='',stopMusic:undefined|(()=>void)
   const set=(node:GainNode,g:number)=>node.gain.setTargetAtTime(g,ctx.currentTime,.12)
   const level=()=>{
     set(main,levels.master);set(amb,levels.sfx);set(world,levels.sfx)
     set(music,levels.music);set(ui,levels.sfx)
   }
-  function stream(id:string) {
+  function chooseMusic(id:string) {
+    wanted=id
+    if(!ctx||cue===id) return
     const row=table[id],url=urls.get(id)
-    if(!row||!url||!ctx||cue===id) return
     stopMusic?.()
+    stopMusic=undefined
     cue=id
+    if(!row||!url) return
     const pair=[0,1].map(()=>{
       const player=new Audio(url)
       const volume=ctx.createGain()
@@ -45,7 +48,12 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
       if(source.player.paused && !source.player.ended) void source.player.play().catch(()=>{})
       if(source.player.currentTime>=row.end-fade||source.player.ended) {i=1-i;start()}
     },120)
-    stopMusic=()=>{ clearInterval(interval); pair.forEach(p=>{p.player.pause();p.volume.disconnect()}) }
+    stopMusic=()=>{
+      clearInterval(interval)
+      for(const {player,volume} of pair) {
+        player.pause();player.removeAttribute('src');player.load();volume.disconnect()
+      }
+    }
   }
   function unlock() {
     if(ctx) {if(ctx.state==='suspended') void ctx.resume(); return}
@@ -55,6 +63,7 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
     const bus=()=>{const node=ctx.createGain();node.connect(main);return node}
     world=bus();amb=bus();music=bus();ui=bus();level()
     void ctx.resume()
+    chooseMusic(wanted)
     for(const [id,url] of urls) {
       const row=table[id]
       if(!row||row.kind==='music') continue
@@ -72,6 +81,7 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
   }
   window.addEventListener('pointerdown',unlock,{capture:true})
   window.addEventListener('keydown',unlock,{capture:true})
+  document.addEventListener('input',()=>{if(ctx) level()})
   document.addEventListener('visibilitychange',()=>{
     if(ctx) void (document.hidden?ctx.suspend():ctx.resume()).catch(()=>{})
   })
@@ -89,14 +99,13 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
     src.onended=()=>{voices.delete(src);v.disconnect();src.disconnect()}
     src.start(0,row.offset)
   }
-  return {effect,update(name:string,track:string) {
+  return {effect,chooseMusic,update(name:string,track:string) {
+    chooseMusic(track)
     if(!ctx) return
-    if(ctx.currentTime-last>.25) {last=ctx.currentTime;level()}
     if(bed!==name) {
       bed=name
       for(const [id,node] of beds) set(node,id===bed?table[id]!.gain:0)
     }
-    if(track!==cue) stream(track)
   }}
 }
 export function attribution(p:HTMLElement,credits:Credit[]) {

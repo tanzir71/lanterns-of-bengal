@@ -1,7 +1,8 @@
 import { clamp, distance, random, type Point } from '../../engine/core/game'
-import { day, economy, emit, gigs, hour, night, para, part, type Village, type Vehicle, type Work } from './state'
-import { boatKind,extent,passable,region,solid,spot,zone } from './region'
-import { monsoon } from './extras'
+import { day, economy, emit, gigs, hour, night, para, type Village, type Vehicle, type Work } from './state'
+import { boatKind,passable,region,solid,spot } from './region'
+import { monsoon, weather } from './extras'
+import { incident, reputation } from './community'
 
 export function nearest(w:Village) {
   return region.spots.filter(s=>distance(w,s)<(boatKind(w.kind)?8:4.6)).sort((a,b)=>distance(w,a)-distance(w,b))[0]
@@ -53,9 +54,7 @@ export function garage(w:Village,k:Vehicle,buy:boolean) {
   return true
 }
 export function standing(w:Village,n:number) {
-  const id=para(w.x,w.y)
-  const floor=w.stage>0?Math.floor(w.standing[id]/25)*25:0
-  w.standing[id]=clamp(w.standing[id]+n,floor,100)
+  reputation(w,n)
 }
 export function destination(w:Village,type:Work,from:string) {
   if(type==='ferry') return from==='char'?'ghat':'char'
@@ -83,22 +82,28 @@ export function start(w:Village,type:Work,from:string,price?:number) {
 }
 export function advance(w:Village,n:number) {
   w.stage=n;w.tip=n*economy.tip/6
+  for(const k of Object.keys(w.standing) as (keyof Village['standing'])[]) {
+    w.extras.standingFloor[k]=economy.tiers.filter(t=>t<=w.standing[k]).at(-1)??0
+  }
   w.waypoint=['ghat','ghat','hut','home','banyan','clerk','home'][n]!
   emit(w,'story',n);emit(w,'save')
 }
 export function settle(w:Village) {
   const j=w.job
   if(!j||distance(w,spot(j.to))>(j.type==='ferry'?8:4.5)) return false
-  if(j.type==='ferry'&&w.kind!=='nouka'||j.type==='fare'&&!['rickshaw','easybike','cng'].includes(w.kind)||j.type==='load'&&w.kind!=='foot') {
+  if(j.type==='ferry'&&w.kind!=='nouka'||j.type==='fare'&&!['rickshaw','easybike','cng'].includes(w.kind)||(j.type==='load'||j.escort)&&w.kind!=='foot') {
     emit(w,'vehicle');return false
   }
   const time=(w.tick-j.started)/60, limit=gigs[j.type].seconds*(w.assists.moreTime?1.6:1)
-  if(time>limit) j.mood-=20
+  if(time>limit&&!j.late) j.mood-=20
   if(j.payload==='fish'&&time>limit*1.5) j.spoiled=true
   const bonus=j.mood>80&&j.type!=='load'?.08:0
-  const amount=Math.round(j.pay*(j.spoiled?.5:1)*(1+w.tip+bonus))
+  const pride=w.kind==='rickshaw'?.01*Number(w.extras.coat>0)+.01*Number(w.extras.bell>0)+.01*Number(w.extras.hood>0):0
+  const amount=Math.round(j.pay*(j.spoiled?.5:1)*(1+w.tip+bonus+pride))
   w.cash+=amount;w.jobs++
   standing(w,j.spoiled?-1:j.mood>=80?5:3)
+  const origin=spot(j.from)
+  if(para(origin.x,origin.y)!==para(w.x,w.y)) reputation(w,j.spoiled?-1:2,para(origin.x,origin.y))
   if(j.type==='ferry') {
     w.ferries++
     if(w.ferries>=5 && w.stage===0) advance(w,1)
@@ -107,56 +112,36 @@ export function settle(w:Village) {
   emit(w,'paid',amount);emit(w,'save')
   return true
 }
-export function complaint(w:Village) {
-  if(w.trouble===0) { w.trouble=1;w.complaint=60*35 }
-  else {w.trouble=Math.max(2,w.trouble);w.fine=Math.min(200,w.fine+economy.fine)}
-  standing(w,-3);emit(w,'trouble')
+export const complaint=incident
+export function special(w:Village,from:string,to:string,payload:string,pay:number,escort=false) {
+  if(w.job||w.extras.trip||from===to||boatKind(w.kind)||escort&&w.kind!=='foot') return
+  w.job={type:'delivery',from,to,payload,pay:Math.round(pay*(night(w)?economy.premium:1)),
+    mood:100,started:w.tick,count:1,spoiled:false,escort}
+  w.waypoint=to
+  emit(w,'accepted');emit(w,'save')
+}
+export function carry(w:Village) {
+  const j=w.job
+  if(!j) return
+  if(j.payload==='paper'&&!j.wrapped&&weather(w)>=2) {
+    j.rain=(j.rain??0)+1
+    if(j.rain>=60*economy.wetSeconds&&!j.spoiled) {j.spoiled=true;emit(w,'lost')}
+  }
+  if(w.tick%60) return
+  const d=distance(w,spot(j.to))
+  j.closest=Math.min(j.closest??d,d)
+  if(d-j.closest>economy.extraDistance) j.mood=clamp(j.mood-.8,0,100)
+  if(!j.late&&w.tick-j.started>60*gigs[j.type].seconds*(w.assists.moreTime?1.6:1)) {
+    j.late=true;j.mood=Math.max(0,j.mood-20);emit(w,'late')
+  }
 }
 export function sleep(w:Village,faint=false) {
   const old=day(w)
   w.seconds=old*1440+300
   location(w,spot('home'))
   w.kind='foot';w.energy=3;w.oil=Math.max(w.oil,50);w.ghosts=[];w.job=null;w.immune=0;w.extras.trip=null;w.extras.catchAt=-1
-  if(w.trouble===1) w.trouble=0
+  if(w.trouble===1) {w.trouble=0;w.extras.respondent=null;w.extras.caseZone=''}
+  if(faint) w.extras.goods={rice:0,mango:0,jute:0,catch:0}
   emit(w,faint?'faint':'morning');emit(w,'save')
 }
-export function traffic(w:Village) {
-  const sector=zone(w.x,w.y),shift=part(w)
-  const ratio=region.traffic[shift]!
-  const density=sector==='bazaar'?2:sector==='fields'||sector==='char'?.15:1
-  const count=w.stress?60:Math.round(ratio*10*density)
-  const people=w.stress?0:Math.ceil(ratio*26*density)
-  if(w.tick%60===1||sector!==w.lastZone||shift!==w.lastPart) {
-    if(w.lastPart!==shift&&shift===4) emit(w,'dusk')
-    w.lastZone=sector;w.lastPart=shift
-    w.cars=w.cars.filter(c=>Math.abs(c.x-w.x)<80&&Math.abs(w.y-124)<60).slice(0,count)
-    if(Math.abs(w.y-124)<60) for(let i=w.cars.length;i<count;i++) {
-      const dir=i%2?1:-1
-      const x=w.x+((i*37+w.tick)%144)-72
-      if(w.cars.some(v=>v.dir===dir&&Math.abs(v.x-x)<3)||Math.abs(w.x-x)<5) continue
-      w.cars.push({id:w.tick*100+i,kind:i%4?'rickshaw':'bicycle',x,y:124+dir*1.45,dir,
-        speed:1.2+random(w),color:i%6,wait:0})
-    }
-    w.crowd=w.crowd.filter(p=>distance(w,p)<36).slice(0,people)
-    for(let i=w.crowd.length;i<people;i++) {
-      const x=w.x+random(w)*52-26,y=w.y+random(w)*38-19
-      if(!passable(x,y,'foot')||solid(x,y,1)||Math.abs(y-124)<3||Math.hypot(w.x-x,w.y-y)<3) continue
-      w.crowd.push({id:w.tick*100+i,kind:'foot',x,y,dir:random(w)*6.28,speed:.35+random(w),color:i%6,wait:0})
-    }
-  }
-  for(const c of w.cars) {
-    const lead=w.cars.some(v=>v.dir===c.dir&&(v.x-c.x)*c.dir>0&&(v.x-c.x)*c.dir<3.6)
-    const yieldTo=Math.abs(w.y-c.y)<1.55 && (w.x-c.x)*c.dir>0 && (w.x-c.x)*c.dir<5
-    const junction=[110,120,200,230,286,360,458].some(x=>Math.abs(x-c.x)<3)
-    const speed=lead||yieldTo?0:(w.assists.slow?1.75:junction?2.3:3.6)
-    c.speed=clamp(speed,c.speed-.12,c.speed+.028)
-    c.x+=c.dir*c.speed/60
-    if(c.x<1||c.x>extent-1) { c.dir*=-1;c.y=124+c.dir*1.45 }
-  }
-  for(const p of w.crowd) {
-    if(w.ring>0&&distance(p,w)<5) p.dir=Math.atan2(p.x-w.x,p.y-w.y)
-    const x=p.x+Math.sin(p.dir)*p.speed/60,y=p.y+Math.cos(p.dir)*p.speed/60
-    if(passable(x,y,'foot')&&!solid(x,y,.4)&&Math.abs(y-124)>3) { p.x=x;p.y=y }
-    else p.dir+=2.1
-  }
-}
+export { traffic } from './traffic'

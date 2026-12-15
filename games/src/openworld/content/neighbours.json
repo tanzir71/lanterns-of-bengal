@@ -1,0 +1,15 @@
+{
+  "lines": ["homeStory","oars","schoolRun","kettle","pottery","chain","catchLine","paperLine","schoolBell","lastSeat"],
+  "tasks": [
+    {"to":"shop","back":"home","payload":"basket","pay":40,"requires":25},
+    {"to":"shed","back":"home","payload":"paper","pay":42,"requires":25},
+    {"to":"school","back":"home","payload":"paper","pay":45,"requires":50},
+    {"to":"garage","back":"shop","payload":"basket","pay":55,"requires":25},
+    {"to":"bazaar","back":"pots","payload":"pots","pay":74,"requires":50},
+    {"to":"repair","back":"garage","payload":"bricks","pay":80,"requires":80},
+    {"to":"pond","back":"fish","payload":"fish","pay":64,"requires":25},
+    {"to":"school","back":"clerk","payload":"paper","pay":74,"requires":50},
+    {"to":"clerk","back":"school","payload":"paper","pay":66,"requires":50},
+    {"to":"market","back":"bus","payload":"basket","pay":79,"requires":80}
+  ]
+}

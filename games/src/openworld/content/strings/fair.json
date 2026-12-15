@@ -1,0 +1,20 @@
+{
+  "kiteHelp":{"en":"Steer with a finger or the arrows. Keep the kite inside each gold hoop as the wind changes.","bn":"আঙুল বা তীর চিহ্নে ঘুড়ি চালাও। বাতাস বদলালেও সোনালি বৃত্তের ভেতরে ঘুড়ি ধরে রাখো।"},
+  "carromHelp":{"en":"Aim at a coin by tapping the board. Slide the striker along the baseline, then flick. Three shots.","bn":"বোর্ডে টোকা দিয়ে গুটির দিকে নিশানা করো। দাগ বরাবর স্ট্রাইকার সরিয়ে টোকা দাও। তিনটি সুযোগ।"},
+  "cricketHelp":{"en":"Pick a side and swing as the ball crosses the white line. Three balls.","bn":"দিক বেছে নাও। বল সাদা দাগে এলেই ব্যাট চালাও। তিনটি বল।"},
+  "bat":{"en":"Swing bat","bn":"ব্যাট চালাই"},
+  "shot":{"en":"Flick","bn":"টোকা দিই"},
+  "baseline":{"en":"Striker","bn":"স্ট্রাইকার"},
+  "aim":{"en":"Aim","bn":"নিশানা"},
+  "leftField":{"en":"Left","bn":"বাঁয়ে"},
+  "rightField":{"en":"Right","bn":"ডানে"},
+  "startFair":{"en":"Start","bn":"শুরু"},
+  "playAgain":{"en":"Play again","bn":"আবার খেলি"},
+  "fairPrize":{"en":"Fair prize","bn":"মেলার পুরস্কার"},
+  "turn":{"en":"Turn","bn":"চাল"},
+  "outBall":{"en":"Missed","bn":"ফসকে গেল"},
+  "runs":{"en":"Runs","bn":"রান"},
+  "pocket":{"en":"Pocketed","bn":"পকেটে পড়েছে"},
+  "foul":{"en":"Striker in the pocket","bn":"স্ট্রাইকার পকেটে পড়েছে"},
+  "held":{"en":"Steady!","bn":"ধরে রেখেছ!"}
+}

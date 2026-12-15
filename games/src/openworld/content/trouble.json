@@ -1,0 +1,6 @@
+{
+  "ceiling": {"fields":1,"char":1,"beel":1,"grove":1,"banyan":1,"river":2,"ghat":3,"bandh":3,"majhi":3,"middle":3,"pal":3,"haat":3,"bazaar":4,"town":4,"capital":4,"port":4},
+  "complaintSeconds":35, "arbitrationSeconds":15, "impoundSeconds":30,
+  "maxFine":200,"workMinutes":90,"communityCredit":50,"localRadius":9,"pullOver":1,
+  "serviceLocations":["union","repair","clerk","garage"]
+}

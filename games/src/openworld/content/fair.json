@@ -1,0 +1,9 @@
+{
+  "ids": ["kite","carrom","cricket"],
+  "reward": 20,
+  "qualifying": [6,3,6],
+  "turns": 3,
+  "kite": {"targetX":[95,205,118],"targetY":[108,76,50],"radius":27,"time":300,"hold":42},
+  "carrom": {"holes":[[22,22],[278,22],[278,278],[22,278]],"coins":[[74,111],[226,111],[150,95],[128,134],[172,134]],"power":10,"drag":0.976,"bounce":0.78},
+  "cricket": {"delivery":[98,81,70],"pitch":[137,172,151],"window":11,"perfect":3,"delay":44}
+}

@@ -124,5 +124,19 @@
     "offset": 0,
     "start": 0,
     "end": 24
+  },
+  "mus-nw-title": {
+    "kind": "music",
+    "gain": 0.4809,
+    "offset": 0,
+    "start": 11.428571,
+    "end": 160
+  },
+  "mus-nw-ch1": {
+    "kind": "music",
+    "gain": 0.5213,
+    "offset": 0,
+    "start": 12.631579,
+    "end": 151.578947
   }
 }

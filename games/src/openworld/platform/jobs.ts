@@ -1,9 +1,11 @@
 import { distance } from '../../engine/core/game'
 import { button, el, t, type HUD } from '../../engine/platform/hud'
 import { ui } from '../../engine/platform/words'
-import { named, night, economy, gigs, part, para, type Village, type Vehicle, type Work } from '../sim/state'
-import { enter, garage, has, leave, nearest, offer, open, parked, settle, sleep, spend, standing, start } from '../sim/life'
-import { spot } from '../sim/region'
+import { night, economy, gigs, para, type Village, type Vehicle, type Work } from '../sim/state'
+import { enter, garage, has, leave, nearest, offer, open, parked, settle, sleep, special, spend, standing, start } from '../sim/life'
+import { boatKind, spot } from '../sim/region'
+import { bark, errand, neighbour } from '../sim/neighbours'
+import { localPrice, resolve } from '../sim/community'
 import { storyAction } from '../sim/village'
 import { line } from '../sim/story/dolil'
 import { text } from './map'
@@ -45,13 +47,16 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
       const j=w.job
       el('div',p,text(j.payload)+' × '+j.count+' → '+text(j.to)+' · '+price(j.pay)+'\n'+
         text('mood')+' '+Math.round(j.mood)+'%'+(j.spoiled?' · '+text('lost'):''))
+      if(j.payload==='paper'&&!j.spoiled) {
+        if(j.wrapped) el('div',p,text('sheltered'))
+        else button(p,text('protect')+' · '+price(economy.wrap),done(()=>{if(spend(w,economy.wrap)) j.wrapped=true}))
+      }
       button(p,text('abandon'),done(()=>{w.job=null;standing(w,-2)}))
     }
-    if(w.trouble===1) button(p,text('sorry'),done(()=>{w.trouble=0;standing(w,1)}))
+    if(w.trouble===1) button(p,text('sorry'),done(()=>resolve(w)))
     if(w.trouble>2) el('div',p,text(w.trouble===3?'arbitration':'impound'))
-    if(w.trouble===2) button(p,text('fine')+' · '+price(w.fine),done(()=>{
-      if(spend(w,w.fine)) {w.fine=0;w.trouble=0;w.extras.trafficCase=0}
-    }))
+    if(w.trouble===2) button(p,text(w.cash<w.fine?'partial':'fine')+' · '+price(w.fine),
+      done(()=>resolve(w))).disabled=!w.cash
   }
   function notebook() {
     const w=get()
@@ -71,9 +76,17 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
     if(w.job&&distance(w,spot(w.job.to))<=(w.job.type==='ferry'?8:4.5)&&settle(w)) {
       save();return
     }
-    const npc=named(w).filter(n=>distance(n,w)<4).sort((a,b)=>distance(w,a)-distance(w,b))[0]
+    const npc=neighbour(w)
     h.modal(at?t(at.name):npc?t(npc.name):text(w.kind),p=>{
-      if(npc) el('div',p,t(npc.name)+' · '+text('bark'+part(w)),'story-card')
+      if(npc) {
+        el('div',p,t(npc.name)+' · '+text(bark(w,npc.id)),'story-card')
+        const job=errand(w,npc.id)
+        if(job&&!boatKind(w.kind)) button(p,text('personal')+' · '+text(job.payload)+' → '+text(job.to)+' · '+
+          price(Math.round(job.pay*(night(w)?economy.premium:1))),done(()=>special(w,npc.place,job.to,job.payload,job.pay)))
+      }
+      if(night(w)&&!w.job&&!w.extras.trip&&w.kind==='foot'&&['shop','ghat','bus','bazaar'].includes(id))
+        button(p,text('nightWalk')+' · '+price(Math.round(economy.escort*economy.premium)),
+          done(()=>special(w,id,'home','passenger',economy.escort,true)))
       if(w.kind!=='foot'&&w.extras.trip?.kind!=='conductor') button(p,text('leave')+' · '+text(w.kind),done(()=>leave(w)))
       else if(vehicle) button(p,text('enter')+' · '+text(vehicle.kind),done(()=>enter(w,vehicle.kind,vehicle)))
       if(id==='home') {
@@ -110,8 +123,17 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
         if(w.wear>0) button(p,text('repair')+'  '+price(economy.repair),done(()=>{if(spend(w,economy.repair)) w.wear=0}))
       }
       if(['shop','ghat','bazaar','home'].includes(id)&&open(w,id)) {
-        if(id==='shop') button(p,text('tea')+'  '+price(economy.tea),done(()=>{if(spend(w,economy.tea))standing(w,6)}))
-        if(w.oil<100) button(p,text('oil')+'  '+price(economy.oil),done(()=>{if(spend(w,economy.oil))w.oil=100}))
+        const tea=localPrice(w,economy.tea),oil=localPrice(w,economy.oil)
+        if(id==='shop') {
+          button(p,text('tea')+'  '+price(tea),done(()=>{if(spend(w,tea))standing(w,6)}))
+          if(w.extras.teaDebt) button(p,text('repay')+' · '+price(w.extras.teaDebt),done(()=>{
+            if(spend(w,w.extras.teaDebt)) w.extras.teaDebt=0
+          }))
+          else if(w.standing[para(w.x,w.y)]>=50) button(p,text('debt')+' · '+price(tea),done(()=>{
+            w.extras.teaDebt=tea;standing(w,6)
+          }))
+        }
+        if(w.oil<100) button(p,text('oil')+'  '+price(oil),done(()=>{if(spend(w,oil))w.oil=100}))
       }
       more.services(p,id)
       if(!at&&w.kind==='foot') el('div',p,text('intro'))

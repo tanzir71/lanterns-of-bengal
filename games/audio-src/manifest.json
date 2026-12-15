@@ -648,6 +648,82 @@
       "gain": 0.1289,
       "encoded": "fb6bc8be6c9b8061b1d153b0a08ac0da0e569259a53f5c44b214152ec59b906b",
       "offset": 0
+    },
+    {
+      "id": "mus-nw-title",
+      "kind": "music",
+      "game": "scroller",
+      "title": "Night Walk Title",
+      "author": "tanziro · Suno",
+      "source": "suno",
+      "url": "https://suno.com/song/a012330d-3959-4dda-8807-e299a25b3be0",
+      "licence": "Suno",
+      "plan": "Pro",
+      "downloaded": "2026-12-16",
+      "kept": "yes",
+      "original": "Night Walk Title.mp3",
+      "file": "mus-nw-title.mp3",
+      "sha256": "0b828a0092ff1cb19f689259441a14639cc416e004caf2affed7eba62099b37e",
+      "status": "approved",
+      "mix": 0.78,
+      "edits": {
+        "trim": 0,
+        "length": 0,
+        "pitch": 1,
+        "fade": 0.009
+      },
+      "loopStart": 11.428571,
+      "loopEnd": 160,
+      "bpm": 84,
+      "measured": {
+        "lufs": -15.8,
+        "peak": -4.4,
+        "seconds": 163.2,
+        "lead": 0,
+        "trail": 0,
+        "clipping": false
+      },
+      "gain": 0.4809,
+      "encoded": "0b828a0092ff1cb19f689259441a14639cc416e004caf2affed7eba62099b37e",
+      "offset": 0
+    },
+    {
+      "id": "mus-nw-ch1",
+      "kind": "music",
+      "game": "scroller",
+      "title": "Night Walk 1 Shondha",
+      "author": "tanziro · Suno",
+      "source": "suno",
+      "url": "https://suno.com/song/a6b8d844-2e85-4b29-bc39-3657eaa94550",
+      "licence": "Suno",
+      "plan": "Pro",
+      "downloaded": "2026-12-16",
+      "kept": "yes",
+      "original": "Night Walk 1 Shondha.mp3",
+      "file": "mus-nw-ch1.mp3",
+      "sha256": "9842b3bfaf2350d5a4143ab820eac2d859295230bb8a5fe8dd209539b0ebf00d",
+      "status": "approved",
+      "mix": 0.78,
+      "edits": {
+        "trim": 0,
+        "length": 0,
+        "pitch": 1,
+        "fade": 0.009
+      },
+      "loopStart": 12.631579,
+      "loopEnd": 151.578947,
+      "bpm": 76,
+      "measured": {
+        "lufs": -16.5,
+        "peak": -3.4,
+        "seconds": 152.88,
+        "lead": 0,
+        "trail": 0.7447709999999859,
+        "clipping": false
+      },
+      "gain": 0.5213,
+      "encoded": "9842b3bfaf2350d5a4143ab820eac2d859295230bb8a5fe8dd209539b0ebf00d",
+      "offset": 0
     }
   ]
 }

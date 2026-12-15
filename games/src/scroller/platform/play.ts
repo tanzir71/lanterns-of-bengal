@@ -50,6 +50,7 @@ export async function play(scene:string) {
     save()
   }
   function book(all=false) {
+    mix.chooseMusic('mus-nw-title')
     h.modal(t(ui.book),p=>{
       panel(p,world.route.chapter)
       if(art) {
@@ -96,6 +97,7 @@ export async function play(scene:string) {
     })
   }
   function ending() {
+    mix.chooseMusic('mus-nw-dawn')
     h.modal(t(chapters[4]!),p=>{el('div',p,label('end')); button(p,t(ui.book),()=>book(), 'primary')},()=>book())
   }
   function score(p:HTMLElement) {
@@ -168,7 +170,7 @@ export async function play(scene:string) {
     render:(alpha,dt)=>{
       view.render(world,alpha,dt)
       mix.update(feet(world)?.tile==='boat'||world.wet?'amb-river':'amb-crickets',
-        world.finish&&progress.finished?'mus-nw-dawn':'mus-nw-ch'+world.route.chapter)
+        world.finish&&progress.finished?'mus-nw-dawn':'mus-nw-ch'+(world.route.chapter===6?2:world.route.chapter))
       const a=action(world),item=world.route.item
       act.textContent=label(a)
       jump.hidden=!h.input.classic

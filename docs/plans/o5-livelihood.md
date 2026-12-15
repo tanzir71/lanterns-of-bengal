@@ -12,6 +12,8 @@ Read [O5 in the roadmap](../ROADMAP.md) with [the design](../openworld/GAME_DESI
 
 Use data for prices and pay. Persist money, standing, trouble and work through slots and autosave.
 
+Give residents their own errands at the appropriate standing tiers. Include day and night rewards, protection for fragile cargo, local discounts, debt at the tea stall, and a way to work off impound fees.
+
 Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
 
 ## Acceptance checklist
@@ -48,6 +50,8 @@ No observations from playtests.
 ## Outcomes and retrospective
 
 The work board quotes fares, deliveries, ferry crossings and sack jobs. Rent and purchase, pay, tips, standing, complaints and fines use the village save. There are three manual slots plus autosave.
+
+2026-12-16 · Neighbours unlock errands as standing grows. Late work and detours affect passenger mood. Players can wrap papers before a downpour, take a neighbour home after dark, buy tea on credit, make partial payments and work off a fine. Story progress preserves attained reputation tiers.
 
 ## Unverified
 

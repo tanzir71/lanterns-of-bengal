@@ -32,6 +32,11 @@ a, button {
 }
 [hidden] { display: none; }
 button { margin-left: auto; min-width: 76px; }
+nav button + button { margin-left: 6px; }
+nav button[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
+@media (max-width: 390px) {
+  nav :is(button,a) { padding-inline: 6px; min-width: 56px; }
+}
 button:lang(bn), a:lang(bn) { font-size: 17px; }
 a:active, button:active { color: var(--gold); border-color: currentColor; }
 @media (hover: hover) {

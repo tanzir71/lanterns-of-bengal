@@ -10,8 +10,12 @@ const vehicles={...baseVehicles,...islands.vehicles}
 const economy={...baseEconomy,buy:{...baseEconomy.buy,...islands.buy},rent:{...baseEconomy.rent,...islands.rent}}
 export type Vehicle=keyof typeof vehicles
 export type Work=keyof typeof gigs
-export type Job={type:Work,from:string,to:string,payload:string,pay:number,mood:number,started:number,count:number,spoiled:boolean}
-export interface RoadUser extends Point {id:number,kind:Vehicle,dir:number,speed:number,color:number,wait:number}
+export type Job={type:Work,from:string,to:string,payload:string,pay:number,mood:number,started:number,count:number,spoiled:boolean,
+  wrapped?:boolean,rain?:number,escort?:boolean,closest?:number,late?:boolean}
+export interface RoadUser extends Point {
+  id:number,kind:Vehicle,dir:number,speed:number,color:number,wait:number
+  lane:number,s:number,side:number,pace:number,queue?:string
+}
 export type Ghost = Point & {kind:string, age:number, gone:boolean}
 export const hour=(w:Village)=>w.seconds/60%24
 export const day=(w:Village)=>1+Math.floor((w.seconds-300)/1440)
@@ -59,5 +63,9 @@ export function migrate(data:unknown,v:number):Village {
   if(v===1) {out.assists={...base.assists,...w.assists};out.tip=w.stage*.02}
   if(![out.parked,out.cars,out.crowd,out.ghosts].every(Array.isArray)||!out.standing||!out.expiry||
       !out.assists||!out.vehicles||!out.guide||out.job&&!Object.hasOwn(gigs,out.job.type)) throw Error('save')
+  // Older saves carry free-roaming actors without a street assignment.
+  if([...out.cars,...out.crowd].some(r=>!Number.isInteger(r.lane))) {
+    out.cars=[];out.crowd=[];out.lastZone=''
+  }
   return out
 }

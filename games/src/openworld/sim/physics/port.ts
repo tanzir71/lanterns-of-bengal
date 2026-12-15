@@ -1,6 +1,8 @@
 import { World, Circle, Box, Vec2, type Body } from 'planck'
 import { chunkId, map, ring } from '../region'
 import type { Point } from '../../../engine/core/game'
+import cfg from '../../content/world/traffic.json'
+import type { RoadUser } from '../state'
 
 export class PhysicsPort {
   world=new World({gravity:new Vec2(0,0),allowSleep:false})
@@ -35,18 +37,19 @@ export class PhysicsPort {
       this.staticBodies.set(id,list)
     }
   }
-  move(p:Point,v:Point,radius:number,traffic:(Point&{id:number})[]) {
+  move(p:Point,v:Point,radius:number,traffic:RoadUser[]) {
     this.sync(p,radius)
     const near=new Set<number>()
     for(const car of traffic) {
-      if(Math.abs(p.y-car.y)>7||Math.abs(p.x-car.x)>7) continue
+      if(Math.abs(p.y-car.y)>cfg.near||Math.abs(p.x-car.x)>cfg.near) continue
       near.add(car.id)
       if(!this.cars.has(car.id)) {
         const b=this.world.createKinematicBody()
-        b.createFixture(new Box(.93,.43))
+        const dimensions=cfg.motion[car.kind as keyof typeof cfg.motion]??cfg.motion.bicycle
+        b.createFixture(new Box(dimensions[1]!*.46,dimensions[2]!*.46))
         this.cars.set(car.id,b)
       }
-      this.cars.get(car.id)!.setPosition(car)
+      this.cars.get(car.id)!.setTransform(new Vec2(car.x,car.y),Math.PI/2-car.dir)
     }
     for(const [id,body] of this.cars) if(!near.has(id)) { this.world.destroyBody(body);this.cars.delete(id) }
     this.actor.setPosition(p)

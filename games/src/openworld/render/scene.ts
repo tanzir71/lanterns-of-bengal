@@ -8,6 +8,7 @@ import { marketDay, festival, monsoon, stop, weather } from '../sim/extras'
 import islands from '../content/islands.json'
 import { hour, named, night, type Vehicle, type Village } from '../sim/state'
 import { has, open } from '../sim/life'
+import { errand } from '../sim/neighbours'
 import { paint, signboards } from './paint'
 
 const colors=[0xffb4a5,0x85d3da,0xffeaaa,0xcbb2e8,0xbdc970,0xf98c6e]
@@ -165,11 +166,17 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       if(nightfall) stage.pool.add(px,.52,-py,6,0xfdbc74,.82,true,angle,.78)
     }
     for(const v of w.parked) if(has(w,v.kind)) vehicle(v.kind,v.x,v.y,0,0xffffff,false)
-    for(const v of w.cars) vehicle(v.kind,v.x,v.y,v.dir*Math.PI/2,colors[v.color]!)
+    for(const v of w.cars) vehicle(v.kind,v.x,v.y,v.dir,colors[v.color]!)
     for(const p of w.crowd) person(p.x,p.y,p.dir,colors[p.color]!)
+    const responder=w.extras.respondent
+    if(w.trouble&&responder&&near(responder.x,responder.y)) {
+      person(responder.x,responder.y,Math.atan2(x-responder.x,y-responder.y),0xf08053)
+      m.put('ring',responder.x,.2,-responder.y,1.5,1.5,1,0,0xff8159)
+    }
     for(const p of named(w)) if(near(p.x,p.y)) {
       person(p.x,p.y,p.id,colors[p.id%6]!)
       flat('disc',p.x,p.y,.04,1,1,0xf5cc57,.45)
+      if(errand(w,p.id)) m.put('flare',p.x,1.3,-p.y-.82,.47,.54,1,0,0xffce62)
     }
     for(const p of region.spots) if(near(p.x,p.y)) {
       const active=p.id===(stop(w))
@@ -194,6 +201,14 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     }
     const angle=w.heading+(w.kind==='foot'&&!reduce?Math.sin(w.walk*6)*.07:0)
     vehicle(w.kind,x,y,angle,w.kind==='foot'?0xffffff:islands.paint[w.extras.coat]!)
+    if(w.job?.escort&&w.kind==='foot') person(x-.91*Math.cos(angle),y+.91*Math.sin(angle),angle,0xe89560)
+    if(w.job?.type==='fare'||w.job?.type==='ferry'||w.stage===2&&w.kind==='nouka') {
+      const count=w.job?.count??1
+      for(let i=0;i<count;i++) {
+        const seat=w.kind==='nouka'?1.8-i*.68:.72
+        person(x-seat*Math.sin(angle),y-seat*Math.cos(angle),angle,colors[(i+2)%6]!,.76,.77)
+      }
+    }
     if(w.kind==='rickshaw'&&w.extras.hood) for(let i=-1;i<=1;i++)
       flat(w.extras.hood===1?'disc':'flare',x-.8*Math.sin(angle)+i*.28*Math.cos(angle),y-.8*Math.cos(angle)-i*.28*Math.sin(angle),
         .6,.2,.24,0xffde74,1,angle)

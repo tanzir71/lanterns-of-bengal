@@ -138,16 +138,17 @@ const reviewBlock = reviewSheets.length
       `<a class="plain" href="review/${encodeURIComponent(file)}?v=${short}">View</a></li>`).join('\n    ') + '\n  </ul>\n\n  '
   : '';
 
-const musicRows = (notes.soundtrack ?? []).map(({ title, takes }) => {
+const musicRows = (notes.soundtrack ?? []).map(({ title, takes, selected }) => {
   const buttons = takes.map(([id, duration], index) => {
     if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id) || !/^\d+:\d{2}$/.test(duration))
       fail('Invalid music preview link or duration.');
-    return `<a href="https://suno.com/song/${id}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(title)}, take ${index+1}, ${duration}">${index+1} <small>${duration}</small></a>`;
+    const playing = selected === index + 1;
+    return `<a ${playing ? 'class="selected" ' : ''}href="https://suno.com/song/${id}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(title)}, take ${index+1}, ${duration}${playing ? ', in game' : ''}">${index+1} <small>${duration}</small></a>`;
   }).join('');
   return `<li><div><strong>${escapeHtml(title)}</strong><div class="takes">${buttons}</div></div></li>`;
 }).join('');
-const music = musicRows ? `<section id="music"><h2>Music · Night Walk</h2>
-  <p>Listen on Suno. Pick one take for each cue, or skip a cue. These recordings are awaiting selection.</p>
+const music = musicRows ? `<section id="music"><h2>Music · Lanterns of Bengal</h2>
+  <p>Listen on Suno. Gold buttons mark the recordings you can hear in the games.</p>
   <ul>${musicRows}</ul></section>` : '';
 
 function openLink(m) {
@@ -202,8 +203,10 @@ ${typography ? `<link rel="stylesheet" href="../${APP_DIR}/${typography}">` : ''
   .plain { border-color: var(--line); }
   .takes { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 9px; }
   .takes a { color: var(--accent); border: 1px solid var(--line); display: flex; align-items: center; min-height: 44px; gap: 6px; justify-content: center; font: 16px var(--mono); text-decoration: none; }
+  .takes a.selected { color: #161524; background: var(--accent); border-color: var(--accent); }
+  .takes a.selected small { color: inherit; }
   .takes small { font-size: 12px; color: var(--muted); }
-  .takes a:hover, .takes a:focus-visible { border-color: var(--accent); background: #181d2c; }
+  .takes a:hover, .takes a:focus-visible { color: var(--accent); border-color: var(--accent); background: #181d2c; }
   #music p { margin-bottom: 14px; }
   .soon { flex: none; color: var(--muted); font-size: 14px; }
   ul.log li { justify-content: flex-start; }

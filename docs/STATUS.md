@@ -8,7 +8,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 |---|---|
 | Milestone | Development preview through O6 and the island cards. Content, music and release review remain open. |
 | Current plan | [Night walk](plans/s7-night-walk.md), [char](plans/island-char.md), [open world](plans/o6-dolil.md) and [offline edition](plans/island-offline.md) |
-| Last site commit and build | `5f17cbc`, [build 3f82583](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=3f82583), GitHub Pages reported built at 23:55 Dhaka |
+| Last site commit and build | `2c6a946`, [build 161bea4](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=161bea4), GitHub Pages reported built at 00:01 Dhaka |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -18,7 +18,8 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
 
 - The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. Further anchors, production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
-- The shipped effects and ambience come from four CC0 sources. [Eight Suno links](../games/audio-src/music/LEDGER.md) are ready for selection. The trial used 40 credits. No take was kept or downloaded. The owner chooses which tracks can be downloaded and whether to keep the cue wording for the next batch. No original-game audio is included.
+- The shipped effects and ambience come from four CC0 sources. The trial used 40 credits. Under the owner's delegation I chose [Night Walk Title 2](https://suno.com/song/a012330d-3959-4dda-8807-e299a25b3be0) and [Shondha 2](https://suno.com/song/a6b8d844-2e85-4b29-bc39-3657eaa94550) by duration and bar count. Keep the cue sheet for later batches. No original-game audio is included.
+- Suno stopped on a human verification screen while generating Bhor pair two. The browser has been handed to the owner. Balance shown was 1,190 after 22 clips. Confirm whether Bhor finished before continuing. The two selected trial tracks are in the build. The [ledger](../games/audio-src/music/LEDGER.md) records takes, allowance and downloads.
 - Campaign saves are separate. Direct links to scene selection, individual walks and the yards run without writing campaign autosaves.
 
 ## Decisions
@@ -27,6 +28,7 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 
 | Date | Decision | Where it applies |
 |---|---|---|
+| 2026-12-16 | "you decide" | Delegated soundtrack selection and choice of takes to keep and download, including the style for later chapters. |
 | 2026-12-15 | "Approve the boy and painted rickshaw" | Cells 1 and 2 of the 15 December scroller anchor sheet. Use the painted rickshaw. |
 | 2026-12-15 | "Keep the puzzle without a named spirit" | Three optional char walks after dawn |
 | 2026-12-15 | "the visual don't need to be pixelated, just the text, fonts, etc is fine." | Keep the retro type. Use smooth scenery, characters and vehicles. |
@@ -95,11 +97,15 @@ Side-scroller report (delivery):
 
 ## Known issues
 
-Phone behaviour, frame budgets, scene completion, handling, save migration, offline installation and language review remain unverified. The preview still needs further artwork and owner-selected music. Village traffic uses the main east–west road, the radio carries text bulletins, and the three festival pastimes share one timing mechanic. The expanded town and capital are first passes. Full campaign bots, art experiments and release evidence remain outstanding.
+Phone behaviour, frame budgets, scene completion, handling, save migration, offline installation and language review remain unverified. The preview still needs further artwork and the remaining music. The radio carries text bulletins. The expanded town and capital are first passes. Full campaign bots, art experiments and release evidence remain outstanding.
 
 ## Session log
 
 One line per session: date, milestone, what was pushed (commit, build id, live or not), what is next.
+
+- 2026-12-16 · Selected trial themes, junctions, left-hand traffic, street conversations, neighbourhood work, fine settlement and separate kite, carrom and cricket games. No gameplay tests by request.
+
+- 2026-12-16 00:01 Dhaka. GitHub Pages published `2c6a946`, build `161bea4`, including the eight soundtrack choices. Both push guards passed.
 
 - 2026-12-15 23:55 Dhaka. Pushed `5f17cbc`. GitHub Pages reported the same commit built at 23:55:35. The hook confirmed all seven legacy paths unchanged and matching generated files (2.5 MB). No post-F1 gameplay tests were run. Next is the Suno trial and approval of further art.
 

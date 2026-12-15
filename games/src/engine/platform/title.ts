@@ -5,6 +5,7 @@ import './title.css'
 import './hud.css'
 import { readSetting, settings } from './storage'
 import { ui } from './words'
+import { audio } from './audio'
 import type { GameId } from '../core/game'
 import { drawQuad, type Paint } from '../render/quad'
 
@@ -13,7 +14,8 @@ declare const __BUILD_ID__: string
 type TitleStrings = Record<'series' | 'title' | 'back' | 'language' | 'build' | 'unsupported',
   { en: string, bn: string }>
 
-export function showTitle(strings: TitleStrings, paint: Paint, game: GameId) {
+export function showTitle(strings: TitleStrings, paint: Paint, game: GameId,
+  files: Record<string,string>, table: Parameters<typeof audio>[1]) {
   const main = document.querySelector('main')!
   main.innerHTML = `
     <canvas aria-hidden="true"></canvas>
@@ -33,6 +35,19 @@ export function showTitle(strings: TitleStrings, paint: Paint, game: GameId) {
   const button = main.querySelector('button')!
   const message = main.querySelector('aside')!
   const back = main.querySelector('a')!
+  const theme = game === 'scroller' ? 'mus-nw-title' : 'mus-ow-title'
+  const music = document.createElement('button')
+  if (table[theme]) {
+    const key = game === 'scroller' ? 'lob-sc' : 'lob-ow'
+    const mix = audio(files,table,readSetting(key,{master:.8,sfx:1,music:.6}))
+    music.setAttribute('aria-pressed','false')
+    music.onclick = () => {
+      const on = music.getAttribute('aria-pressed') !== 'true'
+      music.setAttribute('aria-pressed', String(on))
+      mix.chooseMusic(on ? theme : '')
+    }
+    button.before(music)
+  }
   // The generated preview page lives outside Vite's development root.
   if (import.meta.env.DEV) back.hidden = true
 
@@ -46,6 +61,7 @@ export function showTitle(strings: TitleStrings, paint: Paint, game: GameId) {
     message.textContent = strings.unsupported[lang]
     button.lang = lang === 'en' ? 'bn' : 'en'
     button.querySelector('span')!.textContent = strings.language[lang]
+    music.textContent = '♫ ' + ui.music[lang]
     const menu = main.querySelector<HTMLElement>('.play-menu')!
     menu.replaceChildren()
     const items = game === 'scroller' ? [['play', ui.play], ['book', ui.book]] as const

@@ -1,5 +1,6 @@
 import { clamp, distance, random, type Point } from '../../engine/core/game'
 import settings from '../content/islands.json'
+import prices from '../content/economy.json'
 import { boatKind, route as navigate, spot, zone } from './region'
 import type { Village,Vehicle } from './state'
 
@@ -9,6 +10,9 @@ type Run={kind:Contract,route:string[],pay:number,started:number,group:number,ve
 export function additions() {
   return {
     goods:{rice:0,mango:0,jute:0,catch:0},wallet:0,sent:0,home:0,coat:0,bell:0,hood:0,radio:true,
+    speech:true,bilingual:false,teaDebt:0,caseZone:'',
+    standingFloor:{majhi:0,middle:0,pal:0,bazaar:0},
+    respondent:null as {x:number,y:number,goalX:number,goalY:number}|null,
     favour:[0,0,0],tokens:[] as string[],returns:[] as string[],trip:null as Run|null,
     catchAt:-1,offering:false,impounded:false,trafficCase:0,season:-1,weather:-1,
     confusion:0,nishi:0,bamboo:0,warnings:[] as string[],games:[0,0,0],festival:0,banChoice:0,
@@ -78,18 +82,8 @@ export function transfer(w:Village,where:'deposit'|'withdraw'|'send',n:number) {
   else if(where!=='deposit'&&e.wallet>=n) {
     e.wallet-=n
     if(where==='send') e.sent+=n
-    else w.cash+=n
+    else w.cash+=n-Math.ceil(n*prices.cashOutFee)
   } else signal(w,'poor')
-}
-export function trouble(w:Village) {
-  const e=w.extras
-  if(w.x<576||w.trouble<2||w.speed<1) return
-  if(++e.trafficCase===900) {w.trouble=3;signal(w,'arbitration')}
-  if(e.trafficCase>=1800&&!boatKind(w.kind)&&w.kind!=='foot') {
-    w.trouble=4;w.fine=200;e.impounded=true
-    w.parked.push({kind:w.kind,x:715,y:129});w.kind='foot';w.speed=w.vx=w.vy=0
-    e.trip=null;w.job=null;w.waypoint='repair';signal(w,'impound')
-  }
 }
 function folklore(w:Village) {
   const e=w.extras
@@ -132,5 +126,5 @@ export function extraStep(w:Village) {
       w.x+=(next.x-w.x)*w.speed/(60*d);w.y+=(next.y-w.y)*w.speed/(60*d)
     }
   }
-  trouble(w);folklore(w)
+  folklore(w)
 }
