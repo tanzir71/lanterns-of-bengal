@@ -8,14 +8,14 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 |---|---|
 | Milestone | F1 site and ship loop. The next step after the phone check is F2 in a fresh session. |
 | Current plan | `docs/plans/foundation.md` |
-| Last pushed commit and build | Pre-flight `42d64cb`, build `474b6fd` confirmed live after 31 s |
+| Last site commit and build | F1 `cac1d91`, build `01f6104` confirmed live after 21 s |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
 
 ## Blockers and questions for the owner
 
-**F1 phone check.** Open [the preview](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=01f6104). Do The Night Walk and Open World both show `01f6104` like the preview, and does the original prototype still play normally? Record the answer here before F2.
+**F1 phone check.** Open [the preview](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=c4ef078). Do The Night Walk and Open World show the same build ID as the preview (`c4ef078`)? Does the original still play normally, and do the new screens feel like the original? Record the answer here before F2.
 
 ## Decisions
 
@@ -23,6 +23,7 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 
 | Date | Decision | Where it applies |
 |---|---|---|
+| 2026-12-15 | "try to preserve the existing font and retro gaming aesthetics of the original existing 2d game" | Both games and preview, `docs/ART_BIBLE.md` section 6 |
 | 2026-12-15 | "any music it needs should be generated via suno, and sound effects from open source resources"; "have it do it via built-in browser" | `docs/AUDIO.md` (ADR-025) |
 | 2026-12-15 | "never use github actions, directly push to main" | Shipping: the built site is committed and published from the branch root (ADR-020) |
 | 2026-12-15 | Codex builds in milestones and pushes directly to `main`, so each one can be previewed from GitHub Pages | `docs/SHIPPING.md`, `docs/ROADMAP.md` |
@@ -96,3 +97,5 @@ One line per session: date, milestone, what was pushed (commit, build id, live o
 - 2026-12-15: Handover written for two games and direct push to `main`. Nothing built yet. Next: owner pre-flight, then F1.
 - 2026-12-15: Art pipeline delivered finished in `games/tools/art/` (selftest 59 of 59 on Linux; proofs on the prototype's sheets and in headless Chromium). Not yet run on Windows or on a real Codex image: that is A0.
 - 2026-12-15 pre-flight. Confirmed branch publishing, activated the default branch ruleset against deletion and force pushes, removed the old workflow, and enabled `.codex/git-hooks`. Restricted the Windows Users group to read and execute on this checkout. Node 24.23.0, `npm ci`, Chromium install, legacy and site checks passed. The draft policy returned allow and forbidden as expected. Used the step 6 fallback to leave the protected `.codex/` files untouched.
+- 2026-12-15 22:26 Dhaka. Pre-flight `42d64cb`, build `474b6fd` live after 31 s. All five repository skills were available.
+- 2026-12-15 22:37 Dhaka. F1 `cac1d91`, build `01f6104` live after 21 s. Staging, commit and push ran without prompts. The hook printed both checks. Chromium opened both games from the live preview and loaded the hashed files. The live prototype matched the baseline and responded to movement.

@@ -50,12 +50,12 @@ After F1, a commit pushed to `main` shows up on the owner's phone within minutes
 ## Acceptance checklist
 
 F1
-- [ ] `npm run verify` exits 0 from a clean clone with dependencies installed, and prints every step as passed.
+- [x] Clean Windows clone of `cac1d91` with `npm ci`. `npm run check:site` passed before rebuilding and `npm run verify` exited 0 with six passes and three tests. A temporary type error stopped verify after one step and appeared in the JSON report. Removing the probe restored all six passes.
 - [x] `npm run check:legacy` matched all seven paths to `15d13fc`. `git status --short -- index.html style.css game.js assets .htaccess .nojekyll .gitattributes` was empty.
 - [x] `git ls-files .github/workflows` was empty and `Test-Path .github/workflows` returned false.
-- [x] `npm run build` and `npm run check:site` passed. Both root game pages link only to existing `../_app/` resources, including the separate `three-Bx6fc7mc.js` (129.43 kB gzipped).
-- [ ] The ship loop ran; `docs/STATUS.md` records the commit, the build id and "live" (with the time it took) or the reason it could not be confirmed.
-- [ ] The route's outcome is recorded in `docs/RISKS.md`: unattended commit and push worked, or which fallback is in use.
+- [x] `npm run build` and `npm run check:site` passed. Both root game pages link only to existing `../_app/` resources, including a separate three.js chunk. The retro revision imports NearestFilter and emits `three-CKQDrRMH.js`.
+- [x] `npm run deploy:wait` confirmed `cac1d91` / `01f6104` live in 21 s. `docs/STATUS.md` records the result.
+- [x] `docs/RISKS.md` records the successful unattended commit and push, pre-push checks and browser evidence for risks 3 and 16–18.
 
 F2
 - [ ] Replay test: same hash three runs in a row. Tripwire test passes, and fails when a `Math.random()` call is added to a sim on purpose (try it, then remove it).
@@ -89,7 +89,7 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 - [x] 2026-12-15 22:30 Dhaka. F1.1 passed typecheck, layer check and Vite build. Both entries draw a single textured quad.
 - [x] 2026-12-15 22:31 Dhaka. F1.2 ran all six steps in the foreground. See `games/.verify/report.json`.
 - [x] 2026-12-15 22:34 Dhaka. F1.3 confirmed no workflow, hook path `.codex/git-hooks`, clean frozen paths and `i/lf w/crlf` for all six frozen text files.
-- [ ] F1.4 First ship (commit, build id, live or not)
+- [x] 2026-12-15 22:37 Dhaka. F1.4 shipped `cac1d91`, build `01f6104`, live in 21 s. Chromium followed both live links and returned to the preview.
 - [ ] F2.1 Core
 - [ ] F2.2 Platform
 - [ ] F2.3 Headless WebGL spike
@@ -104,6 +104,7 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 
 - 2026-12-15 F1. Vite injects the first seven characters of `computeSourceHash()`. The displayed ID identifies the loaded code even if a newer version is already available. The title art is drawn in code on resize. The labels use DOM text and bundled fonts.
 - 2026-12-15 F1. `node tests/e2e/titles.mjs [project-root-URL]` follows the actual preview links and switches languages. F2 adds the deterministic hook and browser step to verify.
+- 2026-12-15 F1. The owner requested the original retro look. Share a hashed stylesheet with the preview and use nearest filtering on the scenery. The title and controls remain full-resolution DOM text. Use Doto for the English title, Intel One Mono for labels and Consolas with a bundled fallback for the build ID.
 
 - 2026-12-15 (handover): two games in one Vite project with a shared engine; the night walk first (ADR-016).
 - 2026-12-15 (handover): no GitHub Actions; the built site is committed and served from the branch root (ADR-020, the owner's instruction).
@@ -113,10 +114,12 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 
 - The first phone screenshot hid the bow lamp behind a palm. The framing test in `games/tests/unit/titles.test.ts` failed at 360 × 800 before the fix. It now passes at four sizes. Inspected `games/.verify/screens/preview.png`, `scroller.png`, `openworld.png` and the `-bn`, `-844` and `-1366` variants of each game.
 - Vite warns about the 524 kB minified three.js chunk. Its compressed size is well inside the 600 kB per-game JavaScript budget. The warning threshold is unchanged.
+- The preview heading wrapped with Doto at 390 px. The browser check reproduced it, then passed after reducing the heading size. It now asserts that both original Latin fonts load.
+- Vitest picked up a second copy of each test inside a temporary clone. `vitest.config.ts` excludes the ignored `tmp/` directory from discovery while retaining all project tests.
 
 ## Outcomes and retrospective
 
-(written when each milestone closes)
+F1 proved branch publishing, including files under `_app/`. The title pages are static. F2 starts with the pure engine core and replaces the static presentation with its input exercise. The original game still responds to movement in Chromium, as seen in `games/.verify/screens/original-start.png` and `original-walk.png`.
 
 ## Unverified
 

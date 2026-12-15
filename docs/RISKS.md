@@ -37,6 +37,7 @@ What could sink the project, how each risk is contained, and which milestone ret
 - **16.** Pre-flight staging, `git commit -F` and `git push origin main` ran without prompts. The draft policy parsed and returned allow for a normal push and forbidden for a force push. The kickoff fallback kept the draft inactive. This session had full filesystem and network access. A restricted sandbox may behave differently.
 - **17.** The active [branch ruleset](https://github.com/tanzir71/lanterns-of-bengal/rules/29600586) applies only deletion and non-fast-forward restrictions. Git for Windows ran the pinned hook, which printed both checks. The checkout allows ordinary Windows users read and execute access. The owner can still write the hook.
 - **18.** Pages already served `main` from the root. The first preview `474b6fd` went live after 31 s and `deploy:wait` matched all three live files to the baseline.
+- **16–18.** F1 `cac1d91` pushed without prompts, with both hook checks green. Build `01f6104` went live in 21 s. `node tests/e2e/titles.mjs` loaded both games, including their `_app/` files, from the live preview. GitHub's hourly limit was left untested.
 
 ## Not verified by the research
 

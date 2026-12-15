@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Lanterns of Bengal: preview</title>
+<link rel="stylesheet" href="../_app/typography-Ce5Kjhkr.css">
 <style>
-  :root { color-scheme: dark; --bg: #050815; --text: #fff5df; --muted: #afb9c7; --line: rgba(146,170,167,.22); --accent: #f6c36b; }
+  :root { color-scheme: dark; --bg: #050815; --text: #ece8e0; --muted: #adaea9; --line: rgba(146,170,167,.22); --accent: #f6c36b; --mono: 'Intel One Mono', Consolas, monospace; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: radial-gradient(ellipse at 25% 0%, #142a40, transparent 540px), var(--bg); min-height: 100vh; color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); min-height: 100vh; color: var(--text); font: 16px/1.5 Inter, system-ui, sans-serif; }
   main { width: min(600px, 89vw); margin: 0 auto; padding: clamp(28px, 6vh, 64px) 0; }
-  h1 { font-size: clamp(26px, 7vw, 38px); letter-spacing: -.035em; margin: 2px 0 8px; }
-  h2, .label { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 32px 0 8px; }
+  h1 { font: 700 min(7.6vw, 48px)/1.2 Doto, monospace; letter-spacing: .5px; margin: 6px 0 12px; }
+  h2, .label { font: 400 12px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 32px 0 8px; }
   .label { margin: 0; }
   .stamp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
   .stamp p:first-child { color: var(--text); font-size: 15px; }
@@ -26,11 +27,11 @@
   .games a { min-height: 44px; display: grid; place-items: center; }
   .games a:focus-visible, .games a:hover { outline: 2px solid var(--text); outline-offset: 3px; }
   @media (max-width: 360px) { .games li { gap: 10px; } .games svg { width: 22px; } }
-  strong { font-weight: 600; color: var(--text); }
-  .mono, .meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  strong { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--text); }
+  .mono, .meta { font-family: var(--mono); font-size: 13px; }
   .mono { color: var(--muted); min-width: 3.5em; align-self: flex-start; padding-top: 2px; }
-  .go { flex: none; color: var(--bg); background: var(--accent); text-decoration: none; font-weight: 600; padding: 8px 18px; border-radius: 6px; }
-  .plain { flex: none; color: var(--text); text-decoration: none; border: 1px solid var(--line); padding: 8px 18px; border-radius: 6px; }
+  .go, .plain { flex: none; color: var(--text); font: 700 16px/1.4 'Space Grotesk', sans-serif; background: rgba(17,25,39,.35); border: 1px solid rgba(246,195,107,.45); text-decoration: none; padding: 8px 18px; }
+  .plain { border-color: var(--line); }
   .soon { flex: none; color: var(--muted); font-size: 14px; }
   ul.log li { justify-content: flex-start; }
   #stale { display: none; margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 6px; color: var(--text); }
@@ -41,17 +42,17 @@
   <p class="label">Preview</p>
   <h1>Lanterns of Bengal</h1>
   <div class="stamp">
-  <p class="meta">Build 01f6104</p>
-  <p class="meta" id="when" data-built="2026-12-15T16:34:37.501Z" data-hash="01f61046aed440e7689a3eb6cf8dc48ccd0ad20231459c3239de97056f050564">Built 2026-12-15T16:34:37.501Z</p>
+  <p class="meta">Build c4ef078</p>
+  <p class="meta" id="when" data-built="2026-12-15T16:45:15.715Z" data-hash="c4ef078af1ab120d4ac41ef2d54e0f42f143f6eacdf668b54984a746441e8cfc">Built 2026-12-15T16:45:15.715Z</p>
   </div>
   <p id="stale">A newer build is published. <a href="?v=new" id="reload" style="color: var(--accent)">Reload</a></p>
 
   <h2>Title screens</h2>
   <ul class="games">
     <li><svg class="scroller" viewBox="0 0 30 30" aria-hidden="true"><path d="M19 15a10 10 0 0 1-8-11 10 10 0 1 0 11 11z"/><path d="M20 2v6m-3-3h6M7 27h13"/></svg>
-    <div><strong>The Night Walk</strong><p>Night on the river</p></div><a class="go" href="../scroller/?v=01f6104" aria-label="Open The Night Walk">Open</a></li>
+    <div><strong>The Night Walk</strong><p>Night on the river</p></div><a class="go" href="../scroller/?v=c4ef078" aria-label="Open The Night Walk">Open</a></li>
     <li><svg class="openworld" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v19m-3-15L4 19h8zm6-1 8 12h-8zM2 22h26l-5 5H8z"/></svg>
-    <div><strong>Open World</strong><p>Dawn on the river</p></div><a class="go" href="../openworld/?v=01f6104" aria-label="Open Open World">Open</a></li>
+    <div><strong>Open World</strong><p>Dawn on the river</p></div><a class="go" href="../openworld/?v=c4ef078" aria-label="Open Open World">Open</a></li>
   </ul>
 
   <h2>Original game</h2>
@@ -62,7 +63,7 @@
 
   <h2>What to try</h2>
   <ul class="log">
-    <li><span class="mono">F1</span><div><strong>Two views of the river</strong><p>Open each new title, compare its build ID with the one above and tap Preview to return. Does each ID match, and can you still play the original on your phone?</p><p class="meta">2026-12-15</p></div></li>
+    <li><span class="mono">F1</span><div><strong>Two views of the river</strong><p>Check both title screens against the build ID above. Tap Preview to return, then Play. Do the IDs match, and do the new screens feel like the original?</p><p class="meta">2026-12-15</p></div></li>
   </ul>
 </main>
 <script>

@@ -1,5 +1,4 @@
-import '@fontsource/space-grotesk/latin-700.css'
-import '@fontsource/inter/latin-400.css'
+import './typography.css'
 import '@fontsource/baloo-da-2/bengali-700.css'
 import '@fontsource/hind-siliguri/bengali-400.css'
 import './title.css'
@@ -16,19 +15,16 @@ export function showTitle(strings: TitleStrings, paint: Paint) {
     <canvas aria-hidden="true"></canvas>
     <nav>
       <a href="../preview/?v=${__BUILD_ID__}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 2H6v2H4v2H2v2H0v2h2v2h2v2h2v2h2v-3H6v-2H4v-1h14V8H4V7h2V5h2Z"/></svg>
         <span></span>
       </a>
       <button type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/>
-        </svg>
         <span></span>
       </button>
     </nav>
     <header><p></p><h1></h1></header>
     <aside role="alert" hidden></aside>
-    <footer><span></span> <code>${__BUILD_ID__}</code></footer>`
+    <footer><div><span></span> <code>${__BUILD_ID__}</code></div></footer>`
   const button = main.querySelector('button')!
   const message = main.querySelector('aside')!
   const back = main.querySelector('a')!

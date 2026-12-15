@@ -113,7 +113,8 @@ A code row has `source: "code"`, `module` (a file under `src/<game>/models/`), `
 ## 6. HUD and interface
 
 - Both games inherit the prototype's tokens: background `#050815`, accent `#f6c36b`, warm off-white text, thin cool-grey lines, generous spacing.
-- Latin type follows the prototype (Space Grotesk for headings, Inter for body); Bangla uses Baloo Da 2 for titles and Hind Siliguri for body. All four come from the pinned `@fontsource` packages, bundled with the build, never from a CDN. Regular and bold only. No italics anywhere.
+- Preserve the original game's retro look. Use Doto for Latin game titles and Intel One Mono for labels. Match the prototype's cream Consolas prompts with Intel One Mono as the fallback. Use Space Grotesk for section headings, Inter for body text, Baloo Da 2 for Bangla titles and Hind Siliguri for Bangla body text. Vite bundles the fonts locally. Regular and bold only. No italics anywhere.
+- Use the prototype's square corners, dark translucent controls, layers of blue-black hills, low mist and warm pools of lantern light as visual references. Keep text sharp when using a coarse pixel grid for the scene.
 - The accent colour marks one thing per screen: the current objective or the primary action. Everything else is quiet.
 - HUDs are small and sit at the edges; each element appears only when it means something.
 - Take inspiration from the prototype's landing page; do not copy its layout or hero.

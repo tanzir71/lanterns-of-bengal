@@ -1,8 +1,8 @@
 {
-  "sourceHash": "01f61046aed440e7689a3eb6cf8dc48ccd0ad20231459c3239de97056f050564",
-  "short": "01f6104",
-  "builtAt": "2026-12-15T16:34:37.501Z",
-  "builtOnTopOf": "42d64cbd9d6ccbd4a052ee770f3fb9efb58bf57f",
+  "sourceHash": "c4ef078af1ab120d4ac41ef2d54e0f42f143f6eacdf668b54984a746441e8cfc",
+  "short": "c4ef078",
+  "builtAt": "2026-12-15T16:45:15.715Z",
+  "builtOnTopOf": "cac1d910cc905fee5425406913b637d9f846dc39",
   "games": [
     "scroller",
     "openworld"
@@ -11,7 +11,7 @@
     {
       "id": "F1",
       "title": "Two views of the river",
-      "try": "Open each new title, compare its build ID with the one above and tap Preview to return. Does each ID match, and can you still play the original on your phone?",
+      "try": "Check both title screens against the build ID above. Tap Preview to return, then Play. Do the IDs match, and do the new screens feel like the original?",
       "date": "2026-12-15"
     }
   ]

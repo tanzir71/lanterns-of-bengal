@@ -7,10 +7,12 @@ export default defineConfig({
   define: { __BUILD_ID__: JSON.stringify(computeSourceHash().slice(0, 7)) },
   build: {
     assetsDir: APP_DIR,
+    assetsInlineLimit: 0,
     rolldownOptions: {
       input: {
         scroller: resolve(gamesRoot, 'scroller/index.html'),
         openworld: resolve(gamesRoot, 'openworld/index.html'),
+        typography: resolve(gamesRoot, 'src/engine/platform/typography.css'),
       },
       output: {
         codeSplitting: {

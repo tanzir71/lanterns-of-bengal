@@ -22,7 +22,14 @@ try {
 
   async function capture(name) {
     await page.evaluate(() => document.fonts.ready)
+    if (await page.locator('html[lang="en"]').count()) {
+      const fonts = await page.evaluate(() => [...document.fonts]
+        .filter(face => face.status === 'loaded').map(face => face.family.replace(/["']/g, '')))
+      assert(fonts.includes('Doto') && fonts.includes('Intel One Mono'), `${name} loaded ${fonts}`)
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name)
+    assert(await page.locator('h1').evaluate(h => h.clientHeight <= parseFloat(getComputedStyle(h).lineHeight) + 1),
+      `${name} title wrapped`)
     await page.screenshot({ path: `${dir}/${name}.png` })
   }
 

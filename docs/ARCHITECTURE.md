@@ -166,7 +166,7 @@ Quality tiers (phone, laptop) are picked by a short frame-time probe at boot wit
 - HUD, menus, dialogue, barks and labels are HTML and CSS over the canvas. Bangla shaping is the browser's job.
 - Strings live in each game's `content/strings/` as `{ id: { bn, en } }`. Tests fail on a missing translation.
 - Signboards inside a scene are drawn with Canvas 2D `fillText` into cached textures at load.
-- No italic type. Fonts come from the pinned `@fontsource` packages, bundled with hashed names.
+- No italic type. Vite bundles the pinned `@fontsource` faces and the original prototype's Doto 700 and Intel One Mono 400 under hashed names. The two additional Latin WOFF2 files and their Open Font Licenses live in `games/src/engine/platform/fonts/`. The preview shares `typography.css` with both games.
 
 ## 11. Audio
 

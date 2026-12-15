@@ -94,40 +94,58 @@ export function framing(w: number) {
   return { boatX, boatScale, palmScale }
 }
 
+function hills(c: Brush, w: number, base: number, tint: string, phase: number) {
+  c.beginPath()
+  c.moveTo(0, 625)
+  for (let x = 0; x <= w + 56; x += 56) {
+    const y = base + 23 * Math.sin(x * .012 + phase) + 17 * Math.sin(x * .004 + phase * .7)
+    c.lineTo(x, y)
+  }
+  c.lineTo(w, 625)
+  c.fillStyle = tint
+  c.fill()
+}
+
 export function river(c: Brush, width: number, height: number, time: 'night' | 'dawn') {
   const night = time === 'night'
   const w = width * 1000 / height
   const scale = Math.min(1.15, w / 870)
   const disc = w * .445
-  const ink = night ? '#060f20' : '#092631'
-  const bank = night ? '#0d2940' : '#265660'
+  const ink = night ? '#060b15' : '#0a1a23'
+  const bank = night ? '#0c1c25' : '#24444a'
   c.scale(height / 1000, height / 1000)
   const sky = c.createLinearGradient(0, 0, 0, 1000)
   const colors = night
-    ? ['#050b22', '#10284b', '#1f5773', '#78b4b3', '#356582', '#102d49', '#040916']
-    : ['#0a2538', '#215365', '#d99576', '#ffce80', '#dc8260', '#356475', '#071622']
+    ? ['#080c1b', '#0d1a2a', '#163146', '#345563', '#28546a', '#123040', '#07131d']
+    : ['#080c1b', '#162739', '#916665', '#e4a462', '#ac6f50', '#264455', '#07131d']
   const stops = [0, .31, .49, .61, .612, .77, 1]
   colors.forEach((color, i) => sky.addColorStop(stops[i]!, color))
   c.fillStyle = sky
   c.fillRect(0, 0, w, 1000)
   if (night) {
-    for (let i = 1; i < w * .32; i++) {
+    for (let i = 1; i < w * .15; i++) {
       const x = ((i * .618034) % 1) * w
       const y = (i * i * 2.17) % 507
       if (y > 185 && y < 390 && Math.abs(x - w / 2) < Math.min(460, .44 * w)) continue
-      const r = i % 31 ? .85 : 1.9
-      oval(c, x, y, r, r, '#ffedbbad')
-      if (i % 31 === 0) glow(c, x, y, 7, '#f7da95')
+      c.fillStyle = i % 13 ? '#b1d1d477' : '#ffedbbcc'
+      c.fillRect(x, y, 2, 2)
     }
   }
-  const sun = night ? '#fff6cd' : '#fff5ab'
-  const radius = Math.min(night ? 50 : 79, w * .082)
-  glow(c, disc, 514, radius * 5, night ? '#9ddbbc' : '#ffac48')
-  oval(c, disc, 514, radius, radius, sun)
+  const sun = night ? '#dcdcb4' : '#ffdc94'
+  const radius = Math.min(night ? 46 : 68, w * .074)
+  glow(c, disc, 484, radius * 3.5, night ? '#789597' : '#ffac48')
+  oval(c, disc, 484, radius, radius, sun)
+  if (night) {
+    for (let i = 1; i <= 16; i++) {
+      const d = radius * Math.sqrt(i / 22)
+      const r = radius * (i % 4 === 0 ? .16 : .075)
+      oval(c, disc + d * Math.sin(i * 2.4), 484 + d * Math.cos(i * 2.4), r, r, '#7d866d55')
+    }
+  }
   for (let i = 0; i < 22; i++) {
     const x = ((i * 167.23) % w)
     const y = 473 + 67 * Math.sin(i * 4.7)
-    oval(c, x, y, 18 + i * 4, 1 + i % 4, night ? '#5996ac22' : '#ffc99833')
+    oval(c, x, y, 18 + i * 4, 1 + i % 4, night ? '#668e961a' : '#ffc99833')
   }
   for (let i = 0; i < 6; i++) {
     c.save()
@@ -138,8 +156,10 @@ export function river(c: Brush, width: number, height: number, time: 'night' | '
   }
 
   // Distant treelines and banks frame a gap on the river.
-  for (const [y, tint, size] of [[604, night ? '#347187' : '#ba7363', .55],
-    [613, night ? '#23536b' : '#745961', .8], [621, bank, 1]] as const) {
+  hills(c, w, 554, night ? '#101c30' : '#794e50', 17)
+  hills(c, w, 576, night ? '#0b1422' : '#433746', 81)
+  for (const [y, tint, size] of [[604, night ? '#142b35' : '#754f4a', .55],
+    [613, night ? '#11252e' : '#494751', .8], [621, bank, 1]] as const) {
     for (let i = 0; i < w / 11 + 3; i++) {
       const x = i * 11
       const rise = Math.min(1, Math.abs(x - disc) / (w * .3))
@@ -151,7 +171,7 @@ export function river(c: Brush, width: number, height: number, time: 'night' | '
     c.fillRect(0, y, w, 625 - y)
   }
   // Tiny clusters of windows on the far shore.
-  for (let i = 1; i < w / 80; i++) {
+  for (let i = 1; i < w / 130; i++) {
     const x = w * (i * .618034 % 1)
     const y = 608 + 5 * Math.sin(i * 4.7)
     if (Math.abs(x - disc) < w * .12 || x < 270 * scale) continue
@@ -163,12 +183,18 @@ export function river(c: Brush, width: number, height: number, time: 'night' | '
     shape(c, night ? '#ffda87' : '#ffb867', 'M-11 -2 h3 v5 h-3Z M-1 -2 h3 v5 h-3Z M7 -2 h3 v5 h-3Z')
     c.restore()
   }
+  for (const x of [.13, .75]) {
+    for (let i = 0; i < 5; i++) {
+      oval(c, w * x + 47 * i, 570 + 9 * Math.cos(i), 72, 14, '#668e961c')
+    }
+  }
   // Broken reflections widen as the water approaches the viewer.
   for (let i = 1; i <= w * .75; i++) {
     const t = (i * .618034) % 1
     const x = (i * 113.71) % w
     const y = 626 + 374 * t * t
-    oval(c, x, y, 3 + 48 * t, .65 + t, i % 2 ? '#f9ead31b' : '#061e3930')
+    c.fillStyle = i % 2 ? '#65b2c542' : '#061e3966'
+    c.fillRect(x, y, 7 + 64 * t, 1 + 2 * t)
   }
   const reflection = (x: number, y: number, spread: number, tint: string) => {
     for (let i = 0; i < 90; i++) {

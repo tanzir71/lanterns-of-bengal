@@ -148,6 +148,12 @@ const milestoneRows = milestones.length
       `<p>${escapeHtml(m.try ?? '')}</p><p class="meta">${escapeHtml(m.date ?? '')}</p></div>${openLink(m)}</li>`).join('\n    ')
   : '<li><div><p>No milestones recorded yet.</p></div></li>';
 
+// Share the games' local font files, including their Vite content hashes.
+const typography = built.length
+  ? readdirSync(join(repoRoot, APP_DIR)).find(file => /^typography-[\w-]+\.css$/.test(file))
+  : undefined;
+if (built.length && !typography) fail('Missing the shared typography stylesheet.');
+
 const previewHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -155,13 +161,14 @@ const previewHtml = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Lanterns of Bengal: preview</title>
+${typography ? `<link rel="stylesheet" href="../${APP_DIR}/${typography}">` : ''}
 <style>
-  :root { color-scheme: dark; --bg: #050815; --text: #fff5df; --muted: #afb9c7; --line: rgba(146,170,167,.22); --accent: #f6c36b; }
+  :root { color-scheme: dark; --bg: #050815; --text: #ece8e0; --muted: #adaea9; --line: rgba(146,170,167,.22); --accent: #f6c36b; --mono: 'Intel One Mono', Consolas, monospace; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: radial-gradient(ellipse at 25% 0%, #142a40, transparent 540px), var(--bg); min-height: 100vh; color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); min-height: 100vh; color: var(--text); font: 16px/1.5 Inter, system-ui, sans-serif; }
   main { width: min(600px, 89vw); margin: 0 auto; padding: clamp(28px, 6vh, 64px) 0; }
-  h1 { font-size: clamp(26px, 7vw, 38px); letter-spacing: -.035em; margin: 2px 0 8px; }
-  h2, .label { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 32px 0 8px; }
+  h1 { font: 700 min(7.6vw, 48px)/1.2 Doto, monospace; letter-spacing: .5px; margin: 6px 0 12px; }
+  h2, .label { font: 400 12px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 32px 0 8px; }
   .label { margin: 0; }
   .stamp { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
   .stamp p:first-child { color: var(--text); font-size: 15px; }
@@ -176,11 +183,11 @@ const previewHtml = `<!doctype html>
   .games a { min-height: 44px; display: grid; place-items: center; }
   .games a:focus-visible, .games a:hover { outline: 2px solid var(--text); outline-offset: 3px; }
   @media (max-width: 360px) { .games li { gap: 10px; } .games svg { width: 22px; } }
-  strong { font-weight: 600; color: var(--text); }
-  .mono, .meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  strong { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--text); }
+  .mono, .meta { font-family: var(--mono); font-size: 13px; }
   .mono { color: var(--muted); min-width: 3.5em; align-self: flex-start; padding-top: 2px; }
-  .go { flex: none; color: var(--bg); background: var(--accent); text-decoration: none; font-weight: 600; padding: 8px 18px; border-radius: 6px; }
-  .plain { flex: none; color: var(--text); text-decoration: none; border: 1px solid var(--line); padding: 8px 18px; border-radius: 6px; }
+  .go, .plain { flex: none; color: var(--text); font: 700 16px/1.4 'Space Grotesk', sans-serif; background: rgba(17,25,39,.35); border: 1px solid rgba(246,195,107,.45); text-decoration: none; padding: 8px 18px; }
+  .plain { border-color: var(--line); }
   .soon { flex: none; color: var(--muted); font-size: 14px; }
   ul.log li { justify-content: flex-start; }
   #stale { display: none; margin: 16px 0 0; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 6px; color: var(--text); }

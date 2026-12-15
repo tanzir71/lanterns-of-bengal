@@ -1,0 +1,16 @@
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+
+/* The original page's display and mono faces, served locally with both games. */
+@font-face {
+  font-family: Doto;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/doto-latin-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Intel One Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/intel-one-mono-latin-400.woff2') format('woff2');
+}
