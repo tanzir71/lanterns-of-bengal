@@ -24,7 +24,7 @@ export async function play(scene:string) {
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
   h.credits(p=>attribution(p,credits))
   const visits=new Map([['town','market'],['haat','haat'],['port','port'],['capital','capital'],
-    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop'],['guide','home'],['crossing','ghat'],['crossroads','bridge']])
+    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop'],['guide','home'],['landing','ghat'],['crossing','ghat'],['crossroads','bridge']])
   const visit=visits.get(scene)
   const sandbox=testing||yard||scene==='editor'||!!visit
   const disk=saves('lob-ow',3,migrate)
@@ -35,6 +35,12 @@ export async function play(scene:string) {
     location(w,spot(visit))
     w.waypoint=visit
     if(visit==='flood') w.extras.season=1
+    if(scene==='landing') {
+      location(w,{x:110,y:105})
+      w.seconds=595;w.owned.push('rickshaw','nouka')
+      const cycle=w.parked.find(p=>p.kind==='rickshaw')!
+      cycle.x=112;cycle.y=105
+    }
     if(scene==='guide') { w.stage=3;w.letterDay=0;w.seconds=1200 }
     if(scene==='crossing') {
       w.stage=1;w.ferries=5;w.seconds=1200;w.owned.push('nouka')

@@ -157,6 +157,6 @@ export function route(start:Point,goal:Point,kind:string,flood=false) {
     if(next[i]===-1) break
     path.push(point(next[i]!))
   }
-  if(distance(path.at(-1)!,goal)<6) path.push({x:goal.x,y:goal.y})
+  if(distance(path.at(-1)!,goal)<6&&passable(goal.x,goal.y,kind,flood)&&!solid(goal.x,goal.y,.4)) path.push({x:goal.x,y:goal.y})
   return path
 }

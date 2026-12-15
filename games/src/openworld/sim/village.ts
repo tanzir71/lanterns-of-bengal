@@ -1,5 +1,5 @@
 import { approach, clamp, distance, type Command } from '../../engine/core/game'
-import { advance, carry, complaint, enter, leave, location, nearest, parked, resetGuide, sleep, traffic } from './life'
+import { advance, carry, complaint, enter, leave, location, nearest, open, parked, resetGuide, sleep, traffic } from './life'
 import { response } from './community'
 import { PhysicsPort } from './physics/port'
 import { boatKind, passable, spot, zone } from './region'
@@ -133,10 +133,11 @@ function spirits(w:Village) {
   if(w.energy<=0) sleep(w,true)
 }
 export function storyAction(w:Village,id:string) {
+  if(nearest(w)?.id!==id) return
   if(w.stage===1&&id==='ghat'&&night(w)&&w.kind==='nouka') advance(w,2)
   else if(w.stage===2&&id==='hut'&&night(w)) { w.letterDay=day(w);advance(w,3) }
   else if(w.stage===4&&id==='banyan'&&night(w)&&w.guide.step===lore.guidePath.length) advance(w,5)
-  else if(w.stage===5&&id==='clerk'&&!night(w)) advance(w,6)
+  else if(w.stage===5&&id==='clerk'&&open(w,id)) advance(w,6)
   else emit(w,'story',w.stage)
 }
 export function step(w:Village,c:Command,physics:PhysicsPort) {

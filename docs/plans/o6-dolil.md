@@ -33,6 +33,8 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 00:57 Dhaka · Development preview `c343c88`, build `ee2268a`, live on GitHub Pages.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [x] 2026-12-16 · Added a return passage from the char, a guide who waits and restarts after dawn, light and insects at real landings, a third-call answer and a stationary recovery at the crossroads.
@@ -48,7 +50,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The Dolil sequence uses Ink knots and a village state machine. Follow the story from home through five crossings, the letter, the guide and the clerk. The story cards include original SVG river, lantern, banyan and deed illustrations. Portrait art and the Suno score remain outstanding.
+The Dolil sequence uses Ink knots and a village state machine. Follow the story from home through five crossings, the letter, the guide and the clerk. The story cards include original SVG river, lantern, banyan and deed illustrations. The unrun Dolil replay uses route waypoints for travel, the mission transactions for the five fares and per-tick controls to follow the guide. It does not establish vehicle handling or phone playability. Portrait art and the Suno score remain outstanding.
 
 ## Unverified
 

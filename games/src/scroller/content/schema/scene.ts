@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import { terrain, width } from '../routes'
+import prices from '../threats.json'
 
 const words=z.object({en:z.string().min(1),bn:z.string().min(1)})
-const cost:Record<string,number>={drifter:1,aleya:2,thief:2,bamboo:2,caller:3,guide:0}
+const cost:Record<string,number>=prices
 export const sceneSchema=z.object({
   id:z.string(),chapter:z.number().int().min(1).max(6),bonus:z.boolean(),name:words,request:words,memory:words,
   item:z.enum(['mango','pots','letter','child','oil','fish']),

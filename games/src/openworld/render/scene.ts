@@ -106,6 +106,12 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       flat('white',road.x,road.y,-.04,road.w+.7,road.d+.7,0x916d50)
       tile(road.kind==='brick'?'brick':'path',road.x,road.y,-.02,road.w,road.d)
     }
+    if(near(119,108,8)) {
+      // A small rice nursery on the dry side of the landing steps.
+      flat('earth',119,108,.001,8.8,6.8,0xa3ad87)
+      for(let i=0;i<4;i++) for(let j=0;j<3;j++)
+        flat('anchor-ow-paddy',116+i*2,106+j*2,.012,2.015,2.015,0xc2cc88)
+    }
     for(let i=0;i<6;i++) flat('white',110,100.3+i*.42,0,7,.36,i%2?0x9f694c:0xc38c68)
     for(let i=0;i<4;i++) flat('white',104+4*i,99,0,.22,3,0x745036)
     if(near(555,118,6)) flat('bus',555,116,.6,2.5,10,0xffffff,1,Math.PI/2)
@@ -174,6 +180,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       tree(i*12+1,134,4.6,i%3===0)
     }
     for(let i=0;i<20;i++) {tree(148+Math.sin(i)*10,301+Math.cos(i*2)*8,4,true);tree(193+i*6,35+Math.sin(i)*3,5.5,true)}
+    tree(106,103,4.8,true)
     tree(200,341,16)
     for(let i=0;i<8;i++) flat('basket',358+i%4*1.2,173+Math.floor(i/4)*1.2,.18,.93,.93)
     function person(px:number,py:number,angle:number,tint:number,z=.48,size=1) {

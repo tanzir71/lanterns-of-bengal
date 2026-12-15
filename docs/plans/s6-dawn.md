@@ -33,6 +33,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 00:57 Dhaka · Development preview `c343c88`, build `ee2268a`, live on GitHub Pages.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [x] 2026-12-16 · Added lamp recovery for broken and wet items, a fish glint and guarded drop, a third-call cutoff with music ducking, a shorter Dark light radius and a moving rope.

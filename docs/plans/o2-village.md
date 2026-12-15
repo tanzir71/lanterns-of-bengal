@@ -47,7 +47,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-`slice.region.json` feeds a deterministic region bake, a streamed building ring, passability by travel class, route finding and radar. The editor moves named destinations and exports the region. Full polygon editing and measured streaming budgets remain open.
+`slice.region.json` feeds a deterministic region bake, a streamed building ring, passability by travel class, route finding and radar. The editor works on a private copy of the village. It moves destinations, homesteads and buildings, bends roads, adjusts opposite corners of water and zone rectangles, and undoes up to 40 edits. Export keeps the village separate from the estuary. Measured streaming budgets remain open.
 
 ## Unverified
 

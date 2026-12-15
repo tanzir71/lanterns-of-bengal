@@ -3,7 +3,7 @@ import { hud, t, button, el, options } from '../../engine/platform/hud'
 import { params, run, testing } from '../../engine/platform/loop'
 import { saves } from '../../engine/platform/storage'
 import { ui } from '../../engine/platform/words'
-import { chapters, path, routes, yard, type Route } from '../content/routes'
+import { base, chapters, path, routes, width, yard, type Route } from '../content/routes'
 import { names } from '../content/strings/play'
 import { riverScene } from '../render/scene'
 import { blocked, choose, feet, fresh, loadProgress, makeWorld, puzzleStart, type Difficulty, type Progress } from '../sim/world'
@@ -124,10 +124,13 @@ export async function play(scene:string) {
       button(p,t(ui.book),()=>book())
     },()=>book())
   }
-  const tools=workshop(h,()=>world,view.project,route=>{
+  const tools=workshop(h,()=>world,view.project,(route,at)=>{
     sandbox=true
+    progress={...fresh(),current:progress.current,unlocked:14,mode:progress.mode}
     const next=makeWorld(route,progress)
-    teleport(next,world.x,world.y)
+    next.gate=true
+    if(at>1) next.wicksLit=next.order.length
+    teleport(next,at*width+48,base)
     world=next
   })
   const menu=h.menu(view.stage,store,()=>progress,(p:Progress)=>{
@@ -158,6 +161,7 @@ export async function play(scene:string) {
     extensions:{loadScene:(id:string)=>{const route=routes.find(r=>r.id===id)??labs[id];if(route)world=makeWorld(route)},
       spawn:(kind:string,x:number)=>world.spirits.push({kind,x,home:x,y:350,safe:false,at:0,warning:0,grab:0,dir:0,chase:false,gone:false})},
     tick:cmd=>{
+      if(tools.editing()) return
       world.reduce=h.prefs.reduce
       tick(world,cmd)
       for(const event of world.events) {

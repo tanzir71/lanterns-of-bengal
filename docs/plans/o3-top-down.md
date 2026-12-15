@@ -33,10 +33,12 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 00:57 Dhaka · Development preview `c343c88`, build `ee2268a`, live on GitHub Pages.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [x] 2026-12-16 · Assigned the six overhead reference slots to the village player, rickshaw, nouka, paddy, tin and palm. Each has a procedural fallback.
-- [x] 2026-12-16 · Made the six paintings in eleven generations. All went through the release packer. No art is auto-approved. The player faces north and the vehicles keep their metre dimensions.
+- [x] 2026-12-16 · Made the six paintings in eleven generations. All went through the release packer. The owner subsequently approved all six for use. The player faces north and the vehicles keep their metre dimensions.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
@@ -49,7 +51,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The elevated roofs, trees, traffic, pedestrians, boat and player are code-drawn. Time of day controls the ambient buffer. Painted masters and sheets remain unapproved.
+The player, cycle rickshaw, nouka, paddy, coconut canopy and tin roofs use six approved paintings. The renderer resolves frame bounds from the packed maps and retains a fallback for each object. Time of day controls the light buffer. Other category batches remain open.
 
 ## Unverified
 

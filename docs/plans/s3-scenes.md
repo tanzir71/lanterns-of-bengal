@@ -47,7 +47,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-Scene JSON, terrain templates and a schema feed `scroller/sim/world.ts`. `?scene=editor` adjusts terrain and drags objects between chunks. The notebook reads persistent wicks and memories. Full route bot coverage remains open.
+Scene JSON, terrain templates and a schema feed `scroller/sim/world.ts`. `?scene=editor` adjusts terrain and drags objects between chunks. The notebook reads persistent wicks and memories. Choose individual jar or spirit instances, create new ones, set a safe introduction, scrub along the route and undo edits. The command driver in `games/tests/replay/walker.ts` covers the authored terrain and the island lamps. It has not been run.
 
 ## Unverified
 

@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "app": "lanterns-of-bengal tools/art",
+    "version": 1,
+    "game": "openworld",
+    "group": "main-1x",
+    "texelsPerMetre": 64,
+    "encodings": [
+      "lossless-exact"
+    ],
+    "colorSpace": "srgb-encoded, straight alpha in the file; upload premultiplied with NoColorSpace (see tools/art/README.md)",
+    "mipLevels": 2,
+    "padding": 4,
+    "pages": [
+      {
+        "index": 0,
+        "image": "atlas-main-1x-0.webp",
+        "w": 512,
+        "h": 512,
+        "sha256": "d20702a30176501859f08c381f94a2bfa8e7cb73505f90e8ddfe55716bc5ed8a",
+        "mips": [
+          {
+            "level": 1,
+            "image": "atlas-main-1x-0-mip1.webp",
+            "w": 256,
+            "h": 256,
+            "sha256": "37bbca2ada7d17c4ae285d8334edc7df8e134749851d4e724509e7f33c13e89d"
+          },
+          {
+            "level": 2,
+            "image": "atlas-main-1x-0-mip2.webp",
+            "w": 128,
+            "h": 128,
+            "sha256": "ba10a0d12b9a4d833bdbd4e6efb5577dfb28dd650f1526ab779444a1ae5e77b3"
+          }
+        ]
+      }
+    ]
+  },
+  "frames": {
+    "anchor-ow-nouka": {
+      "id": "anchor-ow-nouka",
+      "page": 0,
+      "frame": {
+        "x": 4,
+        "y": 4,
+        "w": 84,
+        "h": 384
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 405,
+        "h": 406
+      },
+      "spriteSourceSize": {
+        "x": 161,
+        "y": 11,
+        "w": 84,
+        "h": 384
+      },
+      "pivot": {
+        "x": 203,
+        "y": 203
+      },
+      "pivotInFrame": {
+        "x": 42,
+        "y": 192
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 64,
+      "sizeMetres": {
+        "length": 6,
+        "width": 1.4
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-ow-paddy": {
+      "id": "anchor-ow-paddy",
+      "page": 0,
+      "frame": {
+        "x": 96,
+        "y": 332,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "pivot": {
+        "x": 64,
+        "y": 64
+      },
+      "pivotInFrame": {
+        "x": 64,
+        "y": 64
+      },
+      "kind": "tile",
+      "wrap": "xy",
+      "texelsPerMetre": 64,
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-ow-palm": {
+      "id": "anchor-ow-palm",
+      "page": 0,
+      "frame": {
+        "x": 96,
+        "y": 4,
+        "w": 328,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 541,
+        "h": 541
+      },
+      "spriteSourceSize": {
+        "x": 106,
+        "y": 110,
+        "w": 328,
+        "h": 320
+      },
+      "pivot": {
+        "x": 269,
+        "y": 270
+      },
+      "pivotInFrame": {
+        "x": 163,
+        "y": 160
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 64,
+      "sizeMetres": {
+        "length": 5,
+        "width": 5
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-ow-person": {
+      "id": "anchor-ow-person",
+      "page": 0,
+      "frame": {
+        "x": 432,
+        "y": 168,
+        "w": 68,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 103,
+        "h": 102
+      },
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 20,
+        "w": 68,
+        "h": 64
+      },
+      "pivot": {
+        "x": 52,
+        "y": 52
+      },
+      "pivotInFrame": {
+        "x": 34,
+        "y": 32
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 64,
+      "sizeMetres": {
+        "length": 1,
+        "width": 1
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-ow-rickshaw": {
+      "id": "anchor-ow-rickshaw",
+      "page": 0,
+      "frame": {
+        "x": 432,
+        "y": 4,
+        "w": 72,
+        "h": 156
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 164,
+        "h": 163
+      },
+      "spriteSourceSize": {
+        "x": 47,
+        "y": 4,
+        "w": 72,
+        "h": 156
+      },
+      "pivot": {
+        "x": 82,
+        "y": 81
+      },
+      "pivotInFrame": {
+        "x": 35,
+        "y": 77
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 64,
+      "sizeMetres": {
+        "length": 2.4,
+        "width": 1.1
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-ow-tin": {
+      "id": "anchor-ow-tin",
+      "page": 0,
+      "frame": {
+        "x": 232,
+        "y": 332,
+        "w": 128,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 128,
+        "h": 128
+      },
+      "pivot": {
+        "x": 64,
+        "y": 64
+      },
+      "pivotInFrame": {
+        "x": 64,
+        "y": 64
+      },
+      "kind": "tile",
+      "wrap": "xy",
+      "texelsPerMetre": 64,
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "source": "image",
+      "status": "approved"
+    }
+  }
+}

@@ -11,6 +11,7 @@ import street from '../content/strings/street.json'
 import lore from '../content/strings/night.json'
 import rules from '../content/world/night.json'
 import fair from '../content/strings/fair.json'
+import { mapEditor } from './editor'
 import './village.css'
 
 const messages:Record<string,Words>={...strings,...expanded,...street,...fair,...lore}
@@ -58,6 +59,7 @@ export function navigatorMap(h:HUD,get:()=>Village) {
     return w.extras.confusion?text('mamdo'):t(target.name)+' · '+Math.round(distance(w,target))+' m'
   }
   function show(editor=false) {
+    if(editor) return mapEditor(h)
     const w=get()
     h.modal(t(ui.map),p=>{
       const panel=el('div',p,'','region-map')
@@ -71,23 +73,14 @@ export function navigatorMap(h:HUD,get:()=>Village) {
       const picker=options(p,text('route'),ids.map(s=>t(s.name)),ids.findIndex(s=>s.id===w.waypoint),i=>{
         w.waypoint=ids[i]!.id;redraw()
       })
-      let drag=false
-      function point(e:PointerEvent) {
+      panel.onpointerdown=e=>{
         const r=panel.getBoundingClientRect()
         const origin=Math.max(0,Math.min(extent-576,spot(w.waypoint).x-288))
         const pt={x:origin+Math.round((e.clientX-r.left)/r.width*576),y:Math.round((r.bottom-e.clientY)/r.height*448)}
-        if(editor) Object.assign(spot(w.waypoint),pt)
-        else {
-          const s=ids.reduce((a,b)=>distance(pt,a)<distance(pt,b)?a:b)
-          w.waypoint=s.id;picker.selectedIndex=ids.indexOf(s)
-        }
-        redraw()
+        const s=ids.reduce((a,b)=>distance(pt,a)<distance(pt,b)?a:b)
+        w.waypoint=s.id;picker.selectedIndex=ids.indexOf(s);redraw()
       }
-      panel.onpointerdown=e=>{drag=true;panel.setPointerCapture(e.pointerId);point(e)}
-      panel.onpointermove=e=>{if(drag&&editor) point(e)}
-      panel.onlostpointercapture=()=>{drag=false}
       redraw()
-      if(editor) button(p,t(ui.export),()=>download(region,'slice.region.json'))
       button(p,text('go'),h.resume,'primary')
     })
   }

@@ -1,13 +1,34 @@
 {
-  "sourceHash": "ee2268afd7de5e546856cee003b0ba74887ef9371ccf4be950ba1f0562b9f6e5",
-  "short": "ee2268a",
-  "builtAt": "2026-12-15T18:56:20.595Z",
-  "builtOnTopOf": "c18d7b795bffc118b3c5a6dc3e27de6fd29a2abb",
+  "sourceHash": "8cf2842f0532a200cb522564fae19d15610b63735585eacfba612627ebdcaf1e",
+  "short": "8cf2842",
+  "builtAt": "2026-12-15T19:06:48.581Z",
+  "builtOnTopOf": "c343c88b8051a092596d74101df7c0a41a5eea03",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O3",
+      "title": "Morning at Majhir Ghat",
+      "try": "Walk past the palm to the painted rickshaw. Step down to the boat or head east to see the rice seedlings. The rental and this visit stay separate from your save.",
+      "open": "openworld/?scene=landing",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O2",
+      "title": "Edit the village",
+      "try": "Pick a homestead, road, building, place, water body or zone. Drag the gold handles and export a separate village file.",
+      "open": "openworld/?scene=editor",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S3",
+      "title": "Shape a walk",
+      "try": "Choose a section, edit terrain or drag a pickup. Select New to add a spirit. Undo or export your draft without changing your campaign.",
+      "open": "scroller/?scene=editor",
+      "date": "2026-12-16"
+    },
     {
       "id": "O6",
       "title": "Follow the lantern",

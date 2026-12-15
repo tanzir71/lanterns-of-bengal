@@ -8,7 +8,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 |---|---|
 | Milestone | Development preview through O6 and the island cards. Content, music and release review remain open. |
 | Current plan | [Night walk](plans/s7-night-walk.md), [char](plans/island-char.md), [open world](plans/o6-dolil.md) and [offline edition](plans/island-offline.md) |
-| Last site commit and build | `c18d7b7`, [build ac6cbbc](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=ac6cbbc), GitHub Pages reported built at 00:28 Dhaka |
+| Last site commit and build | `c343c88`, [build ee2268a](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=ee2268a), GitHub Pages reported built at 00:57 Dhaka |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -17,8 +17,9 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
 
-- The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. The [new scenery](../games/art-src/_review/scroller-anchor-2026-12-16.png) in cells 1, 2, 4 and 5 and the [overhead village](../games/art-src/_review/openworld-anchor-2026-12-16.png) in cells 1–6 await the owner's approval. In the latter the boat and rickshaw have narrow margin warnings. Production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
+- The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. The [new scenery](../games/art-src/_review/scroller-anchor-2026-12-16.png) in cells 1, 2, 4 and 5 awaits the owner's approval. The owner approved all six [overhead village paintings](../games/art-src/_review/openworld-anchor-2026-12-16.png). The boat and rickshaw have narrow margin warnings. Production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
 - The shipped effects and ambience come from four CC0 sources. The trial used 40 credits. Under the owner's delegation I chose [Night Walk Title 2](https://suno.com/song/a012330d-3959-4dda-8807-e299a25b3be0) and [Shondha 2](https://suno.com/song/a6b8d844-2e85-4b29-bc39-3657eaa94550) by duration and bar count. Keep the cue sheet for later batches. No original-game audio is included.
+- Under the owner's "you decide" instruction, the nw-2 takes to download are [Ghat 3](https://suno.com/song/1e57cba5-f071-4304-bdd1-3982530c5d7a), [Beel 1](https://suno.com/song/0c8dbbc5-a010-4511-9455-d9e6bcec8f28) and [Bash Bagan 3](https://suno.com/song/a89a3ca2-c5a5-4ed5-a6fa-712b351a0a60). Chosen by duration and approximate bar count at the requested tempo. No listening review. These three tracks have not been downloaded or added to the runtime yet.
 - Suno stopped on a human verification screen while generating Bhor pair two. The browser has been handed to the owner. Balance shown was 1,190 after 22 clips. Confirm whether Bhor finished before continuing. The two selected trial tracks are in the build. The [ledger](../games/audio-src/music/LEDGER.md) records takes, allowance and downloads.
 - The night story previews start at the crossing, home or the crossroads. Both art sets have procedural fallbacks. Twenty-eight image generations so far, including eleven for the six overhead candidates.
 - Campaign saves are separate. Direct links to scene selection, individual walks and the yards run without writing campaign autosaves.
@@ -29,6 +30,7 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 
 | Date | Decision | Where it applies |
 |---|---|---|
+| 2026-12-16 | "Approve all six" | Overhead reference sheet, cells 1–6. The nouka, paddy, palm, player, rickshaw and tin roof. |
 | 2026-12-16 | "you decide" | Delegated soundtrack selection and choice of takes to keep and download, including the style for later chapters. |
 | 2026-12-15 | "Approve the boy and painted rickshaw" | Cells 1 and 2 of the 15 December scroller anchor sheet. Use the painted rickshaw. |
 | 2026-12-15 | "Keep the puzzle without a named spirit" | Three optional char walks after dawn |
@@ -98,11 +100,13 @@ Side-scroller report (delivery):
 
 ## Known issues
 
-Phone behaviour, frame budgets, scene completion, handling, save migration, offline installation and language review remain unverified. The preview still needs further artwork and the remaining music. The radio carries text bulletins. The expanded town and capital are first passes. Full campaign bots, art experiments and release evidence remain outstanding.
+Phone behaviour, frame budgets, scene completion, handling, save migration, offline installation and language review remain unverified. The preview still needs further artwork and the remaining music. The radio carries text bulletins. The expanded town and capital are first passes. Campaign replay sources are present but have not been run. The Dolil replay uses route waypoints between destinations. Art experiments and release evidence remain outstanding.
 
 ## Session log
 
 One line per session: date, milestone, what was pushed (commit, build id, live or not), what is next.
+
+- 2026-12-16 00:57 Dhaka · GitHub Pages reported `c343c88` built. Both push guards passed for `ee2268a` (13.8 MB). Added ten paintings for review, a recoverable guide and return crossing, lamp-based parcel recovery and new visits. The offline ZIP is in games/tmp. No gameplay tests by request.
 
 - 2026-12-16 00:28 Dhaka · Pages reported `c18d7b7` built. The push guard confirmed the prototype and matched the 9.6 MB site to build `ac6cbbc`. Selected trial themes, junctions, left-hand traffic, street conversations, neighbourhood work, fine settlement and separate kite, carrom and cricket games. No gameplay tests by request.
 
