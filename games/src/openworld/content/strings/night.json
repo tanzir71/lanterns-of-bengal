@@ -1,0 +1,54 @@
+{
+  "nishi": {
+    "en": "Someone calls your name. Wait until the third call.",
+    "bn": "নাম ধরে কে ডাকে? তিনবার না ডাকা পর্যন্ত অপেক্ষা করো।"
+  },
+  "nishiTwo": {
+    "en": "A second call. Don’t answer yet.",
+    "bn": "দ্বিতীয় ডাক। এখনো সাড়া দিও না।"
+  },
+  "nishiThree": {
+    "en": "A third call. Now it’s safe to answer.",
+    "bn": "তৃতীয় ডাক। এবার সাড়া দিতে পারো।"
+  },
+  "answer": {
+    "en": "Answer",
+    "bn": "সাড়া দিই"
+  },
+  "quiet": {
+    "en": "The voice subsides.",
+    "bn": "ডাক থেমে গেল।"
+  },
+  "mamdo": {
+    "en": "The map has gone dark. Stand still until the spirit passes.",
+    "bn": "মানচিত্র অন্ধকার। ভূত চলে যাওয়া পর্যন্ত স্থির থাকো।"
+  },
+  "clearMap": {
+    "en": "The road is clear again.",
+    "bn": "আবার পথ দেখা যাচ্ছে।"
+  },
+  "lostGuide": {
+    "en": "Return home after dark to find the lantern again.",
+    "bn": "আবার লণ্ঠন দেখতে রাত হলে বাড়ি ফেরো।"
+  },
+  "guideWait": {
+    "en": "The lantern bearer is waiting for you.",
+    "bn": "লণ্ঠন হাতে তিনি তোমার জন্য অপেক্ষা করছেন।"
+  },
+  "followLamp": {
+    "en": "Follow the lantern",
+    "bn": "লণ্ঠনের পিছু নাও"
+  },
+  "hollow": {
+    "en": "Search the roots of the banyan for a tin box.",
+    "bn": "বটগাছের শিকড়ে টিনের বাক্সটা খোঁজো।"
+  },
+  "passage": {
+    "en": "Go back with the boatman · free",
+    "bn": "মাঝির সঙ্গে বিনা ভাড়ায় ফিরি"
+  },
+  "aleya": {
+    "en": "A real lamp lights the ripples. Look for the moths.",
+    "bn": "আসল বাতির আলো জলে পড়ে। পোকা খোঁজো।"
+  }
+}

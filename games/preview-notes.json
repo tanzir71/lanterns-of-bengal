@@ -38,6 +38,10 @@
     {"id":"S4","title":"The first two music cues","try":"Tap Music on the Night Walk title screen to hear the theme. Shondha begins on the first walk after you move.","date":"2026-12-16"},
     {"id":"O4","title":"Tea at the junction","try":"Meet Rafiq at the tea stall. Follow the left-hand traffic into a side street. Turn on bilingual street talk in Settings.","open":"openworld/?scene=tong","date":"2026-12-16"},
     {"id":"O5","title":"Jobs for neighbours","try":"Raise your standing to unlock personal errands. Carry papers under cover when the rain starts, or walk a neighbour home after dark.","open":"openworld/?scene=play","date":"2026-12-16"},
-    {"id":"Delta","title":"A day at the fair","try":"Tap Talk at the playing field. Keep a kite in the wind, line up a shot at carrom, or bat three balls. This visit uses its own pocket money.","open":"openworld/?scene=festival","date":"2026-12-16"}
+    {"id":"Delta","title":"A day at the fair","try":"Tap Talk at the playing field. Keep a kite in the wind, line up a shot at carrom, or bat three balls. This visit uses its own pocket money.","open":"openworld/?scene=festival","date":"2026-12-16"},
+    {"id":"S6","title":"Carry the hilsa","try":"Set the fish basket down in a pool of lamplight. Look for the glint before the thief reaches it.","open":"scroller/?scene=walk-09","date":"2026-12-16"},
+    {"id":"O6","title":"Three calls in the dark","try":"Walk east to the crossroads. Wait for the third call before answering. If the radar goes dark, stand still.","open":"openworld/?scene=crossroads","date":"2026-12-16"},
+    {"id":"O6","title":"The night crossing","try":"Talk to the boatman about Dolil. Row south and east to the char. Look for insects around the true landing lights.","open":"openworld/?scene=crossing","date":"2026-12-16"},
+    {"id":"O6","title":"Follow the lantern","try":"Leave home on foot. Follow the lantern north, turn east with it, and look for the tin box under the banyan. This visit leaves your campaign alone.","open":"openworld/?scene=guide","date":"2026-12-16"}
   ]
 }

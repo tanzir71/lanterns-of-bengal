@@ -35,6 +35,8 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
+- [x] 2026-12-16 · Assigned the six overhead reference slots to the village player, rickshaw, nouka, paddy, tin and palm. Each has a procedural fallback.
+- [x] 2026-12-16 · Made the six paintings in eleven generations. All went through the release packer. No art is auto-approved. The player faces north and the vehicles keep their metre dimensions.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log

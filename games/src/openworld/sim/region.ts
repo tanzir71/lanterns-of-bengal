@@ -64,7 +64,13 @@ export function bake(data=region) {
       add(x,y,port?14:city?12:9,port?16:9,height)
     }
   }
-  return {blocks,chunks,roads}
+  // Preserve one road per segment for lane construction, but stop each path
+  // at the edge of the northern khal in both the map and the street view.
+  const surfaces=roads.flatMap(r=>{
+    if(r.y!==340||r.x-r.w/2>317||r.x+r.w/2<323) return [r]
+    return [[r.x-r.w/2,316.6],[323.4,r.x+r.w/2]].map(([a=0,b=0])=>({...r,x:(a+b)/2,w:b-a}))
+  })
+  return {blocks,chunks,roads,surfaces}
 }
 export const map=bake()
 export function ring(x:number,y:number,r=2) {
@@ -84,7 +90,11 @@ export function solid(x:number,y:number,margin:number) {
 // flooding the full 2.4 km grid again every time the player moves a few metres.
 const step=4,cols=extent/step+1,rows=region.size[1]!/step+1
 const cell=(x:number,y:number)=>Math.round(y/step)*cols+Math.round(x/step)
-const point=(n:number)=>({x:n%cols*step,y:Math.floor(n/cols)*step})
+// Put grid samples on the narrow footbridge instead of the water beside it.
+const point=(n:number)=>{
+  const x=n%cols*step,y=Math.floor(n/cols)*step
+  return {x,y:y===248&&x>=312&&x<=328?250:y}
+}
 const neighbors=[1,-1,cols,-cols]
 const paths=new Map<string,Int32Array>()
 const terrain=new Map<string,Uint8Array>()
@@ -93,7 +103,7 @@ function lookup(kind:string,flood:boolean) {
   if(!terrain.has(key)) {
     const cells=new Uint8Array(cols*rows)
     for(let i=0;i<cells.length;i++) {
-      const x=i%cols*step,y=Math.floor(i/cols)*step
+      const {x,y}=point(i)
       if(passable(x,y,kind,flood)&&!solid(x,y,.65)) cells[i]=1
     }
     terrain.set(key,cells)

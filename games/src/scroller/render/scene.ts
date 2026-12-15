@@ -1,6 +1,7 @@
 import { OrthographicCamera } from 'three'
 import { approach, clamp } from '../../engine/core/game'
-import { atlas, type Painter } from '../../engine/render/batch'
+import type { Painting } from '../../engine/render/paintings'
+import { atlas } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
 import { base, width } from '../content/routes'
 import { blocked, feet, puzzleGate, radius, wickX, type Walk } from '../sim/world'
@@ -8,8 +9,9 @@ import { figure } from './rig'
 import { paint } from './paint'
 import { transport } from '../../engine/render/street'
 
-export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},study?:Record<string,Painter>) {
+export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},study?:Record<string,Painting>) {
   const stage=new Stage(canvas,atlas({...paint,...transport,...study}),quality)
+  const aspect=(id:string,fallback:number)=>study?.[id]?.aspect??fallback
   const camera=new OrthographicCamera(-1,1,1,-1,.1,160)
   const b=stage.sprites, m=stage.mask
   let cx=0,cy=0, last=0, face=1, look=0, zoom=1, viewW=0,viewH=0
@@ -80,17 +82,24 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       const hut=i%4===0||chapter===5&&i%2===0
       const parked=chapter===5?i%3===1:i%11===1&&chapter!==4
       if(hut) {
-        b.put('house',at+237,-base,-4,chapter===5?340:305,202,0,0,0xd6bfac,1,.5,0)
+        b.put('anchor-sv-house',at+237,-base,-4,400,400/aspect('anchor-sv-house',400/280),0,0,0xd6bfac,1,.5,0)
         for(const dx of [-77,77]) {
-          stage.pool.add(at+237+dx,-base+72,0,104,0xff993f,.82)
-          orb(at+237+dx,base-72,63,0xffaf41,.35)
+          stage.pool.add(at+237+dx*1.32,-base+96,0,104,0xff993f,.82)
+          orb(at+237+dx*1.32,base-96,63,0xffaf41,.35)
         }
       }
       const tree=chapter===4?'grove':i%3===1?'mangoTree':'palm'
       if(chapter!==3||i%2===0) b.put(tree,at+(hut?430:260),-base,-4,tree==='palm'?348:290,
         tree==='mangoTree'?310:448,0,0,0xbbc7ac,1,.5,0)
       if(chapter===4) b.put('grove',at+39,-base,-4,245,526,0,0,0x929e78,.9,.5,0)
-      if(tile==='rope') rect(at+206,base-212,5,285,0xb4985d)
+      if(chapter===1&&i%3===0) b.put('anchor-sv-banana',at+42,-base,-3,240*aspect('anchor-sv-banana',215/240),240,0,0,0xdde6bc,1,.5,0)
+      if(tile==='rope') {
+        const pivot=at+210,high=base-294
+        const held=w.rope>0&&Math.abs(w.ropeX-pivot)<185
+        const dx=(held?x:at+112)-pivot,dy=(held?y-89:base-90)-high
+        rect(pivot+dx/2,high+dy/2,5,Math.hypot(dx,dy),0xb4985d,1,Math.atan2(dx,dy))
+        b.put('ring',pivot+dx,-high-dy,2,21,22,0,0,0xffd278)
+      }
       for(let j=0;j<4;j++) b.put('reeds',at+50+j*109,-base,-3,110,45+20*Math.sin(i+j),0,0,0xb3c793,1,.5,0)
       if(parked&&['lane','stile','bank','steps'].includes(tile))
         b.put('anchor-sv-rickshaw',at+334,-base+6,-2,192,128,0,0,0xffeddb,1,.5,0)
@@ -109,6 +118,11 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       } else {
         const n=Math.ceil(g.w/185)
         for(let k=0;k<n;k++) b.put('ground',g.x+k*g.w/n,-g.y,0,g.w/n+.6,300,0,0,0xffffff,1,0,1)
+        if(study?.['anchor-sv-bank']) {
+          const pieces=Math.max(1,Math.round(g.w/240)), size=g.w/pieces
+          for(let k=0;k<pieces;k++)
+            b.put('anchor-sv-bank',g.x+k*size,-g.y,.04,size+.5,size/aspect('anchor-sv-bank',3),0,0,0xffffff,1,0,1)
+        }
       }
       if(g.tile==='marsh'&&g.y>base) rect(g.x+g.w/2,base+8,g.w,32,0x5096b2,.55)
     }
@@ -143,16 +157,22 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       }
     }
     for(const p of w.pickups) if(!p.got&&visible(p.x)) {
-      const id=p.kind==='memory'?'letter':p.kind, py=p.y+Math.sin(clock*2+p.x)*4
+      const id=p.kind==='memory'?'letter':p.kind==='jar'?'anchor-sv-jar':p.kind, py=p.y+Math.sin(clock*2+p.x)*4
       stage.pool.add(p.x,-py,2,67,0xffef94,.82)
-      b.put(id,p.x,-py,3,34,36)
+      b.put(id,p.x,-py,3,36*aspect(id,34/36),36)
       m.put('flare',p.x+12,-py+16,3,13,19,0,0,0xfff7bd)
     }
     for(const s of w.spirits) if(!s.gone&&visible(s.x)) {
       const sy=s.y+Math.sin(clock*2)*8
-      if(s.kind==='guide') { figure(stage,s.x,base,1,1.08,clock*4,undefined,0x7e989f,false); continue }
+      if(s.kind==='guide') {
+        const carried=figure(stage,s.x,base,1,1.08,clock*4,undefined,0x7e989f,false)
+        stage.pool.add(carried.x,carried.y,2,167,0xf5bf79,.9)
+        continue
+      }
       if(s.kind==='aleya') {
-        orb(s.x,sy,w.raised?12:53+19*Math.sin(clock*8),0xffac42,.95)
+        const exposed=w.raised||w.progress.mode==='calm'
+        b.put('lamp',s.x,-sy,2,24,34,0,0,exposed?0x709aa9:0xffdb86,exposed?.45:.9)
+        orb(s.x,sy,exposed?20:83+24*Math.sin(clock*8+s.at),exposed?0x83cadd:0xffac42,.91)
         continue
       }
       if(s.kind==='bamboo') {
@@ -166,11 +186,11 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       b.put('spirit',s.x,-sy,2,88,139,0,Math.sin(clock*1.7)*.07,hue,.86)
       if(s.kind==='thief') for(const side of [-1,1]) rect(s.x+side*47,sy+23,8,92,hue,.72,side*.58)
       orb(s.x,sy,192,hue,.33)
-      if(s.grab) orb(x,y-60,90,0xddfffa,.85)
+      if(s.grab) orb(w.cargo?x:w.dropAt,w.cargo?y-60:w.dropY-18,90,0xddfffa,.85)
     }
     for(const px of [86,w.end+53]) if(visible(px)) figure(stage,px,base,px===86?1:-1,1.12,0,undefined,0xc98c79)
-    if(w.route.item==='child') figure(stage,w.child,y, w.face,.66,w.walk/18,undefined,0xffbf72)
-    if(w.dropAt>=0) b.put(w.route.item==='oil'?'can':w.route.item,w.dropAt,-base+18,3,36,36)
+    if(w.route.item==='child') figure(stage,w.child,Math.abs(x-w.child)<radius(w)?y:base, w.face,.66,Math.abs(x-w.child)<radius(w)?w.walk/18:0,undefined,0xffbf72)
+    if(w.dropAt>=0) b.put(w.route.item==='oil'?'can':w.route.item,w.dropAt,-w.dropY+18,3,36,36)
     if(feet(w)) b.put('disc',x,-y+1,0,62,9,0,0,0x161329,.44)
     const lamp=figure(stage,x,y,w.face,1,feet(w)?w.walk/16:0,w,w.invuln&&w.tick%14<7?0xff7040:0xffffff)
     stage.pool.add(lamp.x,lamp.y,4,radius(w),0xffc272,1.25)

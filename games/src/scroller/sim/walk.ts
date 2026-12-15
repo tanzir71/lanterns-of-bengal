@@ -5,7 +5,7 @@ import { bank, disembark, travel } from './move'
 
 export function action(w:Walk) {
   const area=areaAt(w), lamp=w.lamps[area]!
-  if(w.dropAt>=0&&Math.abs(w.dropAt-w.x)<60) return 'pick'
+  if(w.dropAt>=0&&Math.abs(w.dropAt-w.x)<60&&Math.abs(w.dropY-w.y)<80) return 'pick'
   if(w.x>=w.end-60) return 'deliver'
   if(!w.gate&&w.x>=1130) return 'open'
   if(blocked(w)&&wickAt(w)!==undefined) return 'kindle'
@@ -21,6 +21,7 @@ export function goals(w:Walk) {
 function deliver(w:Walk) {
   const p=w.progress
   if(w.dropAt>=0) { emit(w,'missing'); return }
+  if(w.route.item==='child'&&Math.abs(w.x-w.child)>radius(w)) { emit(w,'waitChild');return }
   w.finish=true
   if(w.route.id==='yard'||w.route.id==='path'||w.route.id==='endless') return
   p.wicks[p.current]=(p.wicks[p.current]??0)|goals(w)
@@ -50,7 +51,9 @@ function startAction(w:Walk) {
     }
     case 'rope':
       w.rope=100; w.ropeX=w.x; w.rider=-1; emit(w,'jump'); return
-    case 'pick': w.cargo=true; w.dropAt=-1; return
+    case 'pick':
+      w.cargo=true;w.dropAt=-1;w.progress.lost=false
+      emit(w,'save');return
     case 'swing':
       if(w.cargo && w.route.item==='pots') { emit(w,'hands'); return }
       w.swing=1; emit(w,'swing'); return
@@ -69,7 +72,7 @@ function ghosts(w:Walk) {
   for(const s of w.spirits) {
     if(s.gone) continue
     const d=w.x-s.x, dist=Math.abs(d), dir=Math.sign(d)
-    if(dist>560&&!s.chase) continue
+    if(dist>560&&!s.chase&&!(s.kind==='thief'&&w.dropAt>=0&&Math.abs(w.dropAt-s.x)<300)) continue
     if(s.kind==='guide') {
       if(dist<250) s.x+=.92
       s.y=base-56
@@ -77,7 +80,11 @@ function ghosts(w:Walk) {
     }
     if(!s.warning) emit(w,s.kind,s.x,s.y)
     s.warning++
-    if(s.safe) { s.y=base-188; continue }
+    if(s.safe) {
+      s.y=base-188
+      if(s.kind==='caller'&&[1,96,191].includes(s.warning)) emit(w,'call',s.x,s.y)
+      continue
+    }
     if(s.kind==='aleya') {
       if(dist<42 && feet(w)?.tile!=='boat' && w.y>=base+10) wake(w,true)
       continue
@@ -93,20 +100,32 @@ function ghosts(w:Walk) {
         if(dist>250 || Math.abs(w.dx)<30) continue
         s.dir=Math.sign(w.dx); s.warning=1; s.x=w.x-s.dir*140
       }
-      if(s.warning%95===1) emit(w,'call')
-      if(s.warning>285) { s.gone=true; continue }
+      if(s.warning%95===1) emit(w,'call',s.x,s.y)
+      if(s.warning>=191) { s.gone=true;emit(w,'callsOver');continue }
       if(s.dir*w.dx<5 && w.progress.mode!=='calm') s.chase=true
       else continue
     }
     if(s.kind==='thief') {
       if(w.route.item!=='fish'||(!w.cargo&&w.dropAt<0)) continue
-      if(w.dropAt>=0&&safe(w,w.dropAt)) { if(++s.grab>120) s.gone=true; continue }
-      if(dist<135 && s.warning>=60) {
-        if(s.grab===0) emit(w,'glint')
-        if(++s.grab>=72 && !safe(w,w.x)) {
-          loseCargo(w); s.gone=true; continue
+      const tx=w.cargo?w.x:w.dropAt,ty=w.cargo?w.y-56:w.dropY-18
+      if(!w.cargo&&safe(w,tx)) {
+        if(++s.grab>120) s.gone=true
+        continue
+      }
+      if(s.warning>=60&&Math.abs(tx-s.x)<135&&Math.abs(ty-s.y)<95) {
+        if(s.grab===0) emit(w,'glint',tx,ty)
+        if(++s.grab>=72&&!safe(w,tx)) {
+          // A swing on the last glint frame still interrupts the grab.
+          if(active&&dist<126&&d*w.face<=18) emit(w,'banish',s.x,s.y)
+          else { w.cargo=true;loseCargo(w) }
+          s.gone=true;continue
         }
       } else s.grab=0
+      if(!w.cargo&&s.warning>=60) {
+        if(active&&dist<126&&d*w.face<=18) {s.gone=true;emit(w,'banish',s.x,s.y)}
+        else {s.x=approach(s.x,tx,1.18);s.y=approach(s.y,ty,.45)}
+        continue
+      }
     }
     if(active && dist<126 && d*w.face<=18 && Math.abs(s.y-(w.y-56))<106) {
       s.gone=true; w.feedback=16; if(!w.reduce) w.freeze=7
@@ -136,8 +155,10 @@ export function tick(w:Walk,c:Command) {
   if(w.finish) return
   if(c.drop&&!w.prev.drop) {
     if(w.route.item==='oil' && w.cargo) { loseCargo(w); w.oil=Math.min(100,w.oil+25) }
-    else if(w.cargo && w.route.item!=='child') { w.cargo=false; w.dropAt=w.x }
-    else if(w.dropAt>=0 && Math.abs(w.x-w.dropAt)<64) { w.cargo=true; w.dropAt=-1 }
+    else if(w.cargo && w.route.item!=='child') {
+      if(!feet(w)||!safe(w,w.x)||w.y>base||['cart','boat','platform'].includes(feet(w)!.tile)) emit(w,'needLamp')
+      else {w.cargo=false;w.dropAt=w.x;w.dropY=w.y}
+    } else if(action(w)==='pick') startAction(w)
   }
   const recovery=w.progress.unlocked>=9?.06:w.feel.recovery
   if(w.swing && ++w.swing>(w.feel.windup+w.feel.swing+recovery)*120) w.swing=0
@@ -147,8 +168,9 @@ export function tick(w:Walk,c:Command) {
   w.oil=clamp(w.oil-((w.raised?8:0)+(mode==='dark'?.65:0))/120,mode==='calm'?25:0,100)
   travel(w,c)
   if(w.route.item==='child') {
-    w.child=approach(w.child,w.x-w.face*52,Math.abs(w.child-w.x)<radius(w)?1.55:0)
-    if(Math.abs(w.child-w.x)>radius(w)+50) {w.child=w.x-50; emit(w,'child')}
+    const nearChild=Math.abs(w.x-w.child)<=radius(w)
+    if(nearChild) w.child=approach(w.child,w.x-w.face*52,1.55)
+    else if(Math.abs(w.oldX-w.child)<=radius(w)||w.tick%720===0) emit(w,'waitChild')
   }
   const lamp=w.lamps[areaAt(w)]!
   if(lamp.lit&&Math.abs(w.x-lamp.x)<50&&feet(w)) {
@@ -156,7 +178,8 @@ export function tick(w:Walk,c:Command) {
       w.progress.checkpoint=lamp.area
       emit(w,'save')
     }
-    w.oil=100
+    if(w.progress.out&&w.invuln>0) w.oil=Math.max(w.oil,50)
+    else w.oil=100
   }
   for(const p of w.pickups) {
     if(p.got || Math.abs(p.x-w.x)>36 || Math.abs(p.y-(w.y-58))>66) continue

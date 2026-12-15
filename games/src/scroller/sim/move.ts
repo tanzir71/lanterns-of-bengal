@@ -47,7 +47,11 @@ export function travel(w: Walk,c: Command) {
   if(c.jump&&!w.prev.jump) w.jump=Math.round(f.buffer*120)
   if(w.rope>0) {
     const u=1-w.rope/100
-    w.x=w.ropeX+184*u; w.y=base-42-62*Math.sin(u*Math.PI)
+    const pivot=Math.floor(w.ropeX/width)*width+210
+    const reach=Math.hypot(pivot-w.ropeX,205)
+    const arc=-Math.atan2(pivot-w.ropeX,205)*Math.cos(Math.PI*u)
+    w.x=pivot+reach*Math.sin(arc)
+    w.y=base-205+reach*Math.cos(arc)-Math.sin(Math.PI*u)*43
     if(--w.rope===0 || (c.jump&&!w.prev.jump)) {w.rope=0; w.dx=f.speed; w.dy=-130; w.jump=0}
     return
   }
@@ -95,7 +99,7 @@ export function travel(w: Walk,c: Command) {
       w.land=13; emit(w,'land')
     }
     w.fallStart=w.y
-    if(!['boat','cart','platform'].includes(feet(w)!.tile)&& !w.wet) {
+    if(!['boat','cart','platform'].includes(feet(w)!.tile)&&w.y<=base) {
       if(++w.safeTicks>36) {
         const g=feet(w)!
         w.safeX=clamp(w.x,g.x+12,g.x+g.w-12); w.safeY=g.y

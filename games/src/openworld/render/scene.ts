@@ -1,10 +1,12 @@
 import { Color } from 'three'
 import { clamp, distance } from '../../engine/core/game'
+import type { Painting } from '../../engine/render/paintings'
 import { atlas } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
 import { buildings, StreetCamera } from '../../engine/render/street'
 import { boatKind, chunkId, map, region, ring, spot, water } from '../sim/region'
 import { marketDay, festival, monsoon, stop, weather } from '../sim/extras'
+import rules from '../content/world/night.json'
 import islands from '../content/islands.json'
 import { hour, named, night, type Vehicle, type Village } from '../sim/state'
 import { has, open } from '../sim/life'
@@ -21,9 +23,9 @@ function lighting(w:Village) {
   if(w.assists.bright&&night(w)) c.lerp(new Color(0xffffff),.2)
   return c.getHex()
 }
-export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},lang:'en'|'bn'='en') {
+export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},lang:'en'|'bn'='en',art:Record<string,Painting>={}) {
   const boards=signboards(region.spots,lang)
-  const stage=new Stage(canvas,atlas({...paint,...boards}),quality), eye=new StreetCamera()
+  const stage=new Stage(canvas,atlas({...paint,...art,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
@@ -47,7 +49,20 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     const near=(px:number,py:number,r=0)=>Math.abs(px-cx)<radius+r&&Math.abs(py-cy)<radius+r
     const nightfall=hour(w)>=18 || hour(w)<6, time=w.tick/60
     function flat(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff,a=1,angle=0) {
+      const aspect=art[id]?.aspect
+      if(aspect&&id!=='anchor-ow-tin'&&id!=='anchor-ow-paddy') {
+        sw=Math.min(sw,sh*aspect);sh=sw/aspect
+      }
       b.put(id,px,z,-py,sw,sh,1,angle,col,a)
+    }
+    function wick(px:number,py:number,h:number,range:number) {
+      flat('lamp',px,py,h,.52,.68)
+      stage.pool.add(px,h*.45,-py,range,0xffba52,.88,true)
+      m.put('glow',px,h,-py,1.8,1.8,1,0,0xffc65c,.67)
+      for(let k=0;k<3;k++) {
+        const phase=k*2.1+px+(reduce?0:time*(1.5+k*.3))
+        m.put('disc',px+.62*Math.cos(phase),h+.1,-py+.53*Math.sin(phase*1.8),.09,.07,1,phase,0xffefb4,.87)
+      }
     }
     const tile=(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff)=>{
       if(!near(px,py,Math.max(sw,sh)/2)) return
@@ -60,7 +75,10 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     for(let i=Math.floor((cx-radius)/8);i<=(cx+radius)/8;i++) for(let j=Math.floor((cy-radius)/8);j<=(cy+radius)/8;j++) {
       const tx=i*8+4,ty=j*8+4
       const field=ty>260||tx>402
-      flat('paddy',tx,ty,-.14,8.03,8.03,field?(i+j)%2?0xe4f08f:0xb1cb66:0xb8cb93)
+      if(field&&art['anchor-ow-paddy']&&Math.abs(tx-cx)<32&&Math.abs(ty-cy)<26&&eye.height<=38) {
+        for(let di=-3;di<=3;di+=2) for(let dj=-3;dj<=3;dj+=2)
+          flat('anchor-ow-paddy',tx+di,ty+dj,-.14,2.02,2.02,(i+j)%2?0xfffcd8:0xd9edaa)
+      } else flat(field?'anchor-ow-paddy':'meadow',tx,ty,-.14,8.03,8.03,field?(i+j)%2?0xe4f08f:0xb1cb66:0xb8cb93)
       if(field) {flat('white',tx,ty+3.9,-.13,8,.24,0x6d7c43);flat('white',tx+3.9,ty,-.13,.25,8,0x717c41)}
     }
     for(const h of region.homesteads) tile('earth',h[0]!,h[1]!,-.1,21,17)
@@ -83,7 +101,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       tile('water',334,297,-.055,92,58)
     }
     tile('earth',250,45,-.05,120,30,0xffeab1)
-    for(const road of map.roads) {
+    for(const road of map.surfaces) {
       if(!near(road.x,road.y,Math.max(road.w,road.d)*.5)) continue
       flat('white',road.x,road.y,-.04,road.w+.7,road.d+.7,0x916d50)
       tile(road.kind==='brick'?'brick':'path',road.x,road.y,-.02,road.w,road.d)
@@ -120,14 +138,21 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
         for(let k=0;k<3;k++) flat('basket',px+k-1,py,.5,.82,.82)
       }
     }
-    if(w.extras.home) flat('roof',115,186,3.7,5,6,islands.paint[w.extras.home]!)
+    if(w.extras.home) flat('anchor-ow-tin',115,186,3.7,5,6,islands.paint[w.extras.home]!)
     for(const p of islands.tokens) {
       const point=spot(p)
       if(near(point.x,point.y)&&!w.extras.tokens.includes(p)) m.put('flare',point.x+1,.7,-point.y,1.2,1.5,1,0,0xf6ce73)
     }
     for(const f of blocks) if(near(f.x,f.y,9)) {
       flat('white',f.x+.7,f.y-.7,0,f.w+.4,f.d+.2,0x242536,.22)
-      flat('roof',f.x,f.y,f.h+.015,f.w+.3,f.d+.28,f.color)
+      flat('anchor-ow-tin',f.x,f.y,f.h+.015,f.w+.3,f.d+.28,f.color)
+      flat('white',f.x,f.y-f.d*.25,f.h+.028,f.w+.3,f.d*.5,0x322535,.19)
+      flat('white',f.x,f.y,f.h+.038,f.w+.38,.17,0xbfc2ae)
+      if(f.h>6&&f.x>1600) {
+        flat('disc',f.x+2.1,f.y+1.3,f.h+.05,2.2,2.2,0x223445)
+        flat('disc',f.x+2.1,f.y+1.3,f.h+.95,1.94,1.94,0x485a5d)
+        flat('disc',f.x+2.1,f.y+1.3,f.h+1,.75,.75,0x253849)
+      }
       if(nightfall) stage.pool.add(f.x,.1,-f.y+f.d/2+1,4,0xffac4e,.55,true)
       if(f.x>=448) {
         const sign=f.x<472?'garage':f.x>520?'clerk':'bazaar'
@@ -139,7 +164,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       if(!near(tx,ty,size)||water(tx,ty)) return
       const fade=Math.hypot(x-tx,y-ty)<size*.68?.23:1
       flat('disc',tx+.56,ty-.38,.02,size*.94,size*.94,0x263638,.25)
-      flat(palm?'palm':'tree',tx,ty,3.9,size,size,0xffffff,fade,tx*.4)
+      flat(palm?'anchor-ow-palm':'tree',tx,ty,3.9,size,size,0xffffff,fade,tx*.4)
     }
     for(const p of region.homesteads) {
       tree(p[0]!-9,p[1]!+7,5.7);tree(p[0]!+8,p[1]!+6,6.5,true)
@@ -157,11 +182,11 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     }
     function vehicle(k:Vehicle,px:number,py:number,angle:number,color:number,driver=true) {
       if(!near(px,py,5)) return
-      if(k==='foot') { person(px,py,angle,color);return }
-      const [sw,sh]=k==='bus'?[2.5,10]:k==='launch'?[3.5,12]:boatKind(k)?[1.65,6.1]:
-        k==='bicycle'||k==='motorbike'?[.8,1.97]:k==='rickshaw'?[1.18,2.55]:[1.65,3.25]
+      if(k==='foot') { flat('anchor-ow-person',px,py,.48,1,1,color,1,angle);return }
+      const [sw,sh]=k==='bus'?[2.5,10]:k==='launch'?[3.5,12]:k==='nouka'?[1.4,6]:boatKind(k)?[1.65,6.1]:
+        k==='bicycle'||k==='motorbike'?[.8,1.97]:k==='rickshaw'?[1.1,2.4]:[1.65,3.25]
       flat('disc',px+.12,py-.16,.06,sw,sh,0x202232,.36,angle)
-      flat(k==='bus'?'bus':'veh-'+k,px,py,.38,sw,sh,color,1,angle)
+      flat(k==='bus'?'bus':k==='rickshaw'||k==='nouka'?'anchor-ow-'+k:'veh-'+k,px,py,.38,sw,sh,color,1,angle)
       if(driver) person(px+Math.sin(angle)*.24,py+Math.cos(angle)*.24,angle,0xffeec4,.93,.84)
       if(nightfall) stage.pool.add(px,.52,-py,6,0xfdbc74,.82,true,angle,.78)
     }
@@ -185,19 +210,31 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
         flat('sign-'+p.id,p.x,p.y+2.3,1.82,5.6,1.16,0xffffff,active?1:.88)
       }
       flat('ring',p.x,p.y,.1,2.4,2.4,col,active?1:.52)
-      if(nightfall) stage.pool.add(p.x,.1,-p.y,5,0xffc764,.72,true)
+      if(nightfall&&!['river','beel','flood','pond','grove','banyan'].includes(p.id)) wick(p.x+1.1,p.y-.7,.8,5)
       if(active) m.put('arrow',p.x,1,-p.y,1,1,1,Math.PI,col)
     }
     for(const g of w.ghosts) if(!g.gone) {
-      if(g.kind==='aleya') m.put('glow',g.x,.6,-g.y,1.4,1.4,1,0,0xffbe4e,.69+Math.sin(time*8)*.25)
+      if(g.kind==='aleya') {
+        const offbeat=reduce?.76:.6+Math.sin(time*7.4+g.x)*.24+Math.sin(time*3.3)*.13
+        flat('lamp',g.x,g.y,.65,.52,.68,0xffe5b0,offbeat)
+        m.put('glow',g.x,.68,-g.y,1.8,1.8,1,0,0xffc65c,offbeat)
+      }
       else {
         flat('spirit',g.x,g.y,.65,1.4,1.8,g.kind==='thief'?0x74e8b2:0xcdfafa,.82)
         stage.pool.add(g.x,.3,-g.y,3,0x55d3ff,.8,true)
       }
     }
     if(w.stage===4&&night(w)) {
-      flat('lamp',w.guide.x,w.guide.y,.9,.68,.85)
-      stage.pool.add(w.guide.x,.3,-w.guide.y,3,0xffbe4e,1,true)
+      const g=w.guide,next=rules.guidePath[g.step]
+      if(next) {
+        const a=Math.atan2(next[0]!-g.x,next[1]!-g.y)
+        flat('guide',g.x,g.y,.87,1.22,1.31,0xffffff,.9,a)
+        wick(g.x+.44*Math.cos(a),g.y-.44*Math.sin(a),1.1,4)
+      } else {
+        flat('white',g.x-.52,g.y,.21,.63,.47,0x839097)
+        flat('white',g.x-.52,g.y,.23,.08,.47,0xfac366)
+        wick(g.x+.65,g.y,.45,5)
+      }
     }
     const angle=w.heading+(w.kind==='foot'&&!reduce?Math.sin(w.walk*6)*.07:0)
     vehicle(w.kind,x,y,angle,w.kind==='foot'?0xffffff:islands.paint[w.extras.coat]!)
@@ -214,13 +251,14 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
         .6,.2,.24,0xffde74,1,angle)
     m.put('ring',x,.17,-y,1.34,1.34,1,0,0xffdb86,.8)
     if(w.ring) m.put('ring',x,.75,-y,4-w.ring*.04,4-w.ring*.04,1,0,0xfff7ac,.52)
-    if(nightfall) {
-      stage.pool.add(x,.7,-y,2+w.oil*.038,0xffbb62,1,true)
-      m.put('glow',x+.35,.75,-y,1,1,1,0,0xffcd5f)
+    if(nightfall&&w.oil>0) {
+      const dx=.34*Math.cos(angle)+.18*Math.sin(angle),dy=-.34*Math.sin(angle)+.18*Math.cos(angle)
+      stage.pool.add(x+dx,.7,-y-dy,2+w.oil*.038,0xffbb62,1,true)
+      m.put('glow',x+dx,.75,-y-dy,1,1,1,0,0xffcd5f)
     }
     if(w.swing) m.put('ring',x,.72,-y,5-w.swing*.18,5-w.swing*.18,1,0,0xffc259,w.swing/20)
-    const target=spot(stop(w))
-    if(distance(w,target)>5) m.put('arrow',x+1.35*(target.x-x)/distance(w,target),1,-y-1.35*(target.y-y)/distance(w,target),
+    const target=w.stage===4&&stop(w)==='banyan'?w.guide:spot(stop(w))
+    if(!w.extras.confusion&&distance(w,target)>5) m.put('arrow',x+1.35*(target.x-x)/distance(w,target),1,-y-1.35*(target.y-y)/distance(w,target),
       .62,.77,1,Math.atan2(target.x-x,target.y-y),0xffda73)
     if(w.extras.bamboo) flat('white',150,302,.3,14,.4,0x9ba259)
     if(w.extras.confusion) flat('spirit',360,124,.8,2,2.6,0x9ed0cf,.76)

@@ -2,7 +2,7 @@ import { distance } from '../../engine/core/game'
 import { button, el, t, type HUD } from '../../engine/platform/hud'
 import { ui } from '../../engine/platform/words'
 import { night, economy, gigs, para, type Village, type Vehicle, type Work } from '../sim/state'
-import { enter, garage, has, leave, nearest, offer, open, parked, settle, sleep, special, spend, standing, start } from '../sim/life'
+import { enter, garage, has, leave, location, nearest, offer, open, parked, settle, sleep, special, spend, standing, start } from '../sim/life'
 import { boatKind, spot } from '../sim/region'
 import { bark, errand, neighbour } from '../sim/neighbours'
 import { localPrice, resolve } from '../sim/community'
@@ -89,6 +89,11 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
           done(()=>special(w,id,'home','passenger',economy.escort,true)))
       if(w.kind!=='foot'&&w.extras.trip?.kind!=='conductor') button(p,text('leave')+' · '+text(w.kind),done(()=>leave(w)))
       else if(vehicle) button(p,text('enter')+' · '+text(vehicle.kind),done(()=>enter(w,vehicle.kind,vehicle)))
+      if(id==='char'&&w.kind==='foot'&&!w.job&&!w.extras.trip)
+        button(p,text('passage'),done(()=>{
+          location(w,spot('ghat'))
+          if(w.stage===3) w.waypoint='home'
+        }))
       if(id==='home') {
         button(p,text('sleep'),done(()=>sleep(w)))
         if(!night(w)) button(p,text('wait'),done(()=>{ w.seconds+=1200-w.seconds%1440 }))

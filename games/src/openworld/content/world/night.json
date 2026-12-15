@@ -1,0 +1,11 @@
+{
+  "guidePath": [[120,208],[120,240],[200,240],[200,300],[200,340]],
+  "pace": 1.3,
+  "waitDistance": 10,
+  "callTicks": 156,
+  "stillTicks": 150,
+  "late": 1320,
+  "protection": 2.6,
+  "refuge": 4.5,
+  "oilMinutes": 9.5
+}

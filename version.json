@@ -1,13 +1,41 @@
 {
-  "sourceHash": "ac6cbbc883f2083b55f6365cdfe6c659ef4360eb7beea0a4a183d263deac4e31",
-  "short": "ac6cbbc",
-  "builtAt": "2026-12-15T18:27:02.826Z",
-  "builtOnTopOf": "2c6a946449f4bf35c797d831ceae48e475588bd1",
+  "sourceHash": "ee2268afd7de5e546856cee003b0ba74887ef9371ccf4be950ba1f0562b9f6e5",
+  "short": "ee2268a",
+  "builtAt": "2026-12-15T18:56:20.595Z",
+  "builtOnTopOf": "c18d7b795bffc118b3c5a6dc3e27de6fd29a2abb",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O6",
+      "title": "Follow the lantern",
+      "try": "Leave home on foot. Follow the lantern north, turn east with it, and look for the tin box under the banyan. This visit leaves your campaign alone.",
+      "open": "openworld/?scene=guide",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O6",
+      "title": "The night crossing",
+      "try": "Talk to the boatman about Dolil. Row south and east to the char. Look for insects around the true landing lights.",
+      "open": "openworld/?scene=crossing",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O6",
+      "title": "Three calls in the dark",
+      "try": "Walk east to the crossroads. Wait for the third call before answering. If the radar goes dark, stand still.",
+      "open": "openworld/?scene=crossroads",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S6",
+      "title": "Carry the hilsa",
+      "try": "Set the fish basket down in a pool of lamplight. Look for the glint before the thief reaches it.",
+      "open": "scroller/?scene=walk-09",
+      "date": "2026-12-16"
+    },
     {
       "id": "Delta",
       "title": "A day at the fair",

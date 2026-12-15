@@ -8,11 +8,12 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
   const voices=new Set<AudioBufferSourceNode>()
   const beds=new Map<string,GainNode>()
   let ctx:AudioContext,main:GainNode,world:GainNode,amb:GainNode,music:GainNode,ui:GainNode
+  let hushed=false
   let bed='',cue='',wanted='',stopMusic:undefined|(()=>void)
   const set=(node:GainNode,g:number)=>node.gain.setTargetAtTime(g,ctx.currentTime,.12)
   const level=()=>{
     set(main,levels.master);set(amb,levels.sfx);set(world,levels.sfx)
-    set(music,levels.music);set(ui,levels.sfx)
+    set(music,levels.music*(hushed?.26:1));set(ui,levels.sfx)
   }
   function chooseMusic(id:string) {
     wanted=id
@@ -86,20 +87,24 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
     if(ctx) void (document.hidden?ctx.suspend():ctx.resume()).catch(()=>{})
   })
   const aliases:Record<string,string>={double:'bell',long:'bell',wake:'handle',water:'board',save:'handle',deliver:'paid',
-    memory:'jar',can:'lamp',aleya:'drifter',spring:'bump',glint:'jar',accepted:'handle',bamboo:'board',caller:'drifter'}
+    memory:'jar',can:'lamp',aleya:'drifter',spring:'bump',glint:'jar',accepted:'handle',bamboo:'board',caller:'drifter',
+    nishi:'drifter',nishiTwo:'drifter',nishiThree:'drifter',call:'drifter',mamdo:'thief',besho:'board',brahmo:'lamp',
+    hollow:'jar',dusk:'lamp',guideWait:'handle',clearMap:'lamp',spent:'handle',stolen:'thief'}
+  const pitch:Record<string,number>={nishi:.68,nishiTwo:.8,nishiThree:.96,caller:.68,call:.76,aleya:1.51,bamboo:.65,besho:.65,dusk:.62}
   function effect(event:string,rate=1) {
     const id='sfx-'+(aliases[event]??event)
     const sound=buffers.get(id),row=table[id]
     if(!ctx||!sound||!row||voices.size>=12) return
     const src=ctx.createBufferSource(),v=ctx.createGain()
     src.buffer=sound;v.gain.value=row.gain
-    src.playbackRate.value=rate*(event==='long'?.74:1)
+    src.playbackRate.value=rate*(event==='long'?.74:pitch[event]??1)
     src.connect(v).connect(['jar','paid','handle'].includes(event)?ui:world)
     voices.add(src)
     src.onended=()=>{voices.delete(src);v.disconnect();src.disconnect()}
     src.start(0,row.offset)
   }
-  return {effect,chooseMusic,update(name:string,track:string) {
+  return {effect,chooseMusic,update(name:string,track:string,duck=false) {
+    if(hushed!==duck) {hushed=duck;if(ctx) level()}
     chooseMusic(track)
     if(!ctx) return
     if(bed!==name) {

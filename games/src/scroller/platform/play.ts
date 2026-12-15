@@ -107,9 +107,10 @@ export async function play(scene:string) {
   function complete() {
     save()
     const current=progress.current
+    if(current===14) mix.chooseMusic('mus-nw-dawn')
     h.modal(t(world.route.name),p=>{
       panel(p,world.route.chapter)
-      el('div',p,progress.lost?label('lost'):t(world.route.memory))
+      el('div',p,progress.lost?label('spent'):t(world.route.memory))
       score(p)
       if(world.route.id==='endless') button(p,t(ui.next),()=>{
         world=makeWorld(endless(world.tick),fresh()); h.resume()
@@ -161,16 +162,17 @@ export async function play(scene:string) {
       tick(world,cmd)
       for(const event of world.events) {
         mix.effect(event.kind)
-        if(['lamp','save','jar','memory','lost','wake'].includes(event.kind)) save()
+        if(['lamp','save','jar','memory','lost','spent','wake'].includes(event.kind)) save()
         if(['lamp','banish','hurt','jump','deliver'].includes(event.kind)) h.vibrate(event.kind==='hurt'?50:15)
-        if(['call','glint','lost','hands','missing','water','wake','memory','wrong','opened'].includes(event.kind)) h.toast(label(event.kind))
+        if(['call','glint','lost','hands','missing','water','wake','memory','wrong','opened','spent','waitChild','needLamp','callsOver'].includes(event.kind)) h.toast(label(event.kind))
       }
       if(world.finish&&!testing) complete()
     },
     render:(alpha,dt)=>{
       view.render(world,alpha,dt)
-      mix.update(feet(world)?.tile==='boat'||world.wet?'amb-river':'amb-crickets',
-        world.finish&&progress.finished?'mus-nw-dawn':'mus-nw-ch'+(world.route.chapter===6?2:world.route.chapter))
+      const calling=world.spirits.find(s=>s.kind==='caller'&&s.warning>0&&s.warning<=191&&!s.chase&&!s.gone&&(s.dir||s.safe))
+      if(!h.paused()) mix.update(feet(world)?.tile==='boat'||world.wet?'amb-river':'amb-crickets',
+        'mus-nw-ch'+(world.route.chapter===6?2:world.route.chapter),!!calling)
       const a=action(world),item=world.route.item
       act.textContent=label(a)
       jump.hidden=!h.input.classic
@@ -178,7 +180,9 @@ export async function play(scene:string) {
       drop.textContent=item==='oil'?label('use'):t(ui.drop)
       act.style.setProperty('--oil',world.oil+'%')
       h.info.textContent=(world.cargo?label(item)+'  ·  ':'')+'✧ '+world.progress.jars.length+'/'+world.route.jars.length
-      h.hint.textContent=blocked(world)&&world.x>puzzleStart-270?label('sequence')+' '+world.wicksLit+'/3':
+      h.hint.textContent=calling?label('call')+' '+(Math.floor((calling.warning-1)/95)+1)+'/3':
+        world.dropAt>=0&&Math.abs(world.x-world.dropAt)>60?(world.dropAt<world.x?'← ':'→ ')+label('pick')+' · '+label(item):
+        blocked(world)&&world.x>puzzleStart-270?label('sequence')+' '+world.wicksLit+'/3':
         feet(world)?.tile==='boat'?label('board'):world.x<460?label('movement'):
         a!=='swing'?label(a)+'  ·  X':''
     },

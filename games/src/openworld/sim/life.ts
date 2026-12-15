@@ -135,7 +135,15 @@ export function carry(w:Village) {
     j.late=true;j.mood=Math.max(0,j.mood-20);emit(w,'late')
   }
 }
+export function resetGuide(w:Village) {
+  w.guide={x:120,y:183,step:0}
+  if(w.stage!==4) return
+  w.stage=3;w.tip=3*economy.tip/6;w.waypoint='home'
+  emit(w,'lostGuide');emit(w,'save')
+}
 export function sleep(w:Village,faint=false) {
+  resetGuide(w)
+  w.extras.warnings=[];w.extras.bamboo=w.extras.nishi=w.extras.confusion=0
   const old=day(w)
   w.seconds=old*1440+300
   location(w,spot('home'))

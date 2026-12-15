@@ -12,6 +12,8 @@ Read [S4 in the roadmap](../ROADMAP.md) with [the design](../scroller/DESIGN.md)
 
 Layer sky, river and foreground in the sprite batch. Keep art and sound references replaceable until approval.
 
+Prepare side-view anchors for the tin house, banana plant, firefly jar and grassy bank. Keep the placeholders until the owner chooses from the contact sheet.
+
 Bundle with `npm run build:site` in `games/`. Publish with the related milestones using [the shipping procedure](../SHIPPING.md). The owner requested a continuous build without test runs.
 
 ## Acceptance checklist
@@ -48,7 +50,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The riverbank uses layers of sky, water, palms, houses, grass and paths. The painted boy appears on the title screen, in the notebook and at rest. The approved rickshaw appears in the notebook and along the path. The moving rig and environmental paintings remain provisional. Music is pending selection.
+The riverbank uses layers of sky, water, palms, houses, grass and paths. The painted boy appears on the title screen, in the notebook and at rest. The approved rickshaw appears in the notebook and along the path. The moving rig and environmental paintings remain provisional. Both selected trial themes shipped in `ac6cbbc`.
 
 ## Unverified
 

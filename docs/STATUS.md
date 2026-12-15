@@ -8,7 +8,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 |---|---|
 | Milestone | Development preview through O6 and the island cards. Content, music and release review remain open. |
 | Current plan | [Night walk](plans/s7-night-walk.md), [char](plans/island-char.md), [open world](plans/o6-dolil.md) and [offline edition](plans/island-offline.md) |
-| Last site commit and build | `2c6a946`, [build 161bea4](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=161bea4), GitHub Pages reported built at 00:01 Dhaka |
+| Last site commit and build | `c18d7b7`, [build ac6cbbc](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=ac6cbbc), GitHub Pages reported built at 00:28 Dhaka |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -17,9 +17,10 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
 
-- The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. Further anchors, production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
+- The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. The [new scenery](../games/art-src/_review/scroller-anchor-2026-12-16.png) in cells 1, 2, 4 and 5 and the [overhead village](../games/art-src/_review/openworld-anchor-2026-12-16.png) in cells 1–6 await the owner's approval. In the latter the boat and rickshaw have narrow margin warnings. Production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
 - The shipped effects and ambience come from four CC0 sources. The trial used 40 credits. Under the owner's delegation I chose [Night Walk Title 2](https://suno.com/song/a012330d-3959-4dda-8807-e299a25b3be0) and [Shondha 2](https://suno.com/song/a6b8d844-2e85-4b29-bc39-3657eaa94550) by duration and bar count. Keep the cue sheet for later batches. No original-game audio is included.
 - Suno stopped on a human verification screen while generating Bhor pair two. The browser has been handed to the owner. Balance shown was 1,190 after 22 clips. Confirm whether Bhor finished before continuing. The two selected trial tracks are in the build. The [ledger](../games/audio-src/music/LEDGER.md) records takes, allowance and downloads.
+- The night story previews start at the crossing, home or the crossroads. Both art sets have procedural fallbacks. Twenty-eight image generations so far, including eleven for the six overhead candidates.
 - Campaign saves are separate. Direct links to scene selection, individual walks and the yards run without writing campaign autosaves.
 
 ## Decisions
@@ -103,7 +104,7 @@ Phone behaviour, frame budgets, scene completion, handling, save migration, offl
 
 One line per session: date, milestone, what was pushed (commit, build id, live or not), what is next.
 
-- 2026-12-16 · Selected trial themes, junctions, left-hand traffic, street conversations, neighbourhood work, fine settlement and separate kite, carrom and cricket games. No gameplay tests by request.
+- 2026-12-16 00:28 Dhaka · Pages reported `c18d7b7` built. The push guard confirmed the prototype and matched the 9.6 MB site to build `ac6cbbc`. Selected trial themes, junctions, left-hand traffic, street conversations, neighbourhood work, fine settlement and separate kite, carrom and cricket games. No gameplay tests by request.
 
 - 2026-12-16 00:01 Dhaka. GitHub Pages published `2c6a946`, build `161bea4`, including the eight soundtrack choices. Both push guards passed.
 

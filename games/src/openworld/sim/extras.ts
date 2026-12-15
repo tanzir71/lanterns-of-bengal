@@ -1,5 +1,6 @@
 import { clamp, distance, random, type Point } from '../../engine/core/game'
 import settings from '../content/islands.json'
+import lore from '../content/world/night.json'
 import prices from '../content/economy.json'
 import { boatKind, route as navigate, spot, zone } from './region'
 import type { Village,Vehicle } from './state'
@@ -85,26 +86,43 @@ export function transfer(w:Village,where:'deposit'|'withdraw'|'send',n:number) {
     else w.cash+=n-Math.ceil(n*prices.cashOutFee)
   } else signal(w,'poor')
 }
-function folklore(w:Village) {
+export function answerCall(w:Village) {
   const e=w.extras
-  if(e.confusion>0)e.confusion--
+  if(!e.nishi) return false
+  if(e.nishi>lore.callTicks) {
+    w.energy=Math.max(1,w.energy-1)
+    signal(w,'hurt')
+  } else signal(w,'quiet')
+  e.nishi=0
+  return true
+}
+function folklore(w:Village) {
+  const e=w.extras, now=w.seconds%1440
+  if(now>=300&&now<1170) {
+    e.warnings=[];e.confusion=e.bamboo=e.nishi=0
+    return
+  }
+  if(e.confusion>0) {
+    if(w.speed>.08) e.confusion=lore.stillTicks
+    else if(--e.confusion===0) signal(w,'clearMap')
+  }
   if(e.nishi>0) {
-    if(w.speed<.1&&e.nishi<150) {w.energy=Math.max(1,w.energy-1);e.nishi=0;signal(w,'hurt')}
-    else e.nishi--
+    e.nishi--
+    if(e.nishi===lore.callTicks*2) signal(w,'nishiTwo')
+    if(e.nishi===lore.callTicks) signal(w,'nishiThree')
   }
   if(e.bamboo>0) e.bamboo--
-  const dark=w.seconds%1440>=1170||w.seconds%1440<300
-  if(!dark) {e.warnings=[];return}
   const once=(id:string,act:()=>void)=>{
     if(e.warnings.includes(id)) return
     e.warnings.push(id);act();signal(w,id)
   }
   if(zone(w.x,w.y)==='grove') once('besho',()=>{e.bamboo=300})
-  if(w.x>255&&w.x<315&&w.y>320 && w.speed>.75) once('nishi',()=>{e.nishi=180})
+  if((now>=lore.late||now<300)&&w.kind==='foot'&&w.speed>.75&&w.stage!==4)
+    once('nishi',()=>{e.nishi=lore.callTicks*3})
   if(distance(w,spot('banyan'))<8&&w.stage!==4) once('brahmo',()=>{
     if(e.offering) {w.oil=100;w.energy=3;e.offering=false}
   })
-  if(Math.abs(w.x-360)<4&&Math.abs(w.y-124)<4) once('mamdo',()=>{e.confusion=480})
+  if(Math.abs(w.x-360)<4&&Math.abs(w.y-124)<4) once('mamdo',()=>{e.confusion=lore.stillTicks})
 }
 export function extraStep(w:Village) {
   const e=w.extras

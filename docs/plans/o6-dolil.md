@@ -35,6 +35,7 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
+- [x] 2026-12-16 · Added a return passage from the char, a guide who waits and restarts after dawn, light and insects at real landings, a third-call answer and a stationary recovery at the crossroads.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log

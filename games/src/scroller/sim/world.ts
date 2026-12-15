@@ -61,7 +61,7 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     x:start.x,y:start.y,oldX:start.x,oldY:start.y,dx:0,dy:0,rx:0,ry:0,face:1,walk:0,hold:0,cut:false,
     rider:ground.findIndex(g=>g.x<=start.x&&g.x+g.w>start.x&&g.y===start.y),coyote:0,jump:0,action:0,
     safeX:start.x,safeY:start.y,safeTicks:0,fallStart:start.y,invuln:0,oil:100,swing:0,raise:0,raised:false,
-    cargo:!progress.lost,dropAt:-1,child:start.x-32,finish:false,saved:false,gate:route.id!=='walk-01'||start.area>0,
+    cargo:!progress.lost,dropAt:progress.lost&&route.item!=='oil'?start.x:-1,dropY:start.y,child:start.x-32,finish:false,saved:false,gate:route.id!=='walk-01'||start.area>0,
     rope:0,ropeX:0,wet:false,feedback:0,freeze:0,reduce:false,feel:{...feel},land:0,
     length:route.chunks.length*width, end:(route.chunks.length-1)*width+180,
   }
@@ -70,19 +70,23 @@ export type Walk = ReturnType<typeof makeWorld>
 export const emit = (w:Walk, kind:string, x=w.x, y=w.y) => { w.events.push({kind,x,y}) }
 export const feet = (w:Walk) => w.ground[w.rider]
 export const areaAt = (w:Walk) => clamp(Math.floor(w.x/width),0,w.lamps.length-1)
-export const radius = (w:Walk) => (90+1.3*w.oil)*(w.progress.unlocked>=3?1.15:1)*(w.raised?1.25:1)
+export const radius = (w:Walk) => (90+1.3*w.oil)*(w.progress.mode==='dark'?.82:1)*(w.progress.unlocked>=3?1.15:1)*(w.raised?1.25:1)
 export function moveTo(w: Walk, x:number,y:number) {
   Object.assign(w,{x,oldX:x,y,oldY:y,dx:0,dy:0,rx:0,ry:0,rider:-1,rope:0,fallStart:y})
 }
 export function loseCargo(w:Walk) {
   if (!w.cargo) return
-  w.cargo=false; w.progress.lost=true; emit(w,'lost')
+  w.cargo=false;w.progress.lost=true
+  if(w.route.item==='oil') {emit(w,'spent');return}
+  const lamp=w.lamps[w.progress.checkpoint]!
+  w.dropAt=lamp.x;w.dropY=lamp.y
+  emit(w,'lost')
 }
 export function wake(w: Walk, water:boolean) {
   const lamp = w.lamps[w.progress.checkpoint]!
   moveTo(w,water?w.safeX:lamp.x,water?w.safeY:lamp.y)
   w.invuln=120
-  if(!water) { w.oil=50; w.progress.out=true }
+  if(!water) { w.oil=50; w.progress.out=true;w.safeX=lamp.x;w.safeY=lamp.y }
   if(water && w.route.item==='letter') loseCargo(w)
   w.child=w.x-20
   emit(w, water?'water':'wake')

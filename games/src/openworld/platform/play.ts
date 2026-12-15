@@ -3,6 +3,7 @@ import { button, el, hud, slider, t, toggle } from '../../engine/platform/hud'
 import { params, run, testing } from '../../engine/platform/loop'
 import { saves } from '../../engine/platform/storage'
 import { ui, words } from '../../engine/platform/words'
+import { villageArt } from '../render/paintings'
 import { scenery } from '../render/scene'
 import { create, day, hour, migrate, night, part, type Village, type Work, type Vehicle } from '../sim/state'
 import { enter, location, nearest, parked, start } from '../sim/life'
@@ -23,7 +24,7 @@ export async function play(scene:string) {
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
   h.credits(p=>attribution(p,credits))
   const visits=new Map([['town','market'],['haat','haat'],['port','port'],['capital','capital'],
-    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop']])
+    ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop'],['guide','home'],['crossing','ghat'],['crossroads','bridge']])
   const visit=visits.get(scene)
   const sandbox=testing||yard||scene==='editor'||!!visit
   const disk=saves('lob-ow',3,migrate)
@@ -34,10 +35,16 @@ export async function play(scene:string) {
     location(w,spot(visit))
     w.waypoint=visit
     if(visit==='flood') w.extras.season=1
+    if(scene==='guide') { w.stage=3;w.letterDay=0;w.seconds=1200 }
+    if(scene==='crossing') {
+      w.stage=1;w.ferries=5;w.seconds=1200;w.owned.push('nouka')
+      enter(w,'nouka',{x:110,y:98})
+    }
+    if(scene==='crossroads') {location(w,{x:356,y:124});w.seconds=1320}
     w.cash=500
   }
   await document.fonts.load(document.documentElement.lang==='bn'?'20px "Hind Siliguri"':'20px "Intel One Mono"').catch(()=>{})
-  const view=scenery(h.canvas,h.quality,document.documentElement.lang==='bn'?'bn':'en')
+  const view=scenery(h.canvas,h.quality,document.documentElement.lang==='bn'?'bn':'en',await villageArt())
   const map=navigatorMap(h,()=>w)
   const talk=speech(h,view.eye)
   const act=h.add('act'),use=h.add('use'),bell=h.add('bell'),runButton=h.add('run'),drop=h.add('drop')
@@ -72,7 +79,8 @@ export async function play(scene:string) {
       if(k==='story'&&!testing) jobs.story()
       if(k==='paid') h.toast(text(k)+' · '+price(event.value!))
       if(k==='lost'||k==='late'||k==='release') h.toast(text(k))
-      if(['accepted','poor','bank','closed','vehicle','bump','trouble','dusk','hurt','faint','morning','drifter','aleya','thief','stolen','nextStop','cast','caught','escaped','full','arbitration','impound','besho','mamdo','nishi','brahmo'].includes(k))
+      if(['accepted','poor','bank','closed','vehicle','bump','trouble','dusk','hurt','faint','morning','drifter','aleya','thief','stolen','nextStop','cast','caught','escaped','full','arbitration','impound','besho','mamdo','nishi','brahmo',
+        'nishiTwo','nishiThree','quiet','clearMap','lostGuide','guideWait','hollow'].includes(k))
         h.toast(text(k))
       if(['bell','bump','paid','swing','hurt'].includes(k)) h.vibrate()
     }
@@ -96,7 +104,7 @@ export async function play(scene:string) {
       talk(w)
       const dest=map.refresh()
       const at=nearest(w), boat=parked(w), dark=night(w)
-      mix.update(w.y<115||boatKind(w.kind)?'amb-river':dark?'amb-crickets':'',dark?'mus-ow-night':'mus-ow-title')
+      mix.update(w.y<115||boatKind(w.kind)?'amb-river':dark?'amb-crickets':'',w.kind!=='foot'&&!w.extras.radio?'':dark?'mus-ow-night':'mus-ow-title',w.extras.nishi>0)
       const hh=String(Math.floor(hour(w))).padStart(2,'0'),mm=String(Math.floor(w.seconds%60)).padStart(2,'0')
       const mood=w.job?' · '+Math.round(w.job.mood)+'%':''
       const info=text('day')+' '+day(w)+'   '+hh+':'+mm+'   '+price(w.cash)+
@@ -105,7 +113,7 @@ export async function play(scene:string) {
         (yard?' · '+(w.speed*3.6).toFixed(1)+' km/h · '+(physics.world.getBodyCount())+' ◇':'')
       h.hint.textContent=dest+mood+(stress&&w.tick>0?' · '+clock.stats().stepMs.toFixed(2)+' ms':'')
       const ready=(w.job||w.extras.trip)&&distance(w,spot(stop(w)))<(boatKind(w.kind)?8:4.5)
-      act.textContent=ready?text(w.extras.trip?.kind==='conductor'?'tickets':'finish'):at?text('talk'):dark?t(ui.act):text('interact')
+      act.textContent=w.extras.nishi?text('answer'):ready?text(w.extras.trip?.kind==='conductor'?'tickets':'finish'):at?text('talk'):dark?t(ui.act):text('interact')
       use.hidden=w.kind==='foot'&&!boat
       use.textContent=text(w.kind==='foot'?'enter':'leave')
       runButton.hidden=w.kind!=='foot';bell.hidden=w.kind==='foot'||w.kind==='nouka'

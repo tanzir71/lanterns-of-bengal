@@ -2,6 +2,408 @@
   "version": 1,
   "assets": [
     {
+      "id": "anchor-ow-nouka",
+      "game": "openworld",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A Bengali wooden nouka from above, a very narrow dark walnut boat with two pointed ends, dark warm brown gunwales, three terracotta wooden bench planks and a slender paddle resting lengthwise in the middle, no shine. A bold solid dark hull with perfectly symmetrical gently curved sides, more than four times as long as it is wide. Center it on a plain square key colour page, occupying 80 percent of the height, every corner and all four margins a single solid, flat, fully saturated pure untextured key colour with no specks or lines.",
+      "file": "openworld/anchor/anchor-ow-nouka-v3.png",
+      "sha256": "d7c96db70bf13db60572e0c5efa19b0ad8ce1d458435c6d5f4e421fb8163bd86",
+      "sizeMetres": {
+        "length": 6,
+        "width": 1.4
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "symmetric": true,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "boat"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A Bengali wooden nouka from above, a very narrow dark walnut boat with two pointed ends, dark warm brown gunwales, three terracotta wooden bench planks and a slender paddle resting lengthwise in the middle, no shine. A bold solid dark hull with perfectly symmetrical gently curved sides, more than four times as long as it is wide. Center it on a plain square key colour page, occupying 80 percent of the height, every corner and all four margins a single solid, flat, fully saturated pure untextured key colour with no specks or lines.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-270b2a36-a7ee-46dc-923d-3d4b804ef39a.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-ow-paddy",
+      "game": "openworld",
+      "category": "anchor",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A square seamless flat texture of the dense tops of close-set tufts of ripe rice seen overhead from the sky, a village paddy in Bengal. Fine olive blades and little straw gold seed heads evenly spaced in loose rows, very low contrast dabs on a moss green base, no straight furrows or field boundaries.",
+      "file": "openworld/anchor/anchor-ow-paddy-v1.png",
+      "sha256": "84e4d11a5f7b39940c9a2cfbd8761f9dabff283223742ee240cd3db2bdf4872a",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "anchorFor": [
+        "ground"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A square seamless flat texture of the dense tops of close-set tufts of ripe rice seen overhead from the sky, a village paddy in Bengal. Fine olive blades and little straw gold seed heads evenly spaced in loose rows, very low contrast dabs on a moss green base, no straight furrows or field boundaries.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-8a557f3f-da4d-4404-ad93-58c227489eb1.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-ow-palm",
+      "game": "openworld",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A small rosette of nine feather-shaped petrol-blue coconut palm fronds with ochre stems, a compact union of solid tapering shapes with a few clean notches, no individual leaflets, and coconuts at the centre. A very small icon of a palm canopy in the exact middle of a large square 1:1 canvas, only half the width of the canvas and half the height, all four edges and corners completely empty, uniform and perfectly flat pure key colour.",
+      "file": "openworld/anchor/anchor-ow-palm-v2.png",
+      "sha256": "fc157bafb517621c6a9ba83cb45da4d9645fb1c7a3a9570c87e8c3b75c5b6d3e",
+      "sizeMetres": {
+        "length": 5,
+        "width": 5
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "tree",
+        "prop"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A small rosette of nine feather-shaped petrol-blue coconut palm fronds with ochre stems, a compact union of solid tapering shapes with a few clean notches, no individual leaflets, and coconuts at the centre. A very small icon of a palm canopy in the exact middle of a large square 1:1 canvas, only half the width of the canvas and half the height, all four edges and corners completely empty, uniform and perfectly flat pure key colour.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-4bcc60d2-1af8-4ed3-a345-30287e5a9245.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-ow-person",
+      "game": "openworld",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "An overhead view of the same Bengali lantern boy now a young adult. He faces away from us, his back towards the bottom of the canvas, his dark hair at the top, broad level saffron shoulders, and a checked red scarf draped behind his neck, with only his crown, shoulders, elbows and the top of the brass hurricane lamp in his right hand visible at this angle. Make the entire silhouette as wide as it is tall, completely inside the central half of a perfectly clean square key colour canvas.",
+      "file": "openworld/anchor/anchor-ow-person-v2.png",
+      "sha256": "ae794a47fdb4c3f3e72dd28e2aa612139c79f0da46708a6a88423fadae5a7fcd",
+      "sizeMetres": {
+        "length": 1,
+        "width": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [
+        {
+          "id": "anchor-sv-boy",
+          "role": "identity"
+        }
+      ],
+      "anchorFor": [
+        "people"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An overhead view of the same Bengali lantern boy now a young adult. He faces away from us, his back towards the bottom of the canvas, his dark hair at the top, broad level saffron shoulders, and a checked red scarf draped behind his neck, with only his crown, shoulders, elbows and the top of the brass hurricane lamp in his right hand visible at this angle. Make the entire silhouette as wide as it is tall, completely inside the central half of a perfectly clean square key colour canvas.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-sv-boy"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-6576958f-9081-4fdb-b9a9-8c348ea3fafd.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-ow-rickshaw",
+      "game": "openworld",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "Bird's-eye plan of the same empty Bangladeshi cycle rickshaw as the reference, with the narrow single front tyre at twelve o’clock, straight handlebars, ochre saddle, cobalt frame and two parallel rear tyres flanking a scarlet curved canopy decorated with golden sunflowers and cream scallops, all seen from their tops only. Strict vertical symmetry along the vehicle's centre line, overall height 2.18 times its width, inside the middle 74 percent of a clean square 1:1 image, solid uninterrupted background.",
+      "file": "openworld/anchor/anchor-ow-rickshaw-v1.png",
+      "sha256": "082b85a55324ac5e1c67e2e5f8bfe2e7464deabe1c4947e5b839366f330a58da",
+      "sizeMetres": {
+        "length": 2.4,
+        "width": 1.1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "symmetric": true,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [
+        {
+          "id": "anchor-sv-rickshaw",
+          "role": "identity"
+        }
+      ],
+      "anchorFor": [
+        "vehicle",
+        "hood"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Bird's-eye plan of the same empty Bangladeshi cycle rickshaw as the reference, with the narrow single front tyre at twelve o’clock, straight handlebars, ochre saddle, cobalt frame and two parallel rear tyres flanking a scarlet curved canopy decorated with golden sunflowers and cream scallops, all seen from their tops only. Strict vertical symmetry along the vehicle's centre line, overall height 2.18 times its width, inside the middle 74 percent of a clean square 1:1 image, solid uninterrupted background.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-sv-rickshaw"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-e5af57d4-226c-4554-be44-e2a54d4cf9c1.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-ow-tin",
+      "game": "openworld",
+      "category": "anchor",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A square seamless repeating swatch of weathered, pale grey blue metal roof tin in Bengal, thin subtle corrugations about twenty per metre, vertical, continuous, soft and low contrast over a fine-grained painterly surface. Consistent small speckles of dull grey with faint neutral tea-brown flecks spread across the entire surface, no strong lines at the edges, absolutely even colour throughout.",
+      "file": "openworld/anchor/anchor-ow-tin-v2.png",
+      "sha256": "a292c90e4fff62098d1046890bd9317096c18fdad54bad4cbb60cb084a521615",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "anchorFor": [
+        "roof",
+        "wall"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A square seamless repeating swatch of weathered, pale grey blue metal roof tin in Bengal, thin subtle corrugations about twenty per metre, vertical, continuous, soft and low contrast over a fine-grained painterly surface. Consistent small speckles of dull grey with faint neutral tea-brown flecks spread across the entire surface, no strong lines at the edges, absolutely even colour throughout.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-afa747fb-8224-46ba-94b2-c2423f43933f.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-sv-banana",
+      "game": "scroller",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "A single mature Bangladeshi banana plant, its short thick pale ochre stalks rooted together, with seven broad deep petrol-blue arching leaves and a heavy bunch of small yellow bananas tucked under one leaf. Dark teal and pale yellow leaf ribs, subtle tears, bold connected shapes and clean dark outlines, with a broad flat cut at the foot of the stem. Keep the entire silhouette well within the central two thirds of a square frame with generous breathing room around every leaf tip, with no baseline drawn.",
+      "file": "scroller/anchor/anchor-sv-banana-v2.png",
+      "sha256": "eeb839f081c51873e17d868576342fce90a4c1e686ac5d321145757476967a49",
+      "sizeMetres": {
+        "height": 3
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "prop"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A single mature Bangladeshi banana plant, its short thick pale ochre stalks rooted together, with seven broad deep petrol-blue arching leaves and a heavy bunch of small yellow bananas tucked under one leaf. Dark teal and pale yellow leaf ribs, subtle tears, bold connected shapes and clean dark outlines, with a broad flat cut at the foot of the stem. Keep the entire silhouette well within the central two thirds of a square frame with generous breathing room around every leaf tip, with no baseline drawn.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-dced5fee-eed5-4b6e-bcfe-791f915820dd.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-sv-bank",
+      "game": "scroller",
+      "category": "anchor",
+      "kind": "strip",
+      "view": "side",
+      "subject": "Square 1:1 texture page for an earthen raised path, shown in cross section as a thick, fully opaque, straight-edged rectangle of rust-red clay with some small sienna stones and a few fine dark winding roots embedded inside. Flat copper walking surface with a bold straight dark brown keyline on both horizontal edges, no plants, no other objects. Place the earth across only the middle third of a square page, leaving a huge clean zone of entirely solid pure key colour for the entire top third and bottom third, especially all corners, absolutely no speckle or grain.",
+      "file": "scroller/anchor/anchor-sv-bank-v4.png",
+      "sha256": "af7707a3853b8126df299ac86aa536b1dcc43ebd2714c24106edfd52ddaf5b5b",
+      "sizeMetres": {
+        "length": 3
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "ground",
+        "kit"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Square 1:1 texture page for an earthen raised path, shown in cross section as a thick, fully opaque, straight-edged rectangle of rust-red clay with some small sienna stones and a few fine dark winding roots embedded inside. Flat copper walking surface with a bold straight dark brown keyline on both horizontal edges, no plants, no other objects. Place the earth across only the middle third of a square page, leaving a huge clean zone of entirely solid pure key colour for the entire top third and bottom third, especially all corners, absolutely no speckle or grain.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), no perspective. One continuous horizontal band about three times as wide as it is tall, running off the left and right edges of the frame with no end caps, its base on one straight horizontal line, with a clear margin above and below. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist, no sky.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "105f0c171948eea880b73476d9193f616e60d4217f6aabeeff7cb7e44563b84a",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-af855af1-2063-44cf-bbc3-42c9a699a941.png",
+        "attempt": 4,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
       "id": "anchor-sv-boy",
       "game": "scroller",
       "category": "anchor",
@@ -50,6 +452,104 @@
         }
       },
       "notes": "First generation kept locally as _refs/anchor-sc-boy-v1.png with hash 6aebad56eb22f0e663a07da7f685525168263f2b295919f6fa50d3bf7699981c. Too close to frame."
+    },
+    {
+      "id": "anchor-sv-house",
+      "game": "scroller",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "One modest, compact, tall Bangladeshi tin-roof cottage, its front wall a square, with a high pitched roof above; the whole house silhouette must be exactly 1.42 times wider than tall, a near-square cottage with narrow eaves. Weathered blue-grey corrugated metal roof, a short ochre ridge, russet woven bamboo walls, tall indigo centre doorway, one small dark wood shuttered window with honey-coloured panes on each side of the door. Entire small house centered in a square image with very broad margins, with a perfectly flat dark red plinth whose bottom edge is the lowest row of the object, no horizontal line or surface underneath.",
+      "file": "scroller/anchor/anchor-sv-house-v2.png",
+      "sha256": "f686228955453eb067b8afbc553a23171575d8c9f6156c47266639b50445c487",
+      "sizeMetres": {
+        "length": 5,
+        "height": 3.5
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "kit",
+        "prop"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "One modest, compact, tall Bangladeshi tin-roof cottage, its front wall a square, with a high pitched roof above; the whole house silhouette must be exactly 1.42 times wider than tall, a near-square cottage with narrow eaves. Weathered blue-grey corrugated metal roof, a short ochre ridge, russet woven bamboo walls, tall indigo centre doorway, one small dark wood shuttered window with honey-coloured panes on each side of the door. Entire small house centered in a square image with very broad margins, with a perfectly flat dark red plinth whose bottom edge is the lowest row of the object, no horizontal line or surface underneath.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-1b95ae63-f34a-4ed8-9566-a7e511938a38.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "anchor-sv-jar",
+      "game": "scroller",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "A single squat little blue glass firefly jar with rounded shoulders, a brown cork lid, a simple loop of warm ochre twine around its neck and three yellow fireflies painted as solid gold flecks inside the opaque turquoise glass. Chunky dark contour, pale cream reflections, an entirely flat base ending in a straight edge with no baseline drawn and no labels, very readable at thirty pixels tall. Keep the entire small jar in the middle half of a square image.",
+      "file": "scroller/anchor/anchor-sv-jar-v2.png",
+      "sha256": "d7602b6579b3f9782dd21f4aa5b6a527b176b1d54d9717442d301e5e98b9cb21",
+      "sizeMetres": {
+        "height": 0.45
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "candidate",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "item"
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A single squat little blue glass firefly jar with rounded shoulders, a brown cork lid, a simple loop of warm ochre twine around its neck and three yellow fireflies painted as solid gold flecks inside the opaque turquoise glass. Chunky dark contour, pale cream reflections, an entirely flat base ending in a straight edge with no baseline drawn and no labels, very readable at thirty pixels tall. Keep the entire small jar in the middle half of a square image.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-bed03609-40e3-46fb-a0d7-821f415dcfcd.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
     },
     {
       "id": "anchor-sv-rickshaw",
@@ -117,9 +617,11 @@
         "date": "2026-12-15",
         "tool": "three.js orthographic bake",
         "modelReported": "Codex",
-        "modelNamedByAgent": "GPT-6",
+        "references": [],
+        "alphaRoute": "rendered",
+        "humanEdits": "none",
         "moduleSha256": "e7574b05d57de391332c447c0cf6ae54c6ed3bba7bda601b11d9ffabc942d969",
-        "alphaRoute": "rendered"
+        "modelNamedByAgent": "GPT-6"
       },
       "notes": "Owner approved cell 2 on 2026-12-15. The model is retained as a comparison only. The painted silhouette has 3.7% margin and 12.3% aspect difference."
     }

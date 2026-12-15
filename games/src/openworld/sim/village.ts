@@ -1,15 +1,16 @@
 import { approach, clamp, distance, type Command } from '../../engine/core/game'
-import { advance, carry, complaint, enter, leave, location, nearest, parked, sleep, traffic } from './life'
+import { advance, carry, complaint, enter, leave, location, nearest, parked, resetGuide, sleep, traffic } from './life'
 import { response } from './community'
 import { PhysicsPort } from './physics/port'
 import { boatKind, passable, spot, zone } from './region'
-import { extraStep, monsoon, weather } from './extras'
+import lore from '../content/world/night.json'
+import { answerCall, extraStep, monsoon, weather } from './extras'
 import { day, emit, night, type Village } from './state'
 
 export function swing(w:Village) {
   if(w.swing) return
   w.swing=19;emit(w,'swing')
-  if(w.stage===4&&distance(w,w.guide)<9) { w.guide={x:121,y:183,step:0};w.stage=3;w.waypoint='home' }
+  if(w.stage===4&&distance(w,w.guide)<9) { w.letterDay=day(w);resetGuide(w) }
 }
 export function ride(w:Village) {
   if(w.extras.trip?.kind==='conductor') {emit(w,'interact');return}
@@ -74,17 +75,29 @@ function drive(w:Village,c:Command,physics:PhysicsPort) {
   }
 }
 function guide(w:Village) {
-  if(w.stage===3 && day(w)>w.letterDay && distance(w,spot('home'))<6) advance(w,4)
+  if(w.stage===3 && day(w)>w.letterDay && w.kind==='foot' && distance(w,spot('home'))<6) {
+    resetGuide(w);advance(w,4)
+  }
   if(w.stage!==4) return
-  const path=[[120,208],[120,240],[200,240],[200,300],[200,340]]
-  const g=w.guide,next=path[g.step]
-  if(!next || distance(w,g)>12) return
-  g.x=approach(g.x,next[0]!,1.3/60);g.y=approach(g.y,next[1]!,1.3/60)
-  if(g.x===next[0]&&g.y===next[1]) g.step++
+  const g=w.guide,next=lore.guidePath[g.step]
+  if(!next) return
+  if(distance(w,g)>lore.waitDistance||w.kind!=='foot') {
+    if(w.tick%600===0) emit(w,'guideWait')
+    return
+  }
+  g.x=approach(g.x,next[0]!,lore.pace/60);g.y=approach(g.y,next[1]!,lore.pace/60)
+  if(g.x===next[0]&&g.y===next[1]) {
+    g.step++
+    if(g.step===lore.guidePath.length) emit(w,'hollow')
+    emit(w,'save')
+  }
 }
 function spirits(w:Village) {
-  if(!night(w)) {w.ghosts.length=0;return}
-  w.oil=Math.max(0,w.oil-100/(9.5*3600))
+  if(!night(w)) {
+    if(w.stage===4) resetGuide(w)
+    w.ghosts.length=0;return
+  }
+  w.oil=Math.max(0,w.oil-100/(lore.oilMinutes*3600))
   guide(w)
   if(w.immune>0) w.immune--
   const habitat=zone(w.x,w.y)
@@ -102,18 +115,18 @@ function spirits(w:Village) {
     const d=distance(w,s)
     if(++s.age===1) emit(w,s.kind)
     if(s.kind==='aleya') {
-      if(d<1.2 && w.kind==='nouka') { w.energy--;s.gone=true;emit(w,'hurt') }
+      if(d<1.2 && boatKind(w.kind)&&!w.immune) { w.energy--;w.immune=90;s.gone=true;emit(w,'hurt') }
       continue
     }
     if(s.age<30) continue
     if(w.swing>4&&d<2.5) { s.gone=true;emit(w,'banish');continue }
-    if(s.kind==='thief' && (w.job?.payload!=='fish'||w.oil>0&&d<2.6)) continue
+    if(s.kind==='thief' && (w.job?.payload!=='fish'||w.oil>0&&d<lore.protection)) continue
     if(d<.75 && !w.immune) {
       if(s.kind==='thief') { if(w.job) w.job.spoiled=true;emit(w,'stolen') }
       else {w.energy--;w.immune=90;emit(w,'hurt')}
       s.gone=true;continue
     }
-    if(nearest(w)&&s.kind==='drifter') continue
+    if(s.kind==='drifter'&&((w.stage===4&&distance(w,w.guide)<lore.refuge)||nearest(w))) continue
     const delta=(s.kind==='thief'?2.2:1.1)/Math.max(d,.01)/60
     s.x+=(w.x-s.x)*delta; s.y+=(w.y-s.y)*delta
   }
@@ -122,7 +135,7 @@ function spirits(w:Village) {
 export function storyAction(w:Village,id:string) {
   if(w.stage===1&&id==='ghat'&&night(w)&&w.kind==='nouka') advance(w,2)
   else if(w.stage===2&&id==='hut'&&night(w)) { w.letterDay=day(w);advance(w,3) }
-  else if(w.stage===4&&id==='banyan'&&night(w)&&w.guide.step===5) advance(w,5)
+  else if(w.stage===4&&id==='banyan'&&night(w)&&w.guide.step===lore.guidePath.length) advance(w,5)
   else if(w.stage===5&&id==='clerk'&&!night(w)) advance(w,6)
   else emit(w,'story',w.stage)
 }
@@ -131,7 +144,7 @@ export function step(w:Village,c:Command,physics:PhysicsPort) {
   w.oldX=w.x;w.oldY=w.y
   if(w.swing>0) w.swing--
   if(c.use&&!w.prev.use) ride(w)
-  if(c.act&&!w.prev.act) {
+  if(c.act&&!w.prev.act&&!answerCall(w)) {
     if(night(w)&&w.ghosts.some(s=>!s.gone&&distance(w,s)<3)) swing(w)
     else if(nearest(w)||parked(w)||boatKind(w.kind)||w.extras.trip) emit(w,'interact')
     else if(night(w)) swing(w)

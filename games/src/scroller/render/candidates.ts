@@ -1,24 +1,15 @@
-import type { Painter } from '../../engine/render/batch'
-import page from '../assets/atlas-ch1-2x-0.webp'
+import { paintings } from '../../engine/render/paintings'
 import frames from '../assets/atlas-ch1-2x.json'
 
-// Only the painted rows approved by the owner are eligible for the story.
-// Frame bounds are always read from the packer's map.
-export async function approvedArt() {
-  const image=new Image()
-  image.src=page
-  await image.decode()
-  const samples:Record<string,Painter>={}
-  for(const [id,data] of Object.entries(frames.frames)) {
-    if(data.page!==0||data.status!=='approved') continue
-    const {x,y,w,h}=data.frame
-    samples[id]=c=>c.drawImage(image,x,y,w,h,0,0,128,128)
-  }
-  return samples
+const pages=import.meta.glob<string>('../assets/atlas-ch1-2x-*.webp',{eager:true,import:'default',query:'?url'})
+export function approvedArt() {
+  return paintings([frames],pages)
 }
 export function portrait(host:HTMLElement) {
-  const {frame}=frames.frames['anchor-sv-boy']
-  const {w,h}=frames.meta.pages[0]!
+  const {frame,page:index,status}=frames.frames['anchor-sv-boy']
+  const {w,h,image}=frames.meta.pages[index]!
+  const page=pages['../assets/'+image]
+  if(status!=='approved'||!page) return
   const art=document.createElement('div')
   art.setAttribute('aria-hidden','true')
   Object.assign(art.style,{position:'absolute',left:'6%',bottom:'12%',height:'min(25vh,35vw)',zIndex:'-1',

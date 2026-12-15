@@ -54,6 +54,19 @@ function rickshaw(c:Brush) {
 }
 export const paint:Record<string,Painter>={
   ...effects,house:hut,ground,rickshaw,'anchor-sv-rickshaw':rickshaw,
+  'anchor-sv-house':hut,
+  'anchor-sv-banana':c=>{
+    for(const x of [60,67]) line(c,'#788544',7,x,126,62,36)
+    for(const [x,y] of [[4,60],[21,23],[46,6],[96,9],[124,43],[120,81],[18,95]] as const) {
+      const dx=x-63,dy=y-46
+      c.save();c.translate(63,46);c.rotate(Math.atan2(dy,dx));c.scale(Math.hypot(dx,dy)/55,1)
+      shape(c,'#537742','M0 0 Q18 -25 55 0 Q40 3 32 9 L26 5 L28 10 Q10 13 0 0Z','#234a3c')
+      line(c,'#acc05e',1.4,0,0,29,-3,53,0);c.restore()
+    }
+    for(let i=0;i<7;i++) ellipse(c,72+i%2*5,53+i*2.7,3,6,'#9fba49',ink,.4)
+  },
+  'anchor-sv-bank':c=>{c.scale(1,4);ground(c)},
+  'anchor-sv-jar':c=>paint.jar!(c),
   sky:c=>gradient(c,'#23345c','#526895','#b88177','#e7ad73'),
   dawn:c=>gradient(c,'#606e9c','#be8e9a','#ffc784','#ffefc2'),
   river:c=>gradient(c,'#6299a3','#52788b','#325770','#263d54'),

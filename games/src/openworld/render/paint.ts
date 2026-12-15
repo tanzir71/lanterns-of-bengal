@@ -21,6 +21,18 @@ export function signboards(spots:{id:string,name:{en:string,bn:string}}[],lang:'
 }
 export const paint:Record<string,Painter>={
   ...effects,...transport,
+  'anchor-ow-rickshaw':transport['veh-rickshaw']!,
+  'anchor-ow-nouka':transport['veh-nouka']!,
+  'anchor-ow-person':transport['ped-player']!,
+  guide:c=>{
+    // White shoulders, folded cloth and an empty collar seen from above.
+    shape(c,'#95b6b8','M32 14 Q64 21 94 14 Q117 26 115 56 L92 64 99 112 71 107 60 123 35 113 39 65 10 57 Q8 27 32 14Z','#365262',4)
+    shape(c,'#d7e6d8','M21 51 Q12 3 65 13 Q113 5 108 51 L90 39 87 98 61 107 40 102 44 37Z')
+    ellipse(c,64,29,15,11,'#223848','#b0cbcb')
+    line(c,'#84a5a2',4,49,36,66,59,83,37)
+    line(c,'#72948e',4,68,57,62,97)
+    line(c,'#f0e1bd',9,98,45,113,19)
+  },
   'veh-easybike':c=>{
     transport['veh-rickshaw']!(c)
     block(c,'#235755',11,38,106,74);block(c,'#789e6e',13,39,102,11)
@@ -48,7 +60,8 @@ export const paint:Record<string,Painter>={
     block(c,'#b6996b',0,0,128,128)
     for(let i=0;i<100;i++) ellipse(c,i*23%128, i*i*7%127, .8+i%4,.6, i%3?'#d9c08c':'#986f50')
   },
-  paddy:c=>{
+  'anchor-ow-paddy':c=>paint.meadow!(c),
+  meadow:c=>{
     block(c,'#819752',0,0,128,128)
     for(let i=0;i<140;i++) {
       const x=i*61%127,y=i*i*19%131
@@ -81,7 +94,7 @@ export const paint:Record<string,Painter>={
     }
     for(let i=0;i<15;i++) ellipse(c,62+Math.sin(2.4*i)*i*3,64+Math.cos(2.4*i)*i*3,2,3,'#d29e43')
   },
-  palm:c=>{
+  'anchor-ow-palm':c=>{
     for(let i=0;i<11;i++) {
       c.save();c.translate(64,64);c.rotate(i*2.4)
       shape(c,i%2?'#365b3c':'#547636','M0 0Q26 -25 61 3Q25 13 0 0Z')
@@ -90,7 +103,7 @@ export const paint:Record<string,Painter>={
       c.restore()
     }
   },
-  roof:c=>{
+  'anchor-ow-tin':c=>{
     for(let x=0;x<128;x+=4) {
       block(c,'#c7d2cc',x,0,4,128)
       block(c,'#ffffff',x,0,1,128)
