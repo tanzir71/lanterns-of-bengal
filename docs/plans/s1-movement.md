@@ -34,6 +34,7 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 ## Progress
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log

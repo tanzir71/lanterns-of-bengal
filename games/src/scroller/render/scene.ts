@@ -1,15 +1,15 @@
 import { OrthographicCamera } from 'three'
 import { approach, clamp } from '../../engine/core/game'
-import { atlas } from '../../engine/render/batch'
+import { atlas, type Painter } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
 import { base, width } from '../content/routes'
-import { feet, radius, type Walk } from '../sim/world'
+import { blocked, feet, puzzleGate, radius, wickX, type Walk } from '../sim/world'
 import { figure } from './rig'
 import { paint } from './paint'
 import { transport } from '../../engine/render/street'
 
-export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}) {
-  const stage=new Stage(canvas,atlas({...paint,...transport}),quality)
+export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},study?:Record<string,Painter>) {
+  const stage=new Stage(canvas,atlas({...paint,...transport,...study}),quality)
   const camera=new OrthographicCamera(-1,1,1,-1,.1,160)
   const b=stage.sprites, m=stage.mask
   let cx=0,cy=0, last=0, face=1, look=0, zoom=1, viewW=0,viewH=0
@@ -78,6 +78,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       const tile=w.route.chunks[i]
       if(!tile||tile==='ferry'||tile==='moving') continue
       const hut=i%4===0||chapter===5&&i%2===0
+      const parked=chapter===5?i%3===1:i%11===1&&chapter!==4
       if(hut) {
         b.put('house',at+237,-base,-4,chapter===5?340:305,202,0,0,0xd6bfac,1,.5,0)
         for(const dx of [-77,77]) {
@@ -91,6 +92,8 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       if(chapter===4) b.put('grove',at+39,-base,-4,245,526,0,0,0x929e78,.9,.5,0)
       if(tile==='rope') rect(at+206,base-212,5,285,0xb4985d)
       for(let j=0;j<4;j++) b.put('reeds',at+50+j*109,-base,-3,110,45+20*Math.sin(i+j),0,0,0xb3c793,1,.5,0)
+      if(parked&&['lane','stile','bank','steps'].includes(tile))
+        b.put('anchor-sv-rickshaw',at+334,-base+6,-2,192,128,0,0,0xffeddb,1,.5,0)
     }
     for(const g of w.ground) {
       if(!visible(g.x,560)) continue
@@ -108,6 +111,22 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
         for(let k=0;k<n;k++) b.put('ground',g.x+k*g.w/n,-g.y,0,g.w/n+.6,300,0,0,0xffffff,1,0,1)
       }
       if(g.tile==='marsh'&&g.y>base) rect(g.x+g.w/2,base+8,g.w,32,0x5096b2,.55)
+    }
+    if(w.order.length&&visible(puzzleGate,520)) {
+      for(const [i,slot] of w.order.entries()) {
+        const px=wickX(slot),py=base-87,lit=i<w.wicksLit
+        rect(px,py+34,6,79,0x895239)
+        b.put('lamp',px,-py,2,32,43,0,0,lit?0xffcd74:0x84757b)
+        if(lit) { stage.pool.add(px,-py,2,131,0xffaa43);orb(px,py,99,0xffa738,.63) }
+        if(i===w.wicksLit) for(let j=0;j<7;j++) {
+          const t=clock*2+j*.897
+          const xx=px+Math.cos(t)*24,yy=py-41+Math.sin(t)*14
+          m.put('disc',xx,-yy,4,4,5,0,0,0xffff86)
+          orb(xx,yy,21,0xffec6c,.72)
+        }
+      }
+      rect(puzzleGate+7,base-88,9,176,0x886037)
+      for(let j=0;j<3;j++) rect(puzzleGate+30,base-(blocked(w)?28:145)-j*11,78,8,0xc9974c)
     }
     if(!w.gate) {
       for(let i=0;i<4;i++) rect(1225+i*13,base-46,8,92,0xab703b)
@@ -156,9 +175,12 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     const lamp=figure(stage,x,y,w.face,1,feet(w)?w.walk/16:0,w,w.invuln&&w.tick%14<7?0xff7040:0xffffff)
     stage.pool.add(lamp.x,lamp.y,4,radius(w),0xffc272,1.25)
     if(art) {
-      b.put('rickshaw',x+224,-base,0,210,205,0,0,0xffffff,1,.5,0)
-      b.put('veh-rickshaw',x+436,-base,0,94,205,0,0,0xffffff,1,.5,0)
-      stage.pool.add(x+224,-base+80,0,170)
+      if(study?.['anchor-sv-boy']) b.put('anchor-sv-boy',x+76,-base,0,29,116,0,0,0xffffff,1,.5,0)
+      const side=study?.['anchor-sv-rickshaw.side']?'anchor-sv-rickshaw.side':'anchor-sv-rickshaw'
+      const top=study?.['anchor-sv-rickshaw.top']?'anchor-sv-rickshaw.top':'veh-rickshaw'
+      b.put(side,x+228,-base,0,192,128,0,0,0xffffff,1,.5,0)
+      b.put(top,x+402,-base,0,88,193,0,0,0xffffff,1,.5,0)
+      stage.pool.add(x+228,-base+80,0,170)
     }
     for(let i=0;i<32;i++) {
       const fx=left+((i*251-cx+Math.sin(i+clock*.6)*24)%viewW+viewW)%viewW,fy=base-18-(i*51%142)+Math.sin(clock+i)*14

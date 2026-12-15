@@ -1,7 +1,8 @@
 import { approach, clamp, distance, type Command } from '../../engine/core/game'
 import { advance, complaint, enter, leave, location, nearest, parked, sleep, traffic } from './life'
 import { PhysicsPort } from './physics/port'
-import { passable, spot, zone } from './region'
+import { boatKind, passable, spot, zone } from './region'
+import { extraStep, monsoon, weather } from './extras'
 import { day, emit, night, type Village } from './state'
 
 export function swing(w:Village) {
@@ -10,6 +11,7 @@ export function swing(w:Village) {
   if(w.stage===4&&distance(w,w.guide)<9) { w.guide={x:121,y:183,step:0};w.stage=3;w.waypoint='home' }
 }
 export function ride(w:Village) {
+  if(w.extras.trip?.kind==='conductor') {emit(w,'interact');return}
   if(w.kind!=='foot') { leave(w);return }
   const vehicle=parked(w)
   if(vehicle) enter(w,vehicle.kind,vehicle)
@@ -26,12 +28,12 @@ function bell(w:Village,c:Command) {
   if(w.ring>0) w.ring--
 }
 function drive(w:Village,c:Command,physics:PhysicsPort) {
-  const data=w.vehicles[w.kind], foot=w.kind==='foot',boat=w.kind==='nouka'
+  const data=w.vehicles[w.kind], foot=w.kind==='foot',boat=boatKind(w.kind)
   let mag=Math.min(1,Math.hypot(c.x,c.y))
   const goal=Math.atan2(c.x,c.y)
   const turn=Math.atan2(Math.sin(goal-w.heading),Math.cos(goal-w.heading))
   const speed=(foot&&c.run?11:w.job?data.loaded:data.speed)/3.6
-  const mass=w.job?.payload==='bricks'?.68:1
+  const mass=(w.job?.payload==='bricks'?.68:1)*(weather(w)===3?.78:1)
   if(mag>.05) {
     if(foot) w.heading=goal
     else {
@@ -44,15 +46,16 @@ function drive(w:Village,c:Command,physics:PhysicsPort) {
   const prev=w.speed
   w.speed=approach(w.speed,target,(w.speed>target?data.brake:data.accel*mass)/60)
   if(w.job&&prev-w.speed>.075&&prev>2) w.job.mood=Math.max(0,w.job.mood-.12)
-  const traction=data.grip*.42
+  const traction=data.grip*(weather(w)>1?.29:.42)
   w.vx+=(Math.sin(w.heading)*w.speed-w.vx)*traction
   w.vy+=(Math.cos(w.heading)*w.speed-w.vy)*traction
   const current=boat?.6*clamp((100-w.y)/14,0,1):0
   const next=physics.move(w,{x:w.vx+current,y:w.vy},data.radius,w.cars)
   let bump=next.bump
-  if(passable(next.x,w.y,w.kind)) w.x=next.x
+  const wet=monsoon(w)
+  if(passable(next.x,w.y,w.kind,wet)) w.x=next.x
   else {bump=true; w.vx=0}
-  if(passable(w.x,next.y,w.kind)) w.y=next.y
+  if(passable(w.x,next.y,w.kind,wet)&&!(w.extras.bamboo>0&&Math.abs(w.x-150)<7&&Math.abs(next.y-302)<.55)) w.y=next.y
   else {bump=true; w.vy=0}
   w.walk+=Math.hypot(w.x-w.oldX,w.y-w.oldY)
   if(w.bump>0) w.bump--
@@ -128,7 +131,7 @@ export function step(w:Village,c:Command,physics:PhysicsPort) {
   if(c.use&&!w.prev.use) ride(w)
   if(c.act&&!w.prev.act) {
     if(night(w)&&w.ghosts.some(s=>!s.gone&&distance(w,s)<3)) swing(w)
-    else if(nearest(w)||parked(w)) emit(w,'interact')
+    else if(nearest(w)||parked(w)||boatKind(w.kind)||w.extras.trip) emit(w,'interact')
     else if(night(w)) swing(w)
     else if(w.kind!=='foot') leave(w)
     else emit(w,'interact')
@@ -138,7 +141,7 @@ export function step(w:Village,c:Command,physics:PhysicsPort) {
     w.ghosts=w.ghosts.filter(s=>s.kind!=='thief')
     w.job.pay=Math.round(w.job.pay*.8);w.job.payload='basket'
   }
-  bell(w,c);traffic(w);drive(w,c,physics);spirits(w)
+  bell(w,c);traffic(w);if(w.extras.trip?.kind!=='conductor') drive(w,c,physics);spirits(w);extraStep(w)
   if(w.tick%1800===0) emit(w,'save')
   w.prev={...c}
 }

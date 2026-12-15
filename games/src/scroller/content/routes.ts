@@ -1,3 +1,6 @@
+import char1 from './scenes/char-1.json'
+import char2 from './scenes/char-2.json'
+import char3 from './scenes/char-3.json'
 import chunks from './chunks.json'
 import feel from './feel.json'
 import s0 from './scenes/walk-01.json'
@@ -24,11 +27,14 @@ import s19 from './scenes/walk-20.json'
 export { feel }
 export const terrain: Record<string,number[][]> = chunks
 export type Route = typeof s0
-export const routes: Route[] = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19]
+export const routes: Route[] = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, char1, char2, char3]
 export const chapters = [
   { en:'Shondha', bn:'সন্ধ্যা' }, { en:'Ghat', bn:'ঘাট' }, { en:'Beel', bn:'বিল' },
-  { en:'Bash bagan', bn:'বাঁশবাগান' }, { en:'Bhor', bn:'ভোর' },
+  { en:'Bash bagan', bn:'বাঁশবাগান' }, { en:'Bhor', bn:'ভোর' }, { en:'The island lamps', bn:'চরের বাতি' },
 ]
+export const lanternOrders:Record<string,number[]> = {
+  'char-1':[0,1,2], 'char-2':[1,0,2], 'char-3':[2,0,1],
+}
 export const width = 540
 export const base = 406
 export const yard: Route = { ...s0, id:'yard', chunks:['steps','gap','pier','moving','high','rope','ferry','lane'],

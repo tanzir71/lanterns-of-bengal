@@ -186,7 +186,7 @@ export function hud(game: GameId) {
         for (const text of [ui.info, ui.disclosure, ui.fonts]) el('div', p, t(text))
         el('div', p, 'three.js · Planck · inkjs · idb-keyval · ' + build)
         creditsBlock?.(p)
-        link(p, t(ui.original), '../')
+        if(!document.querySelector('link[rel="manifest"]')&&!import.meta.env.DEV) link(p, t(ui.original), '../')
         const other = game === 'scroller' ? 'openworld' : 'scroller'
         link(p, t(ui[other]), '../' + other + '/')
       }, pause)

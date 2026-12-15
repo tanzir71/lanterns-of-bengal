@@ -2,17 +2,19 @@ import { distance, type Point } from '../../engine/core/game'
 import { button, el, options, slider, t, type HUD } from '../../engine/platform/hud'
 import { download } from '../../engine/platform/storage'
 import { ui, type Words } from '../../engine/platform/words'
-import { map, region, route, spot } from '../sim/region'
+import { monsoon, stop } from '../sim/extras'
+import { extent, map, region, route, spot } from '../sim/region'
 import type { Village } from '../sim/state'
 import strings from '../content/strings/play.json'
+import expanded from '../content/strings/estuary.json'
 import './village.css'
 
-const messages:Record<string,Words>=strings
+const messages:Record<string,Words>={...strings,...expanded}
 export const text=(k:string)=>t(messages[k]??region.spots.find(s=>s.id===k)?.name??{en:k,bn:k})
 const unit=(v:number)=>Math.round(v*10)/10
 const box=(x:number,y:number,w:number,d:number,fill:string)=>
   '<rect x="'+x+'" y="'+(448-y-d)+'" width="'+w+'" height="'+d+'" fill="'+fill+'"/>'
-const ground=box(0,0,576,448,'#768755')+
+const ground=box(0,0,extent,448,'#768755')+
   region.water.map(([x=0,y=0,bx=0,by=0])=>box(x,y,bx-x,by-y,'#37677a')).join('')+
   box(190,30,120,30,'#c5a36a')+
   map.roads.map(r=>box(r.x-r.w/2,r.y-r.d/2,r.w,r.d,r.kind==='brick'?'#bb7750':'#c0aa79')).join('')+
@@ -23,8 +25,9 @@ function drawing(parent:HTMLElement) {
   svg.innerHTML=ground+'<g></g><polyline fill="none" stroke="#ffcf54" stroke-width="2.3"/><circle fill="#fff7d1" stroke="#281c29"/>'
   const player=svg.querySelector('circle')!,points=svg.querySelector('g')!,track=svg.querySelector('polyline')!
   return (w:Village,path:Point[],full:boolean)=>{
-    svg.setAttribute('viewBox',full?'0 0 576 448':[w.x-47,448-w.y-47,94,94].join(' '))
-    points.innerHTML=region.spots.map(p=>'<circle fill="'+(p.id===(w.job?.to??w.waypoint)?'#ffd24f':'#e6d6ad')+
+    const origin=Math.max(0,Math.min(extent-576,spot(w.waypoint).x-288))
+    svg.setAttribute('viewBox',full?[origin,0,576,448].join(' '):[w.x-47,448-w.y-47,94,94].join(' '))
+    points.innerHTML=region.spots.map(p=>'<circle fill="'+(p.id===stop(w)?'#ffd24f':'#e6d6ad')+
       '" cx="'+p.x+'" cy="'+(448-p.y)+'" r="'+(full?4.7:1.7)+'"/>').join('')
     track.setAttribute('points',path.map(p=>unit(p.x)+','+unit(448-p.y)).join(' '))
     player.setAttribute('cx',String(w.x));player.setAttribute('cy',String(448-w.y))
@@ -38,12 +41,13 @@ export function navigatorMap(h:HUD,get:()=>Village) {
   let path:Point[]=[], last='',target=spot('ghat')
   function refresh(force=false) {
     const w=get()
-    const key=[w.kind,w.job?.to??w.waypoint,Math.floor(w.x/6),Math.floor(w.y/6)].join(':')
+    const key=[w.kind,stop(w),Math.floor(w.x/6),Math.floor(w.y/6),monsoon(w)].join(':')
     if(force||last!==key) {
-      target=spot(w.job?.to??w.waypoint)
-      path=route(w,target,w.kind)
+      target=spot(stop(w))
+      path=route(w,target,w.kind,monsoon(w))
       last=key
     }
+    radar.hidden=w.extras.confusion>0
     if(force||w.tick%5===0) draw(w,path,false)
     return t(target.name)+' · '+Math.round(distance(w,target))+' m'
   }
@@ -64,7 +68,8 @@ export function navigatorMap(h:HUD,get:()=>Village) {
       let drag=false
       function point(e:PointerEvent) {
         const r=panel.getBoundingClientRect()
-        const pt={x:Math.round((e.clientX-r.left)/r.width*576),y:Math.round((r.bottom-e.clientY)/r.height*448)}
+        const origin=Math.max(0,Math.min(extent-576,spot(w.waypoint).x-288))
+        const pt={x:origin+Math.round((e.clientX-r.left)/r.width*576),y:Math.round((r.bottom-e.clientY)/r.height*448)}
         if(editor) Object.assign(spot(w.waypoint),pt)
         else {
           const s=ids.reduce((a,b)=>distance(pt,a)<distance(pt,b)?a:b)

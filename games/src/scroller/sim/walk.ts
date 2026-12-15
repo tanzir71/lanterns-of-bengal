@@ -1,16 +1,17 @@
 import { approach, clamp, type Command } from '../../engine/core/game'
 import { base, width } from '../content/routes'
-import { areaAt, emit, feet, loseCargo, moveTo, radius, wake, type Walk } from './world'
+import { areaAt, blocked, emit, feet, loseCargo, moveTo, puzzleGate, radius, wake, wickAt, type Walk } from './world'
 import { bank, disembark, travel } from './move'
 
 export function action(w:Walk) {
   const area=areaAt(w), lamp=w.lamps[area]!
+  if(w.dropAt>=0&&Math.abs(w.dropAt-w.x)<60) return 'pick'
   if(w.x>=w.end-60) return 'deliver'
   if(!w.gate&&w.x>=1130) return 'open'
+  if(blocked(w)&&wickAt(w)!==undefined) return 'kindle'
   if(bank(w)) return 'ashore'
   if(!lamp.lit && Math.abs(w.x-lamp.x)<=72) return 'light'
   if(w.route.chunks[area]==='rope' && w.x-area*width>54 && w.x-area*width<180) return 'rope'
-  if(w.dropAt>=0&&Math.abs(w.dropAt-w.x)<60) return 'pick'
   return 'swing'
 }
 const safe = (w:Walk,x:number) => w.lamps.some(l=>l.lit && Math.abs(x-l.x)<120)
@@ -33,6 +34,13 @@ function startAction(w:Walk) {
   w.action=0
   switch(kind) {
     case 'deliver': return deliver(w)
+    case 'kindle': {
+      if(wickAt(w)!==w.order[w.wicksLit]) { emit(w,'wrong'); return }
+      w.wicksLit++
+      emit(w,'lamp')
+      if(!blocked(w)) emit(w,'opened')
+      return
+    }
     case 'open': w.gate=true; emit(w,'open'); return
     case 'ashore': disembark(w); return
     case 'light': {
@@ -165,4 +173,5 @@ export function tick(w:Walk,c:Command) {
 export function teleport(w: Walk,x:number,y:number) {
   moveTo(w,clamp(x,14,w.length-14),y)
   if(w.x>1210) w.gate=true
+  if(w.x>=puzzleGate) w.wicksLit=w.order.length
 }

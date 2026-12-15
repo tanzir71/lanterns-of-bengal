@@ -1,9 +1,13 @@
 import { idle, type Signal, type Point } from '../../engine/core/game'
-import vehicles from '../content/vehicles.json'
-import economy from '../content/economy.json'
+import baseVehicles from '../content/vehicles.json'
+import baseEconomy from '../content/economy.json'
+import islands from '../content/islands.json'
+import { additions } from './extras'
 import gigs from '../content/gigs/templates.json'
 import { region, spot, zone } from './region'
 export { vehicles, economy, gigs }
+const vehicles={...baseVehicles,...islands.vehicles}
+const economy={...baseEconomy,buy:{...baseEconomy.buy,...islands.buy},rent:{...baseEconomy.rent,...islands.rent}}
 export type Vehicle=keyof typeof vehicles
 export type Work=keyof typeof gigs
 export type Job={type:Work,from:string,to:string,payload:string,pay:number,mood:number,started:number,count:number,spoiled:boolean}
@@ -25,7 +29,8 @@ export function create(seed=17,yard=false,stress=false) {
   return {
     x,y,oldX:x,oldY:y,heading:0,speed:0,vx:0,vy:0,kind:'foot' as Vehicle,tick:0,rng:seed,
     seconds:420,prev:idle(),events:[] as Signal[],yard,stress,
-    owned:['foot'] as Vehicle[],expiry:{foot:0,bicycle:0,rickshaw:0,nouka:0},
+    owned:['foot'] as Vehicle[],expiry:Object.fromEntries(Object.keys(vehicles).map(k=>[k,0])) as Record<Vehicle,number>,
+    extras:additions(),
     parked:[{kind:'bicycle' as Vehicle,x:108,y:118},{kind:'rickshaw' as Vehicle,x:113,y:118},{kind:'nouka' as Vehicle,x:110,y:98}],
     vehicles:structuredClone(vehicles),cash:economy.start,job:null as Job|null,standing:{majhi:0,middle:0,pal:0,bazaar:0},
     trouble:0,fine:0,complaint:0,wear:0,bump:0,bell:0,ring:0,beeps:0,energy:3,oil:100,immune:0,swing:0,
@@ -45,10 +50,12 @@ export function named(w:Village) {
 }
 export function migrate(data:unknown,v:number):Village {
   const w=data as Village
-  if(!w||![w.x,w.y,w.seconds,w.cash,w.tick].every(Number.isFinite)||w.x<0||w.y<0||w.x>576||w.y>448||
+  if(!w||![w.x,w.y,w.seconds,w.cash,w.tick].every(Number.isFinite)||w.x<0||w.y<0||w.x>2400||w.y>448||
       !Object.hasOwn(vehicles,w.kind)||w.cash<0||!Array.isArray(w.owned)||w.owned.some(k=>!Object.hasOwn(vehicles,k))) throw Error('village')
   const base=create()
   const out={...base,...w}
+  out.vehicles={...vehicles,...w.vehicles};out.expiry={...base.expiry,...w.expiry}
+  out.extras={...base.extras,...w.extras}
   if(v===1) {out.assists={...base.assists,...w.assists};out.tip=w.stage*.02}
   if(![out.parked,out.cars,out.crowd,out.ghosts].every(Array.isArray)||!out.standing||!out.expiry||
       !out.assists||!out.vehicles||!out.guide||out.job&&!Object.hasOwn(gigs,out.job.type)) throw Error('save')

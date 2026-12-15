@@ -77,13 +77,13 @@ export function audio(files: Record<string,string>, table:Manifest, levels:Level
   })
   const aliases:Record<string,string>={double:'bell',long:'bell',wake:'handle',water:'board',save:'handle',deliver:'paid',
     memory:'jar',can:'lamp',aleya:'drifter',spring:'bump',glint:'jar',accepted:'handle',bamboo:'board',caller:'drifter'}
-  function effect(event:string) {
+  function effect(event:string,rate=1) {
     const id='sfx-'+(aliases[event]??event)
     const sound=buffers.get(id),row=table[id]
     if(!ctx||!sound||!row||voices.size>=12) return
     const src=ctx.createBufferSource(),v=ctx.createGain()
     src.buffer=sound;v.gain.value=row.gain
-    if(event==='long') src.playbackRate.value=.74
+    src.playbackRate.value=rate*(event==='long'?.74:1)
     src.connect(v).connect(['jar','paid','handle'].includes(event)?ui:world)
     voices.add(src)
     src.onended=()=>{voices.delete(src);v.disconnect();src.disconnect()}

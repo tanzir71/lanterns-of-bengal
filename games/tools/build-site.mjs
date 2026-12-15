@@ -133,7 +133,7 @@ const gameCards = GAMES.map((game) => {
 }).join('\n    ');
 
 const reviewBlock = reviewSheets.length
-  ? `<h2>Art to approve</h2>\n  <ul>\n    ` + reviewSheets.map((file) =>
+  ? `<h2>Art studies</h2>\n  <ul>\n    ` + reviewSheets.map((file) =>
       `<li><div><strong>${escapeHtml(file.replace(/\.[a-z]+$/i, ''))}</strong></div>` +
       `<a class="plain" href="review/${encodeURIComponent(file)}?v=${short}">View</a></li>`).join('\n    ') + '\n  </ul>\n\n  '
   : '';
@@ -215,7 +215,7 @@ ${typography ? `<link rel="stylesheet" href="../${APP_DIR}/${typography}">` : ''
   </ul>
 
   ${reviewBlock}<h2>What to try</h2>
-  <p>Development preview with smooth, code-drawn artwork. English and বাংলা are available in both games. The campaign and village have separate saves.</p>
+  <p>Development preview in English and বাংলা. The two games have separate saves. The char, market, transit and city visits below leave your saved campaigns untouched.</p>
   <ul class="log">
     ${milestoneRows}
   </ul>

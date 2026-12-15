@@ -34,6 +34,7 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 ## Progress
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
@@ -46,7 +47,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The Dolil sequence uses Ink knots and a village state machine. Follow the story from home through five crossings, the letter, the guide and the clerk. The story has text cards. Portrait art and the Suno score remain outstanding.
+The Dolil sequence uses Ink knots and a village state machine. Follow the story from home through five crossings, the letter, the guide and the clerk. The story cards include original SVG river, lantern, banyan and deed illustrations. Portrait art and the Suno score remain outstanding.
 
 ## Unverified
 

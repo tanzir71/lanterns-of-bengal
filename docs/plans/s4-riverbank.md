@@ -34,6 +34,7 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 ## Progress
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
@@ -46,7 +47,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The riverbank uses layers of sky, water, palms, houses, grass and paths. The renderer draws the character by articulated parts. The code paintings remain provisional pending art direction. Music is pending selection.
+The riverbank uses layers of sky, water, palms, houses, grass and paths. The painted boy appears on the title screen, in the notebook and at rest. The approved rickshaw appears in the notebook and along the path. The moving rig and environmental paintings remain provisional. Music is pending selection.
 
 ## Unverified
 

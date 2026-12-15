@@ -53,7 +53,7 @@ function rickshaw(c:Brush) {
   line(c,'#ffc753',3,14,23,58,29)
 }
 export const paint:Record<string,Painter>={
-  ...effects,house:hut,ground,rickshaw,
+  ...effects,house:hut,ground,rickshaw,'anchor-sv-rickshaw':rickshaw,
   sky:c=>gradient(c,'#23345c','#526895','#b88177','#e7ad73'),
   dawn:c=>gradient(c,'#606e9c','#be8e9a','#ffc784','#ffefc2'),
   river:c=>gradient(c,'#6299a3','#52788b','#325770','#263d54'),
@@ -105,10 +105,10 @@ export const paint:Record<string,Painter>={
     line(c,'#f2b249',4,36,38,48,76)
   },
   cloth:c=>{
-    shape(c,'#268080','M23 4 100 4 117 112 94 124 35 115 6 120Z',ink,4)
-    for (let i=0;i<4;i++) line(c,'#9ac9ac',2,19+23*i,8,13+i*29,113)
-    for (let i=1;i<6;i++) line(c,'#acca9b',2,20-i*2,18*i,100+i*2,18*i+3)
-    line(c,'#20494a',8,14,107,108,110)
+    shape(c,'#3f405d','M23 4 100 4 117 112 94 124 35 115 6 120Z',ink,4)
+    for (let i=0;i<4;i++) line(c,'#9b82a2',2,19+23*i,8,13+i*29,113)
+    for (let i=1;i<6;i++) line(c,'#9486a4',2,20-i*2,18*i,100+i*2,18*i+3)
+    line(c,'#252b45',8,14,107,108,110)
   },
   arm:c=>{line(c,ink,52,58,22,67,102);line(c,skin,42,58,22,67,102);ellipse(c,67,104,28,20,skin)},
   foot:c=>{line(c,ink,46,43,21,44,100);line(c,skin,38,43,21,44,100);line(c,skin,25,44,105,99,107);line(c,ink,12,25,119,111,119);line(c,'#3e4541',9,61,95,75,118)},

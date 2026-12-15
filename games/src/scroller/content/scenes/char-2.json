@@ -1,0 +1,67 @@
+{
+  "id": "char-2",
+  "chapter": 6,
+  "bonus": false,
+  "name": {
+    "en": "Reeds in the wind",
+    "bn": "বাতাসে নলখাগড়া"
+  },
+  "item": "mango",
+  "request": {
+    "en": "Bring supper along the high path.",
+    "bn": "উঁচু পথে রাতের খাবার নিয়ে যাও।"
+  },
+  "memory": {
+    "en": "In the reeds, the wind sounds like rain.",
+    "bn": "নলখাগড়ায় বাতাস যেন বৃষ্টি।"
+  },
+  "jars": [
+    3,
+    18,
+    30
+  ],
+  "keepsake": 34,
+  "chunks": [
+    "lane",
+    "bank",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "ferry",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "lane"
+  ],
+  "threats": []
+}

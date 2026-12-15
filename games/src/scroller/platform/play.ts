@@ -6,8 +6,9 @@ import { ui } from '../../engine/platform/words'
 import { chapters, path, routes, yard, type Route } from '../content/routes'
 import { names } from '../content/strings/play'
 import { riverScene } from '../render/scene'
-import { choose, feet, fresh, loadProgress, makeWorld, type Difficulty, type Progress } from '../sim/world'
+import { blocked, choose, feet, fresh, loadProgress, makeWorld, puzzleStart, type Difficulty, type Progress } from '../sim/world'
 import { action, goals, teleport, tick } from '../sim/walk'
+import { panel } from './panel'
 import { workshop } from './tools'
 import { audio, attribution } from '../../engine/platform/audio'
 import table from '../assets/audio/audio.json'
@@ -31,12 +32,13 @@ export async function play(scene:string) {
   const disk=saves('lob-sc',1,loadProgress)
   const store={...disk,write:(p:Progress,slot=0)=>sandbox?Promise.resolve():disk.write(p,slot)}
   let progress=sandbox?fresh():await store.read().catch(()=>{h.toast(ui.failed);return undefined})??fresh()
-  if(requested>=0) { sandbox=true;progress=fresh();choose(progress,requested);progress.unlocked=requested }
+  if(requested>=0) { sandbox=true;progress=fresh();choose(progress,requested);progress.unlocked=Math.min(14,requested) }
   const labs:Record<string,Route>={yard,path,art:{...path,id:'art'},endless:endless(21)}
   if(labs[scene]) progress=fresh()
   let world=makeWorld(labs[scene]??routes[progress.current]!,progress)
   if(scene==='art') teleport(world,186,406)
-  const view=riverScene(h.canvas,h.quality)
+  const art=await import('../render/candidates').then(m=>m.approvedArt()).catch(()=>undefined)
+  const view=riverScene(h.canvas,h.quality,art)
   const act=h.add('act'),jump=h.add('jump'),drop=h.add('drop')
   const save=()=>{ if(!sandbox) void store.write(progress).catch(()=>h.toast(ui.failed)) }
   function load(i:number,restart=true) {
@@ -49,6 +51,21 @@ export async function play(scene:string) {
   }
   function book(all=false) {
     h.modal(t(ui.book),p=>{
+      panel(p,world.route.chapter)
+      if(art) {
+        const row=el('div',p,'','row')
+        row.style.justifyContent='center'
+        for(const [id,width,height] of [['anchor-sv-boy',29,116],['anchor-sv-rickshaw',192,128]] as const) {
+          const paint=art[id]
+          if(!paint) continue
+          const canvas=el('canvas',row)
+          canvas.width=width*2; canvas.height=height*2
+          Object.assign(canvas.style,{position:'static',width:width+'px',height:'auto',zIndex:'auto',maxWidth:'70%',flex:'0 1 auto'})
+          const ctx=canvas.getContext('2d')!
+          ctx.scale(canvas.width/128,canvas.height/128)
+          paint(ctx)
+        }
+      }
       el('div',p,label('memory')+' · '+progress.memories.filter(i=>i<15).length+'/15')
       for(let chapter=0;chapter<5;chapter++) {
         const ids=[chapter*3,chapter*3+1,chapter*3+2]
@@ -62,6 +79,14 @@ export async function play(scene:string) {
             load(i,i!==progress.current||world.finish)
           })
           b.disabled=!enabled
+          if(progress.memories.includes(i)) el('div',p,t(route.memory))
+        }
+      }
+      if(progress.finished || all) {
+        el('strong',p,'6 · '+t(chapters[5]!))
+        for(const i of [20,21,22]) {
+          const route=routes[i]!
+          button(p,t(route.name),()=>load(i)).disabled=!all&&i>20&&progress.wicks[i-1]===undefined
           if(progress.memories.includes(i)) el('div',p,t(route.memory))
         }
       }
@@ -81,6 +106,7 @@ export async function play(scene:string) {
     save()
     const current=progress.current
     h.modal(t(world.route.name),p=>{
+      panel(p,world.route.chapter)
       el('div',p,progress.lost?label('lost'):t(world.route.memory))
       score(p)
       if(world.route.id==='endless') button(p,t(ui.next),()=>{
@@ -88,7 +114,7 @@ export async function play(scene:string) {
       },'primary')
       else if(labs[scene]) button(p,label('replay'),()=>{world=makeWorld(labs[scene]!);h.resume()})
       else {
-        if(current<14) button(p,t(ui.next),()=>load(current+1),'primary')
+        if(current<14||current===20||current===21) button(p,t(ui.next),()=>load(current+1),'primary')
         if(current===14 && routes.slice(0,15).every((_,i)=>progress.memories.includes(i))) button(p,t(chapters[4]!),ending,'primary')
         button(p,label('replay'),()=>load(current))
       }
@@ -135,7 +161,7 @@ export async function play(scene:string) {
         mix.effect(event.kind)
         if(['lamp','save','jar','memory','lost','wake'].includes(event.kind)) save()
         if(['lamp','banish','hurt','jump','deliver'].includes(event.kind)) h.vibrate(event.kind==='hurt'?50:15)
-        if(['call','glint','lost','hands','missing','water','wake','memory'].includes(event.kind)) h.toast(label(event.kind))
+        if(['call','glint','lost','hands','missing','water','wake','memory','wrong','opened'].includes(event.kind)) h.toast(label(event.kind))
       }
       if(world.finish&&!testing) complete()
     },
@@ -146,11 +172,12 @@ export async function play(scene:string) {
       const a=action(world),item=world.route.item
       act.textContent=label(a)
       jump.hidden=!h.input.classic
-      drop.hidden=!(world.cargo && (item==='fish'||item==='oil'))
+      drop.hidden=!world.cargo||item==='child'
       drop.textContent=item==='oil'?label('use'):t(ui.drop)
       act.style.setProperty('--oil',world.oil+'%')
       h.info.textContent=(world.cargo?label(item)+'  ·  ':'')+'✧ '+world.progress.jars.length+'/'+world.route.jars.length
-      h.hint.textContent=feet(world)?.tile==='boat'?label('board'):world.x<460?label('movement'):
+      h.hint.textContent=blocked(world)&&world.x>puzzleStart-270?label('sequence')+' '+world.wicksLit+'/3':
+        feet(world)?.tile==='boat'?label('board'):world.x<460?label('movement'):
         a!=='swing'?label(a)+'  ·  X':''
     },
   })

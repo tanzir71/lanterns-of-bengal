@@ -1,12 +1,13 @@
 import { clamp, distance, random, type Point } from '../../engine/core/game'
 import { day, economy, emit, gigs, hour, night, para, part, type Village, type Vehicle, type Work } from './state'
-import { passable, region, solid, spot, zone } from './region'
+import { boatKind,extent,passable,region,solid,spot,zone } from './region'
+import { monsoon } from './extras'
 
 export function nearest(w:Village) {
-  return region.spots.filter(s=>distance(w,s)<(w.kind==='nouka'?8:4.6)).sort((a,b)=>distance(w,a)-distance(w,b))[0]
+  return region.spots.filter(s=>distance(w,s)<(boatKind(w.kind)?8:4.6)).sort((a,b)=>distance(w,a)-distance(w,b))[0]
 }
-export const parked=(w:Village)=>w.parked.find(p=>distance(p,w)<(p.kind==='nouka'?5.2:2.6)&&has(w,p.kind))
-export const has=(w:Village,k:Vehicle)=>w.yard||w.owned.includes(k)||w.expiry[k]>=day(w)
+export const parked=(w:Village)=>w.parked.find(p=>distance(p,w)<(boatKind(p.kind)?5.2:2.6)&&has(w,p.kind))
+export const has=(w:Village,k:Vehicle)=>!w.extras.impounded&&(w.yard||w.owned.includes(k)||w.expiry[k]>=day(w))
 export const open=(w:Village,id:string)=>!['garage','clerk','school','shop','bazaar'].includes(id)||
   (id==='shop'?hour(w)>=5&&hour(w)<22:id==='clerk'?hour(w)>=8&&hour(w)<17:hour(w)>=7&&hour(w)<19.5)
 export function location(w:Village,p:Point) {
@@ -24,10 +25,10 @@ export function enter(w:Village,k:Vehicle,p:Point) {
 export function leave(w:Village) {
   const k=w.kind
   if(k==='foot') return false
-  const range=k==='nouka'?5:2
+  const range=boatKind(k)?6:2
   for(let r=1;r<=range;r+=.5) for(let i=0;i<16;i++) {
     const x=w.x+r*Math.sin(i*Math.PI/8),y=w.y+r*Math.cos(i*Math.PI/8)
-    if(!passable(x,y,'foot')||solid(x,y,.4)) continue
+    if(!passable(x,y,'foot',monsoon(w))||solid(x,y,.4)) continue
     w.parked.push({kind:k,x:w.x,y:w.y})
     w.kind='foot';location(w,{x,y})
     return true
@@ -40,13 +41,13 @@ export function spend(w:Village,cost:number) {
   w.cash-=cost; return true
 }
 export function garage(w:Village,k:Vehicle,buy:boolean) {
-  if(w.kind!=='foot') return false
+  if(w.kind!=='foot'||w.extras.impounded) return false
   if(!has(w,k)||buy&&!w.owned.includes(k)) {
     if(!spend(w,buy?economy.buy[k]:economy.rent[k])) return false
     if(buy) w.owned.push(k)
     else w.expiry[k]=day(w)
   }
-  const p=k==='nouka'?(w.y<90?{x:225,y:62}:{x:110,y:98}):{x:w.x,y:w.y}
+  const p=boatKind(k)?w.y>260?{x:290,y:276}:w.y<90?{x:225,y:62}:{x:w.x,y:98}:{x:w.x,y:w.y}
   enter(w,k,p)
   emit(w,'save')
   return true
@@ -70,8 +71,8 @@ export function offer(w:Village,type:Work,from:string) {
   return {to,people,pay:Math.round(base*(night(w)?economy.premium:1))}
 }
 export function start(w:Village,type:Work,from:string,price?:number) {
-  if(w.job || !gigs[type].from.includes(from) || !open(w,from)&&type!=='load') return false
-  if((type==='load'&&w.kind!=='foot')||(type==='fare'&&w.kind!=='rickshaw')||
+  if(w.job || w.extras.trip || !gigs[type].from.includes(from) || !open(w,from)&&type!=='load') return false
+  if((type==='load'&&w.kind!=='foot')||(type==='fare'&&!['rickshaw','easybike','cng'].includes(w.kind))||
       (type==='ferry'&&w.kind!=='nouka')||(type==='delivery'&&w.kind==='nouka')) { emit(w,'vehicle'); return false }
   const o=offer(w,type,from), choices=gigs[type].payload
   const payload=from==='fish'?'fish':from==='pots'?'pots':choices[Math.floor(random(w)*choices.length)]!
@@ -88,7 +89,7 @@ export function advance(w:Village,n:number) {
 export function settle(w:Village) {
   const j=w.job
   if(!j||distance(w,spot(j.to))>(j.type==='ferry'?8:4.5)) return false
-  if(j.type==='ferry'&&w.kind!=='nouka'||j.type==='fare'&&w.kind!=='rickshaw'||j.type==='load'&&w.kind!=='foot') {
+  if(j.type==='ferry'&&w.kind!=='nouka'||j.type==='fare'&&!['rickshaw','easybike','cng'].includes(w.kind)||j.type==='load'&&w.kind!=='foot') {
     emit(w,'vehicle');return false
   }
   const time=(w.tick-j.started)/60, limit=gigs[j.type].seconds*(w.assists.moreTime?1.6:1)
@@ -108,14 +109,14 @@ export function settle(w:Village) {
 }
 export function complaint(w:Village) {
   if(w.trouble===0) { w.trouble=1;w.complaint=60*35 }
-  else {w.trouble=2;w.fine=Math.min(200,w.fine+economy.fine)}
+  else {w.trouble=Math.max(2,w.trouble);w.fine=Math.min(200,w.fine+economy.fine)}
   standing(w,-3);emit(w,'trouble')
 }
 export function sleep(w:Village,faint=false) {
   const old=day(w)
   w.seconds=old*1440+300
   location(w,spot('home'))
-  w.kind='foot';w.energy=3;w.oil=Math.max(w.oil,50);w.ghosts=[];w.job=null;w.immune=0
+  w.kind='foot';w.energy=3;w.oil=Math.max(w.oil,50);w.ghosts=[];w.job=null;w.immune=0;w.extras.trip=null;w.extras.catchAt=-1
   if(w.trouble===1) w.trouble=0
   emit(w,faint?'faint':'morning');emit(w,'save')
 }
@@ -150,7 +151,7 @@ export function traffic(w:Village) {
     const speed=lead||yieldTo?0:(w.assists.slow?1.75:junction?2.3:3.6)
     c.speed=clamp(speed,c.speed-.12,c.speed+.028)
     c.x+=c.dir*c.speed/60
-    if(c.x<1||c.x>575) { c.dir*=-1;c.y=124+c.dir*1.45 }
+    if(c.x<1||c.x>extent-1) { c.dir*=-1;c.y=124+c.dir*1.45 }
   }
   for(const p of w.crowd) {
     if(w.ring>0&&distance(p,w)<5) p.dir=Math.atan2(p.x-w.x,p.y-w.y)

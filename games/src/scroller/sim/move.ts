@@ -1,6 +1,6 @@
 import { approach, clamp, type Command } from '../../engine/core/game'
 import { base, width } from '../content/routes'
-import { areaAt, emit, feet, loseCargo, moveTo, wake, type Ground, type Walk } from './world'
+import { areaAt, blocked, emit, feet, loseCargo, moveTo, puzzleGate, wake, type Ground, type Walk } from './world'
 
 const overlaps = (x:number,g:Ground) => x+12>g.x && x-12<g.x+g.w
 export function bank(w:Walk) {
@@ -73,7 +73,7 @@ export function travel(w: Walk,c: Command) {
   w.rx+=w.dx/120; w.ry+=w.dy/120
   const dx=Math.round(w.rx), dy=Math.round(w.ry)
   w.rx-=dx; w.ry-=dy
-  let nx=clamp(w.x+dx,14,w.gate?w.length-12:1210)
+  let nx=clamp(w.x+dx,14,blocked(w)?puzzleGate-18:w.gate?w.length-12:1210)
   const near=w.ground.filter(g=>Math.abs(g.area-area)<=1)
   for(const g of near) {
     if(g.one || !overlaps(nx,g) || w.y<=g.y || overlaps(w.x,g)) continue

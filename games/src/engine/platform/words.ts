@@ -20,8 +20,8 @@ export const ui = {
   effects: words('Effects', 'আবহ'), music: words('Music', 'সংগীত'), all: words('Master', 'সব শব্দ'),
   close: words('Close', 'বন্ধ করি'), next: words('Continue','এগিয়ে যাই'), auto: words('Auto', 'স্বয়ংক্রিয়'),
   info: words('Lanterns of Bengal  ·  Tanzir', 'বাংলার লণ্ঠন  ·  তানজির'),
-  disclosure: words('Made with AI assistance. This preview uses illustrations drawn in code and open-licensed sound effects.',
-    'এআই-এর সহায়তায় তৈরি। এই সংস্করণে কোডে আঁকা ছবি আর উন্মুক্ত লাইসেন্সের শব্দ রয়েছে।'),
+  disclosure: words('Made with AI assistance. The scenery is drawn in code. The art study includes AI-generated artwork. Sound effects and field recordings are open-licensed.',
+    'এআই-এর সহায়তায় তৈরি। দৃশ্যগুলো কোডে আঁকা। শিল্পের নমুনায় এআই দিয়ে তৈরি ছবি রয়েছে। শব্দ আর পরিবেশের রেকর্ডিং উন্মুক্ত লাইসেন্সের।'),
   fonts: words('Doto · Intel One Mono · Baloo Da 2 · Hind Siliguri · Inter · Space Grotesk', 'ডটো · ইন্টেল ওয়ান মোনো · বালু দা ২ · হিন্দ শিলিগুড়ি · ইন্টার · স্পেস গ্রোটেস্ক'),
   landscape: words('Turn sideways for a wider view', 'আরও দেখতে ফোনটি কাত করুন'),
 }

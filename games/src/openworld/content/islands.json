@@ -1,0 +1,129 @@
+{
+  "vehicles": {
+    "easybike": {
+      "speed": 25,
+      "loaded": 21,
+      "accel": 2.3,
+      "brake": 4.1,
+      "turn": 2.3,
+      "radius": 0.8,
+      "grip": 0.82
+    },
+    "cng": {
+      "speed": 55,
+      "loaded": 46,
+      "accel": 3.8,
+      "brake": 5,
+      "turn": 2.2,
+      "radius": 0.91,
+      "grip": 0.9
+    },
+    "motorbike": {
+      "speed": 100,
+      "loaded": 81,
+      "accel": 6,
+      "brake": 7.8,
+      "turn": 2,
+      "radius": 0.52,
+      "grip": 0.8
+    },
+    "bus": {
+      "speed": 70,
+      "loaded": 61,
+      "accel": 2,
+      "brake": 3.5,
+      "turn": 0.82,
+      "radius": 1.35,
+      "grip": 0.83
+    },
+    "engineboat": {
+      "speed": 18,
+      "loaded": 15,
+      "accel": 1.9,
+      "brake": 1.45,
+      "turn": 1.24,
+      "radius": 0.89,
+      "grip": 0.4
+    },
+    "launch": {
+      "speed": 23,
+      "loaded": 20,
+      "accel": 0.75,
+      "brake": 0.78,
+      "turn": 0.51,
+      "radius": 1.35,
+      "grip": 0.34
+    }
+  },
+  "rent": {
+    "easybike": 85,
+    "cng": 130,
+    "motorbike": 150,
+    "bus": 0,
+    "engineboat": 120,
+    "launch": 0
+  },
+  "buy": {
+    "easybike": 700,
+    "cng": 2000,
+    "motorbike": 2900,
+    "bus": 0,
+    "engineboat": 3200,
+    "launch": 0
+  },
+  "goods": {
+    "rice": 18,
+    "mango": 13,
+    "jute": 26,
+    "catch": 24
+  },
+  "stops": [
+    "bus",
+    "market",
+    "station",
+    "port",
+    "factory",
+    "capital",
+    "oldtown",
+    "office",
+    "terminus"
+  ],
+  "boatStops": [
+    "launch",
+    "port",
+    "launchcity"
+  ],
+  "groups": [
+    "boatmen",
+    "potters",
+    "teachers"
+  ],
+  "tokens": [
+    "banyan",
+    "hut",
+    "weavers",
+    "kiln",
+    "oldtown",
+    "beel",
+    "terminus"
+  ],
+  "paint": [
+    16777215,
+    16619363,
+    6473654,
+    14447758,
+    10992363
+  ],
+  "weather": [
+    "clear",
+    "mist",
+    "rain",
+    "storm"
+  ],
+  "seasons": [
+    "dry",
+    "rainy",
+    "cool"
+  ],
+  "highway": 1030
+}

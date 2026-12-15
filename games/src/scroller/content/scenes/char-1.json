@@ -1,0 +1,67 @@
+{
+  "id": "char-1",
+  "chapter": 6,
+  "bonus": false,
+  "name": {
+    "en": "The sandbar",
+    "bn": "বালুচর"
+  },
+  "item": "letter",
+  "request": {
+    "en": "Carry the post to the island.",
+    "bn": "চরের ডাক নিয়ে চলো।"
+  },
+  "memory": {
+    "en": "The river left a new bank overnight.",
+    "bn": "রাতারাতি জেগেছে নতুন চর।"
+  },
+  "jars": [
+    3,
+    18,
+    30
+  ],
+  "keepsake": 34,
+  "chunks": [
+    "lane",
+    "bank",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "ferry",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "ferry",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "lane"
+  ],
+  "threats": []
+}

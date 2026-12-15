@@ -1,6 +1,13 @@
 import { distance, type Point } from '../../engine/core/game'
-import region from '../content/world/slice.region.json'
-export { region }
+import village from '../content/world/slice.region.json'
+import estuary from '../content/world/estuary.json'
+export const region={ ...village,size:estuary.size,
+  roads:[...village.roads,...estuary.roads],landmarks:[...village.landmarks,...estuary.landmarks],
+  spots:[...village.spots,...estuary.spots],zones:[...village.zones,...estuary.zones],
+  water:[...village.water,...estuary.water] }
+export const extent=region.size[0]!
+export const boatKind=(kind:string)=>['nouka','engineboat','launch'].includes(kind)
+export const flooding=(x:number,y:number)=>x>=238&&x<=380&&y>=268&&y<=326&&Math.abs(x-286)>2
 export type Block = Point & {w:number,d:number,h:number,color:number}
 export type Spot = typeof region.spots[number]
 export const spot=(id:string)=>region.spots.find(s=>s.id===id)??region.spots[0]!
@@ -9,9 +16,11 @@ export function inside(x:number,y:number,r:(number|string)[],i=0) {
 }
 export const zone=(x:number,y:number)=>String(region.zones.find(r=>inside(x,y,r,1))?.[0]??'fields')
 export const water=(x:number,y:number)=>!inside(x,y,region.island)&&region.water.some(r=>inside(x,y,r))
-export function passable(x:number,y:number,kind:string) {
-  if(x<1||x>575||y<1||y>447) return false
-  if(kind==='nouka') return water(x,y)
+export function passable(x:number,y:number,kind:string,flood=false) {
+  if(x<1||x>extent-1||y<1||y>447) return false
+  const wet=flood&&flooding(x,y)
+  if(boatKind(kind)) return water(x,y)||wet
+  if(wet || x>1030 && Math.abs(y-124)<4 && ['rickshaw','easybike'].includes(kind)) return false
   if(x>=316&&x<=324&&(Math.abs(y-124)<=4||kind==='foot'&&Math.abs(y-250)<1.6)) return true
   return !water(x,y) && !(kind==='rickshaw' && y>260 && Math.abs(x-200)>3 && Math.abs(y-340)>3)
 }
@@ -32,7 +41,7 @@ export function bake(data=region) {
   }
   for(const [i,line] of data.roads.entries()) for(let j=1;j<line.length;j++) {
     const a=line[j-1]!,b=line[j]!
-    const size=i===0?6:i===5?2.5:3.5
+    const size=i===0?6:i===5?2.5:i===village.roads.length?10:a[0]!>=576?6:3.5
     roads.push({x:(a[0]!+b[0]!)/2,y:(a[1]!+b[1]!)/2,w:Math.abs(a[0]!-b[0]!)+size,d:Math.abs(a[1]!-b[1]!)+size,
       angle:0,kind:i===0?'brick':i===5?'trail':'path'})
   }
@@ -47,6 +56,14 @@ export function bake(data=region) {
     add(455+i*9,136,8,7,i%3?3.4:6,true)
     if(i%2) add(456+i*9,112,7,6,3.2,true)
   }
+  for(let x=586;x<extent-6;x+=16) {
+    const port=x>1030&&x<1610,city=x>=1610
+    const height=port?5:city?7+(x%13)*.55:3+x%4
+    for(const y of (city?[111,139,159,185,216,242,317,344]:port?[146,248,272]:[112,137,173,197,231,254,287,312])) {
+      if(port&&x%5>1) continue
+      add(x,y,port?14:city?12:9,port?16:9,height)
+    }
+  }
   return {blocks,chunks,roads}
 }
 export const map=bake()
@@ -56,33 +73,80 @@ export function ring(x:number,y:number,r=2) {
   return ids
 }
 export function solid(x:number,y:number,margin:number) {
-  return map.blocks.some(b=>Math.abs(b.x-x)<b.w*.5+margin && Math.abs(b.y-y)<b.d*.5+margin)
+  const hit=(b:Block)=>Math.abs(b.x-x)<b.w*.5+margin && Math.abs(b.y-y)<b.d*.5+margin
+  const dx=x%64<10?-64:x%64>54?64:0,dy=y%64<10?-64:y%64>54?64:0
+  return !!(map.chunks.get(chunkId(x,y))?.some(hit)||
+    dx&&map.chunks.get(chunkId(x+dx,y))?.some(hit)||dy&&map.chunks.get(chunkId(x,y+dy))?.some(hit)||
+    dx&&dy&&map.chunks.get(chunkId(x+dx,y+dy))?.some(hit))
 }
 
-// Four-metre navigation grid, with an independent passability graph for each travel class.
-export function route(start:Point,goal:Point,kind:string) {
-  const step=4, cols=145
-  const cell=(x:number,y:number)=>Math.round(y/step)*cols+Math.round(x/step)
-  const point=(n:number)=>({x:n%cols*step,y:Math.floor(n/cols)*step})
-  const first=cell(start.x,start.y)
-  const queue=[first], prev=new Map<number,number>([[first,-1]])
-  let best=first, score=distance(start,goal)
-  for(let k=0;k<queue.length;k++) {
-    const id=queue[k]!
-    const p=point(id),d=distance(p,goal)
-    if(d<score) {best=id;score=d}
-    if(d<3) break
-    for(const delta of [1,-1,cols,-cols]) {
-      const n=id+delta
-      if(prev.has(n)) continue
-      const q=point(n)
-      if(!passable(q.x,q.y,kind)||solid(q.x,q.y,.65)) continue
-      prev.set(n,id);queue.push(n)
+// Cache per-destination distances. The radar can then follow a long trip without
+// flooding the full 2.4 km grid again every time the player moves a few metres.
+const step=4,cols=extent/step+1,rows=region.size[1]!/step+1
+const cell=(x:number,y:number)=>Math.round(y/step)*cols+Math.round(x/step)
+const point=(n:number)=>({x:n%cols*step,y:Math.floor(n/cols)*step})
+const neighbors=[1,-1,cols,-cols]
+const paths=new Map<string,Int32Array>()
+const terrain=new Map<string,Uint8Array>()
+function lookup(kind:string,flood:boolean) {
+  const key=(boatKind(kind)?'boat':kind==='foot'||kind==='rickshaw'||kind==='easybike'?kind:'road')+Number(flood)
+  if(!terrain.has(key)) {
+    const cells=new Uint8Array(cols*rows)
+    for(let i=0;i<cells.length;i++) {
+      const x=i%cols*step,y=Math.floor(i/cols)*step
+      if(passable(x,y,kind,flood)&&!solid(x,y,.65)) cells[i]=1
+    }
+    terrain.set(key,cells)
+  }
+  return {key,cells:terrain.get(key)!}
+}
+function closest(p:Point,cells:Uint8Array) {
+  const at=cell(p.x,p.y)
+  if(cells[at]) return at
+  let best=-1,score=Infinity
+  for(let i=0;i<cells.length;i++) if(cells[i]) {
+    const d=(p.x-i%cols*step)**2+(p.y-Math.floor(i/cols)*step)**2
+    if(d<score) {best=i;score=d}
+  }
+  return best
+}
+function field(target:number,key:string,cells:Uint8Array) {
+  const id=key+'@'+target
+  const existing=paths.get(id)
+  if(existing) return existing
+  const next=new Int32Array(cells.length).fill(-1)
+  const queue=new Int32Array(cells.length)
+  let count=1
+  queue[0]=target
+  next[target]=target
+  for(let head=0;head<count;head++) {
+    const current=queue[head]!
+    for(const delta of neighbors) {
+      const n=current+delta
+      if(!cells[n]||next[n]!==-1) continue
+      next[n]=current
+      queue[count++]=n
     }
   }
-  const path:Point[]=[]
-  for(let n=best;n!==-1;n=prev.get(n)??-1) path.push(point(n))
-  path.reverse()
-  if(score<7) path.push(goal)
+  if(paths.size>=8) paths.delete(paths.keys().next().value!)
+  paths.set(id,next)
+  return next
+}
+export function route(start:Point,goal:Point,kind:string,flood=false) {
+  const {key,cells}=lookup(kind,flood)
+  const at=closest(start,cells),end=closest(goal,cells)
+  if(at<0||end<0) return [start]
+  let next=field(end,key,cells)
+  // Disconnected shores are reached by changing travel mode at a landing.
+  if(next[at]===-1) {
+    const landing=boatKind(kind)?spot('ghat'):inside(start.x,start.y,region.island)?spot('char'):spot('ghat')
+    next=field(closest(landing,cells),key,cells)
+  }
+  const path:Point[]=[{x:start.x,y:start.y}]
+  for(let i=at;i!==-1&&next[i]!==i;i=next[i]!) {
+    if(next[i]===-1) break
+    path.push(point(next[i]!))
+  }
+  if(distance(path.at(-1)!,goal)<6) path.push({x:goal.x,y:goal.y})
   return path
 }

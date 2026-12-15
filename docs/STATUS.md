@@ -6,9 +6,9 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 | | |
 |---|---|
-| Milestone | F2–O6 development preview. Acceptance and external artwork and music decisions remain open. |
-| Current plan | [Night walk](plans/s7-night-walk.md) and [open world](plans/o6-dolil.md) |
-| Last site commit and build | F1 `d034f9b`, build `c4ef078` confirmed live after 31 s |
+| Milestone | Development preview through O6 and the island cards. Content, music and release review remain open. |
+| Current plan | [Night walk](plans/s7-night-walk.md), [char](plans/island-char.md), [open world](plans/o6-dolil.md) and [offline edition](plans/island-offline.md) |
+| Last site commit and build | `0a19411`, build `9ff58e2`, GitHub Pages reported built at 23:26 Dhaka |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -17,7 +17,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
 
-- The games use code-drawn illustrations and locally hosted Doto and Intel One Mono. A0 smoke measurements and generated art approval are outstanding. No protected pipeline or art threshold was changed.
+- The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. Further anchors, production scenery, rig parts and original artisan panels remain outstanding. No protected pipeline or art threshold was changed.
 - The shipped effects and ambience come from four CC0 sources. The Suno ledger has no kept takes. No original-game audio is included.
 - Campaign saves are separate. Direct links to scene selection, individual walks and the yards run without writing campaign autosaves.
 
@@ -27,6 +27,8 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 
 | Date | Decision | Where it applies |
 |---|---|---|
+| 2026-12-15 | "Approve the boy and painted rickshaw" | Cells 1 and 2 of the 15 December scroller anchor sheet. Use the painted rickshaw. |
+| 2026-12-15 | "Keep the puzzle without a named spirit" | Three optional char walks after dawn |
 | 2026-12-15 | "the visual don't need to be pixelated, just the text, fonts, etc is fine." | Keep the retro type. Use smooth scenery, characters and vehicles. |
 | 2026-12-15 | "skip all testing and just finish the whole roadmap" | Continue through the milestones without waiting for playtests or running test suites. Retain the push guard. |
 | 2026-12-15 | "try to preserve the existing font and retro gaming aesthetics of the original existing 2d game" | Both games and preview, `docs/ART_BIBLE.md` section 6 |
@@ -42,14 +44,13 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 |---|---|---|
 | Performance go or no-go; default resolution cap | 1,080 lines, 720 in the performance setting | Gate F3 |
 | Open-world camera: straight down, slight lean, or isometric | Top-down perspective with a tilt slider (ADR-001) | Gate O0 |
-| The boy: cut-out rig or frames; his side master | Rig, if the parts spike passes | Gate A0 |
+| The boy’s animation | The side master is approved. The moving rig is code-drawn while the parts spike is deferred. | Gate A0 |
 | Background route for generated art: native transparency or the magenta key | Magenta key, until the smoke test's verdict | A0 smoke test |
 | Code-made assets (three.js modules baked by the pipeline) for hard-surface categories | Painted images everywhere; code-made only where the owner chooses it from a side-by-side sheet | Gate A0 (worth trying?), then S4 and O3 per category |
 | Image route: built-in tool only, or API key for bulk batches | Built-in tool | A0 smoke test |
 | Remove the unused free-tex-packer-core from `games/package.json` | Leave it (unused; the pipeline packs in-house) | Any time |
 | Night-walk controls: slide zone and tap, or classic buttons, as the default | Slide zone and tap; classic as an option | Gate S1 |
 | Oil as the only health, no hearts | Yes | Gate S2 |
-| The unlit-mover spirit (invented, not folklore) | Held back as an island; needs the owner's name or veto | Any time |
 | Working names (Jonakipur, chapter names, spirit names, jhamela, para tiers) | Keep as placeholders | Any time; they live in the string tables |
 | Open-world physics: planck or Rapier 2D | planck (ADR-005) | Gate O1, from sim step times on the owner's phone |
 | Player character in the open world: the lantern boy, grown | Yes | Before the O3 people batch |
@@ -94,11 +95,15 @@ Side-scroller report (delivery):
 
 ## Known issues
 
-Phone behaviour, frame budgets, scene completion, handling and language review remain unverified. The preview still needs generated art approval and owner-selected music. The plans flag incomplete tools and artwork.
+Phone behaviour, frame budgets, scene completion, handling, save migration, offline installation and language review remain unverified. The preview still needs further artwork and owner-selected music. Village traffic uses the main east–west road, the radio carries text bulletins, and the three festival pastimes share one timing mechanic. The expanded town and capital are first passes. Full campaign bots, art experiments and release evidence remain outstanding.
 
 ## Session log
 
 One line per session: date, milestone, what was pushed (commit, build id, live or not), what is next.
+
+- 2026-12-15 23:53 Dhaka. Built both games and a separate offline package (`3f82583`). The char has three lamp puzzles without a named spirit. The expansion adds haat trade, town, port, capital, monsoon, fishing, jobs, buses, family and wallet features, four encounters and festival games. Seven image generations produced two approved masters. The offline archive and masters stay local.
+
+- 2026-12-15 23:26 Dhaka. Combined F2–O6 development preview `0a19411`, build `9ff58e2`, published by Pages. The source compiled and the mandatory push guards passed. The owner waived all test runs after F1. Vite reported the shared 528 kB uncompressed three.js chunk over its 500 kB warning threshold.
 
 - 2026-12-15: Handover written for two games and direct push to `main`. Nothing built yet. Next: owner pre-flight, then F1.
 - 2026-12-15: Art pipeline delivered finished in `games/tools/art/` (selftest 59 of 59 on Linux; proofs on the prototype's sheets and in headless Chromium). Not yet run on Windows or on a real Codex image: that is A0.

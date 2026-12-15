@@ -7,13 +7,18 @@ import { spot } from '../sim/region'
 import { storyAction } from '../sim/village'
 import { line } from '../sim/story/dolil'
 import { text } from './map'
+import { activities } from './activities'
+import { completeStop } from '../sim/extras'
+import { illustration } from './story-card'
 
 export const price=(n:number)=>'৳'+n
 export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
+  const more=activities(h,get,save)
   const done=(action:()=>void)=>()=>{ action();save();h.resume() }
   function story() {
     const w=get()
     h.modal(text('dolil')+' · '+Math.min(5,w.stage+1)+'/5',p=>{
+      illustration(p,w.stage)
       el('div',p,text(line(w.stage)),'story-card')
       if(!w.stage) el('div',p,text('ferry')+' · '+w.ferries+'/5')
       el('div',p,'+ '+Math.round(w.tip*100)+'%')
@@ -43,8 +48,9 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
       button(p,text('abandon'),done(()=>{w.job=null;standing(w,-2)}))
     }
     if(w.trouble===1) button(p,text('sorry'),done(()=>{w.trouble=0;standing(w,1)}))
+    if(w.trouble>2) el('div',p,text(w.trouble===3?'arbitration':'impound'))
     if(w.trouble===2) button(p,text('fine')+' · '+price(w.fine),done(()=>{
-      if(spend(w,w.fine)) {w.fine=0;w.trouble=0}
+      if(spend(w,w.fine)) {w.fine=0;w.trouble=0;w.extras.trafficCase=0}
     }))
   }
   function notebook() {
@@ -61,13 +67,14 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
   }
   function interact() {
     const w=get(),at=nearest(w),id=at?.id??'',vehicle=parked(w)
+    if(completeStop(w)) {save();return}
     if(w.job&&distance(w,spot(w.job.to))<=(w.job.type==='ferry'?8:4.5)&&settle(w)) {
       save();return
     }
     const npc=named(w).filter(n=>distance(n,w)<4).sort((a,b)=>distance(w,a)-distance(w,b))[0]
     h.modal(at?t(at.name):npc?t(npc.name):text(w.kind),p=>{
       if(npc) el('div',p,t(npc.name)+' · '+text('bark'+part(w)),'story-card')
-      if(w.kind!=='foot') button(p,text('leave')+' · '+text(w.kind),done(()=>leave(w)))
+      if(w.kind!=='foot'&&w.extras.trip?.kind!=='conductor') button(p,text('leave')+' · '+text(w.kind),done(()=>leave(w)))
       else if(vehicle) button(p,text('enter')+' · '+text(vehicle.kind),done(()=>enter(w,vehicle.kind,vehicle)))
       if(id==='home') {
         button(p,text('sleep'),done(()=>sleep(w)))
@@ -81,12 +88,12 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
         },'primary')
       }
       if(!open(w,id)) el('div',p,text('closed'))
-      if(!w.job) for(const type of Object.keys(gigs) as Work[]) {
+      if(!w.job&&!w.extras.trip) for(const type of Object.keys(gigs) as Work[]) {
         if(!gigs[type].from.includes(id)||(!open(w,id)&&type!=='load')) continue
         const o=offer(w,type,id)
         const required=type==='fare'?'rickshaw':type==='ferry'?'nouka':type==='load'?'foot':''
         const b=button(p,text(type)+' → '+text(o.to)+'  '+price(o.pay),type==='fare'?()=>payFare(id):done(()=>start(w,type,id)),'primary')
-        if(required&&w.kind!==required) {
+        if(required&&w.kind!==required&&!(type==='fare'&&['easybike','cng'].includes(w.kind))) {
           b.textContent+=' · '+text(required)
           b.disabled=true
         }
@@ -106,10 +113,11 @@ export function workMenu(h:HUD,get:()=>Village,save:()=>void,chart:()=>void) {
         if(id==='shop') button(p,text('tea')+'  '+price(economy.tea),done(()=>{if(spend(w,economy.tea))standing(w,6)}))
         if(w.oil<100) button(p,text('oil')+'  '+price(economy.oil),done(()=>{if(spend(w,economy.oil))w.oil=100}))
       }
-      if(!at) el('div',p,text('intro'))
+      more.services(p,id)
+      if(!at&&w.kind==='foot') el('div',p,text('intro'))
       status(p)
       button(p,t(ui.map),chart)
     })
   }
-  return {story,interact,notebook,status}
+  return {story,interact,notebook,status,...more}
 }

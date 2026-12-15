@@ -1,13 +1,83 @@
 {
-  "sourceHash": "9ff58e26ac076b0826827325a167a9c15f2fce0c4bd99ab3ec535227047dc108",
-  "short": "9ff58e2",
-  "builtAt": "2026-12-15T17:25:01.092Z",
-  "builtOnTopOf": "e66493500f6abbf90c5354387e3d1def85f68239",
+  "sourceHash": "3f82583ef09c42b13d3137e5d8d722bff53c232732b87213bf261192f7d29160",
+  "short": "3f82583",
+  "builtAt": "2026-12-15T17:53:11.922Z",
+  "builtOnTopOf": "0a19411778539feec152b1991134b6b8c6dc2abe",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "Night",
+      "title": "Three lights on the char",
+      "try": "Carry the mail across the sandbar. Follow the fireflies to light three lanterns and lift the gate. The next two walks change the order.",
+      "open": "scroller/?scene=char-1",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "Lonthonganj",
+      "try": "Start with ৳500 in a separate visit. Hire an easybike at the market and ride to the weavers’ lane.",
+      "open": "openworld/?scene=town",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "Boats at Bhatirghat",
+      "try": "Hire an engine boat or take a launch along the river to the city landing.",
+      "open": "openworld/?scene=port",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "Jahanabad",
+      "try": "Start in the capital. Explore the old town and follow the map to the central station.",
+      "open": "openworld/?scene=capital",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "A parcel for the city",
+      "try": "Rent a motorbike or CNG. Open the phone for a delivery and the wallet for remittances.",
+      "open": "openworld/?scene=courier",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "All aboard",
+      "try": "Work the bus route as a driver or conductor. Collect fares at each stop.",
+      "open": "openworld/?scene=bus",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "The village haat",
+      "try": "Buy produce, play a round of carrom, fly a kite or join the cricket match. Your regular save stays separate.",
+      "open": "openworld/?scene=haat",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Delta",
+      "title": "Fog over the fields",
+      "try": "Talk at the field landing and rent a boat. Cast a line in the floodwater or respect the breeding season. Change seasons in Settings.",
+      "open": "openworld/?scene=flood",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "Night",
+      "title": "Endless night",
+      "try": "Follow an ever-changing trail of fireflies after dawn. Each crossing shuffles the path.",
+      "open": "scroller/?scene=endless",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "A0",
+      "title": "The boy and the rickshaw",
+      "try": "The approved paintings are in cells 1 and 2. See them in the notebook and beside the moving character. Cells 3 and 4 show the model for comparison.",
+      "open": "scroller/?scene=art",
+      "date": "2026-12-15"
+    },
     {
       "id": "O6",
       "title": "Dolil, the lost deed",
@@ -102,7 +172,7 @@
     {
       "id": "A0",
       "title": "The lantern bearer",
-      "try": "A code-drawn character and rickshaw study. Final artwork awaits review.",
+      "try": "The resting pose and painted rickshaw beside the articulated character.",
       "open": "scroller/?scene=art",
       "date": "2026-12-15"
     },

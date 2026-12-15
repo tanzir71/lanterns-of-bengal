@@ -11,6 +11,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:site": "node tools/build-site.mjs",
+    "build:offline": "node tools/offline.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

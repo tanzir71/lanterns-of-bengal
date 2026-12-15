@@ -45,7 +45,7 @@ export class Input {
       const rect = surface.getBoundingClientRect()
       const ratio = (e.clientX - rect.left) / rect.width
       const side = this.mirror ? 1 - ratio : ratio
-      const action = node?.dataset.action as Action | '-x' | 'x' | undefined
+      const action = node?.dataset.action as Action | '-x' | 'x' | 'y' | '-y' | undefined
       const what = action ?? (this.classic ? undefined : side < .45 ? 'stick' : vertical ? 'act' : 'jump')
       if (!what || (what === 'stick' && [...this.pointers.values()].includes('stick'))) return
       e.preventDefault()
@@ -56,7 +56,7 @@ export class Input {
         surface.style.setProperty('--stick-x', e.clientX + 'px')
         surface.style.setProperty('--stick-y', e.clientY + 'px')
         surface.classList.add('sliding')
-      } else if (what !== 'x' && what !== '-x') this.edges.add(what)
+      } else if (what !== 'x' && what !== '-x' && what !== 'y' && what !== '-y') this.edges.add(what)
     }, { signal })
     surface.addEventListener('pointermove', e => {
       if (this.pointers.get(e.pointerId) !== 'stick') return

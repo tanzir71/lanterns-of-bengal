@@ -1,4 +1,127 @@
 {
   "version": 1,
-  "assets": []
+  "assets": [
+    {
+      "id": "anchor-sv-boy",
+      "game": "scroller",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "An original young Bangladeshi village lantern carrier in a relaxed standing pose, an identity reference for a cut-out puppet. Tousled short black hair, thoughtful face, warm brown skin, ivory sleeveless vest, a vermilion and dusty pink gamcha folded over one shoulder, short navy and indigo checked lungi tied below the knee, and simple dark sandals. A small unlit brass hurricane lantern hangs by its wire handle from his near hand beside his body. The near arm is a little away from his torso. Give the hand, handle, cloth edges and sandals clear readable silhouettes. Entire figure in profile from head to feet, natural youthful proportions. Frame loosely, with the complete figure occupying the middle two thirds of the image height. Leave a broad empty margin of solid background above the hair and below the sandals. Do not draw a baseline. Both feet point exactly right with both flat sandal soles aligned on precisely the same horizontal level, in perfect overlap as seen from the side. A crisp dark brown outer contour directly against the key colour.",
+      "file": "scroller/anchor/anchor-sv-boy-v3.png",
+      "sha256": "55c828c339434a3acdea5fa91b204df5d9a3cf83d4de920c6d4914a848c6cd97",
+      "sizeMetres": {
+        "height": 1.45
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "people",
+        "part"
+      ],
+      "provenance": {
+        "date": "2026-12-15",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An original young Bangladeshi village lantern carrier in a relaxed standing pose, an identity reference for a cut-out puppet. Tousled short black hair, thoughtful face, warm brown skin, ivory sleeveless vest, a vermilion and dusty pink gamcha folded over one shoulder, short navy and indigo checked lungi tied below the knee, and simple dark sandals. A small unlit brass hurricane lantern hangs by its wire handle from his near hand beside his body. The near arm is a little away from his torso. Give the hand, handle, cloth edges and sandals clear readable silhouettes. Entire figure in profile from head to feet, natural youthful proportions. Frame loosely, with the complete figure occupying the middle two thirds of the image height. Leave a broad empty margin of solid background above the hair and below the sandals. Do not draw a baseline. Both feet point exactly right with both flat sandal soles aligned on precisely the same horizontal level, in perfect overlap as seen from the side. A crisp dark brown outer contour directly against the key colour.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-2e67bc42-189e-4f5d-93ee-ab9c382150e0.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1024,
+          "h": 1536,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      },
+      "notes": "First generation kept locally as _refs/anchor-sc-boy-v1.png with hash 6aebad56eb22f0e663a07da7f685525168263f2b295919f6fa50d3bf7699981c. Too close to frame."
+    },
+    {
+      "id": "anchor-sv-rickshaw",
+      "game": "scroller",
+      "category": "anchor",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "One traditional Bangladeshi pedal cycle rickshaw, strict flat side elevation facing right. Dark brown ink outlines, black rubber tyres, bold chunky dark spokes, strong connected frame, opaque paint. Golden bell, indigo body and fenders, a high domed vermilion folding hood over an empty seat at the left rear with embroidered ochre sunbursts and gold scalloped trim. No leaves, no plants, no rider. Two equal-sized visible wheels, at exactly the same height. The rear wheels align perfectly to appear as one. No visible baseline or surface anywhere. A generous plain empty border all around, with the rickshaw occupying the middle 70 percent of the canvas. Silhouette 1.33 times wider than tall.",
+      "file": "scroller/anchor/anchor-sv-rickshaw-v3.png",
+      "sha256": "784a2dd717e2cac20273f8695194735acee47b1eb296743747d3fec19c42b40c",
+      "sizeMetres": {
+        "length": 2.4,
+        "width": 1.1,
+        "height": 1.8
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "parts": [
+        "rear-left",
+        "rear-right",
+        "front",
+        "canopy",
+        "seat"
+      ],
+      "status": "approved",
+      "source": "image",
+      "module": "src/scroller/models/lantern-rickshaw.mjs",
+      "views": [
+        "side",
+        "top"
+      ],
+      "triangleBudget": 7000,
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "anchorFor": [
+        "vehicle"
+      ],
+      "provenance": {
+        "date": "2026-12-15",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "One traditional Bangladeshi pedal cycle rickshaw, strict flat side elevation facing right. Dark brown ink outlines, black rubber tyres, bold chunky dark spokes, strong connected frame, opaque paint. Golden bell, indigo body and fenders, a high domed vermilion folding hood over an empty seat at the left rear with embroidered ochre sunbursts and gold scalloped trim. No leaves, no plants, no rider. Two equal-sized visible wheels, at exactly the same height. The rear wheels align perfectly to appear as one. No visible baseline or surface anywhere. A generous plain empty border all around, with the rickshaw occupying the middle 70 percent of the canvas. Silhouette 1.33 times wider than tall.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-c6e2c7c5-431f-4bac-90ef-517a2166deb7.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1447,
+          "h": 1087,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      },
+      "codeProvenance": {
+        "date": "2026-12-15",
+        "tool": "three.js orthographic bake",
+        "modelReported": "Codex",
+        "modelNamedByAgent": "GPT-6",
+        "moduleSha256": "e7574b05d57de391332c447c0cf6ae54c6ed3bba7bda601b11d9ffabc942d969",
+        "alphaRoute": "rendered"
+      },
+      "notes": "Owner approved cell 2 on 2026-12-15. The model is retained as a comparison only. The painted silhouette has 3.7% margin and 12.3% aspect difference."
+    }
+  ]
 }

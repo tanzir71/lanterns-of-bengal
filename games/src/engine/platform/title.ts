@@ -29,7 +29,7 @@ export function showTitle(strings: TitleStrings, paint: Paint, game: GameId) {
     <header><p></p><h1></h1></header>
     <div class="play-menu"></div>
     <aside role="alert" hidden></aside>
-    <footer><div><span></span> <code>${__BUILD_ID__}</code></div></footer>`
+    <footer><div class="other-games"></div><div><span></span> <code>${__BUILD_ID__}</code></div></footer>`
   const button = main.querySelector('button')!
   const message = main.querySelector('aside')!
   const back = main.querySelector('a')!
@@ -55,6 +55,19 @@ export function showTitle(strings: TitleStrings, paint: Paint, game: GameId) {
       a.href = '?scene=' + scene
       a.textContent = label[lang]
       menu.append(a)
+    }
+    const other=game==='scroller'?'openworld':'scroller'
+    const links=main.querySelector<HTMLElement>('.other-games')!
+    links.replaceChildren()
+    const otherGame=document.createElement('a')
+    otherGame.href='../'+other+'/'
+    otherGame.textContent=ui[other][lang]
+    links.append(otherGame)
+    if(!document.querySelector('link[rel="manifest"]')&&!import.meta.env.DEV) {
+      const original=document.createElement('a')
+      original.href='../'
+      original.textContent=ui.original[lang]
+      links.append(original)
     }
     settings('lob-shared', { lang })
   }

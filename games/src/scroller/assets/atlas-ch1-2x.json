@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "app": "lanterns-of-bengal tools/art",
+    "version": 1,
+    "game": "scroller",
+    "group": "ch1-2x",
+    "texelsPerMetre": 160,
+    "encodings": [
+      "lossless-exact"
+    ],
+    "colorSpace": "srgb-encoded, straight alpha in the file; upload premultiplied with NoColorSpace (see tools/art/README.md)",
+    "mipLevels": 0,
+    "padding": 2,
+    "pages": [
+      {
+        "index": 0,
+        "image": "atlas-ch1-2x-0.webp",
+        "w": 512,
+        "h": 512,
+        "sha256": "2f18a28ffa9b3a4042d17d4cdab5e29a5fbd822f057f6b4778e687e6e4a35c8f",
+        "mips": []
+      }
+    ]
+  },
+  "frames": {
+    "anchor-sv-boy": {
+      "id": "anchor-sv-boy",
+      "page": 0,
+      "frame": {
+        "x": 2,
+        "y": 262,
+        "w": 58,
+        "h": 232
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 197,
+        "h": 294
+      },
+      "spriteSourceSize": {
+        "x": 59,
+        "y": 33,
+        "w": 58,
+        "h": 232
+      },
+      "pivot": {
+        "x": 95,
+        "y": 265
+      },
+      "pivotInFrame": {
+        "x": 36,
+        "y": 232
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 160,
+      "sizeMetres": {
+        "height": 1.45
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "anchor-sv-rickshaw": {
+      "id": "anchor-sv-rickshaw",
+      "page": 0,
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 384,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 406,
+        "h": 305
+      },
+      "spriteSourceSize": {
+        "x": 11,
+        "y": 28,
+        "w": 384,
+        "h": 256
+      },
+      "pivot": {
+        "x": 203,
+        "y": 284
+      },
+      "pivotInFrame": {
+        "x": 192,
+        "y": 256
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 160,
+      "sizeMetres": {
+        "length": 2.4,
+        "width": 1.1,
+        "height": 1.8
+      },
+      "source": "image",
+      "status": "approved"
+    }
+  }
+}

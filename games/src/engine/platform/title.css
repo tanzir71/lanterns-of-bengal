@@ -87,6 +87,11 @@ footer div {
   padding: 5px 24px;
 }
 code { font: inherit; }
+footer .other-games { padding: 0; }
+footer .other-games a { border: 0; background: transparent; }
+@media (max-width: 520px) {
+  footer .other-games { display: block; width: max-content; margin: 0 auto; }
+}
 @media (max-height: 480px) {
   nav { padding-top: max(4px, env(safe-area-inset-top)); }
   header { top: 29%; }

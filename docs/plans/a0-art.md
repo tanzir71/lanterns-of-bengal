@@ -34,6 +34,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 ## Progress
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
+- [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
+- [x] 2026-12-15 23:51 Dhaka · The owner approved cells 1 and 2 of the [anchor sheet](../../games/art-src/_review/scroller-anchor-2026-12-15.png). Repacked with both painted rows selected.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
@@ -42,12 +44,12 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Surprises and discoveries
 
-No observations from playtests.
+Four generations of the boy and three of the rickshaw. The magenta versions tripped the framing guard. Green worked for both. A gap between the model’s front carrier and handlebar produced a partly transparent seam in the overhead bake. Extending the actual carrier fixed it. The painted rickshaw has a 3.7% margin and a 12.3% difference in aspect. No limits changed.
 
 ## Outcomes and retrospective
 
-The runtime study at `?scene=art` shows the boy beside a cycle rickshaw. The atlas uses linear filtering. The owner skipped testing, so the art smoke and joint experiments, generated side master and comparison sheets remain outstanding. No assets were promoted.
+The ruling was “Approve the boy and painted rickshaw”. Both original masters, prompts and hashes are catalogued in the [manifest](../../games/art-src/manifest.json). One three.js model supplied the side and top comparisons. The runtime atlas contains the approved paintings. The player uses the painted pose at rest and a code-drawn moving rig. The contact sheet preserves the model comparison.
 
 ## Unverified
 
-Runtime behaviour, phone performance, artwork approval and all machine acceptance checks for A0. The owner requested the test waiver on 2026-12-15.
+Runtime behaviour, phone performance, background smoke series, parts and joint measurements and formal acceptance. The owner requested the test waiver on 2026-12-15.

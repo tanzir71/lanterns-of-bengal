@@ -1,4 +1,8 @@
 export const names: Record<string, { en:string, bn:string }> = {
+  kindle:{en:'Kindle',bn:'জ্বালাই'},
+  sequence:{en:'Light the lanterns in the order the fireflies show.',bn:'জোনাকির পথ ধরে একে একে বাতিগুলো জ্বালাও।'},
+  wrong:{en:'Follow the fireflies to the next wick.',bn:'জোনাকি দেখাবে পরের সলতে।'},
+  opened:{en:'The bamboo gate lifts.',bn:'বাঁশের ফটক উঠে গেল।'},
   mango:{en:'Mangoes',bn:'আম'},letter:{en:'Letter',bn:'চিঠি'},oil:{en:'Oil',bn:'তেল'},
   child:{en:'Little one',bn:'ছোট্টটি'},pots:{en:'Clay pots',bn:'হাঁড়ি'},fish:{en:'Hilsa',bn:'ইলিশ'},
   light:{en:'Light',bn:'জ্বালাই'},open:{en:'Open',bn:'খুলি'},deliver:{en:'Give',bn:'দিই'},ashore:{en:'Step off',bn:'নামি'},

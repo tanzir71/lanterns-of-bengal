@@ -3,10 +3,12 @@ import { clamp, distance } from '../../engine/core/game'
 import { atlas } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
 import { buildings, StreetCamera } from '../../engine/render/street'
-import { chunkId, map, region, ring, spot, water } from '../sim/region'
+import { boatKind, chunkId, map, region, ring, spot, water } from '../sim/region'
+import { marketDay, festival, monsoon, stop, weather } from '../sim/extras'
+import islands from '../content/islands.json'
 import { hour, named, night, type Vehicle, type Village } from '../sim/state'
 import { has, open } from '../sim/life'
-import { paint } from './paint'
+import { paint, signboards } from './paint'
 
 const colors=[0xffb4a5,0x85d3da,0xffeaaa,0xcbb2e8,0xbdc970,0xf98c6e]
 const lightStops=[[0,0x464d8c],[5,0x776b91],[6,0xffc5a0],[8,0xfff5da],[12,0xffffff],[16,0xffe6b3],
@@ -18,8 +20,9 @@ function lighting(w:Village) {
   if(w.assists.bright&&night(w)) c.lerp(new Color(0xffffff),.2)
   return c.getHex()
 }
-export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}) {
-  const stage=new Stage(canvas,atlas(paint),quality), eye=new StreetCamera()
+export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},lang:'en'|'bn'='en') {
+  const boards=signboards(region.spots,lang)
+  const stage=new Stage(canvas,atlas({...paint,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
@@ -39,7 +42,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     cy+=(y+clamp(w.vy*1.4,-6,6)-cy)*s
     eye.height+=((w.kind==='foot'?26:reduce?34:30+3.2*w.speed)-eye.height)*s
     const camera=eye.view(cx,cy,stage.aspect)
-    const radius=eye.height*.5*Math.max(1,stage.aspect)+12
+    const radius=Math.min(118,eye.height*.5*Math.max(1,stage.aspect)+12)
     const near=(px:number,py:number,r=0)=>Math.abs(px-cx)<radius+r&&Math.abs(py-cy)<radius+r
     const nightfall=hour(w)>=18 || hour(w)<6, time=w.tick/60
     function flat(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff,a=1,angle=0) {
@@ -74,6 +77,10 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
         }
       }
     }
+    if(monsoon(w)) {
+      tile('water',261,297,-.055,46,58)
+      tile('water',334,297,-.055,92,58)
+    }
     tile('earth',250,45,-.05,120,30,0xffeab1)
     for(const road of map.roads) {
       if(!near(road.x,road.y,Math.max(road.w,road.d)*.5)) continue
@@ -83,6 +90,40 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     for(let i=0;i<6;i++) flat('white',110,100.3+i*.42,0,7,.36,i%2?0x9f694c:0xc38c68)
     for(let i=0;i<4;i++) flat('white',104+4*i,99,0,.22,3,0x745036)
     if(near(555,118,6)) flat('bus',555,116,.6,2.5,10,0xffffff,1,Math.PI/2)
+    for(const id of ['launch','port','launchcity']) {
+      const dock=spot(id)
+      if(!near(dock.x,dock.y,24)) continue
+      for(let j=0;j<18;j++) flat('white',dock.x,100+j*.36,.07,9,.33,j%2?0x805635:0xa46d40)
+      for(let j=0;j<3;j++) flat('veh-engineboat',dock.x-9-j*3,96-.3*j,.28,1.5,6,colors[j]!,1,.14)
+      for(let j=0;j<5;j++) flat('basket',dock.x+6+j,103+j%2,.29,1.3,1.3)
+    }
+    if(near(1300,260,36)) for(let i=0;i<3;i++) {
+      const px=1280+17*i,py=247
+      tile('brick',px,py,.03,12,11)
+      flat('disc',px,py,1,6,6,0x73382c)
+      flat('disc',px,py,4.7,3,3,0xc86543)
+      flat('disc',px,py,4.8,2,2,0x40252c)
+      for(let k=0;k<4;k++) flat('glow',px+1.5*k,py+Math.cos(k+time)*.8,5+k*.42,4+k,4+k,0x988f80,.4)
+    }
+    for(const id of ['station','terminus']) {
+      const station=spot(id)
+      if(!near(station.x,station.y,36)) continue
+      for(let j=-30;j<=30;j++) flat('white',station.x+j,station.y+6,.015,.24,2.6,0x795236)
+      for(const dy of [5.1,6.9]) flat('white',station.x,station.y+dy,.04,62,.13,0x404345)
+      for(let j=-1;j<=1;j++) flat('bus',station.x+11*j,station.y+6,.7,3.1,11,0x86af89,1,Math.PI/2)
+    }
+    if(near(426,152,18)&&(marketDay(w)||festival(w))) {
+      for(let i=0;i<14;i++) {
+        const px=419+(i%2)*14,py=140+Math.floor(i/2)*4
+        flat('white',px,py,.3,4,3,colors[i%6]!)
+        for(let k=0;k<3;k++) flat('basket',px+k-1,py,.5,.82,.82)
+      }
+    }
+    if(w.extras.home) flat('roof',115,186,3.7,5,6,islands.paint[w.extras.home]!)
+    for(const p of islands.tokens) {
+      const point=spot(p)
+      if(near(point.x,point.y)&&!w.extras.tokens.includes(p)) m.put('flare',point.x+1,.7,-point.y,1.2,1.5,1,0,0xf6ce73)
+    }
     for(const f of blocks) if(near(f.x,f.y,9)) {
       flat('white',f.x+.7,f.y-.7,0,f.w+.4,f.d+.2,0x242536,.22)
       flat('roof',f.x,f.y,f.h+.015,f.w+.3,f.d+.28,f.color)
@@ -116,9 +157,10 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     function vehicle(k:Vehicle,px:number,py:number,angle:number,color:number,driver=true) {
       if(!near(px,py,5)) return
       if(k==='foot') { person(px,py,angle,color);return }
-      const [sw,sh]=k==='rickshaw'?[1.18,2.55]:k==='bicycle'?[.77,1.95]:[1.65,6.1]
+      const [sw,sh]=k==='bus'?[2.5,10]:k==='launch'?[3.5,12]:boatKind(k)?[1.65,6.1]:
+        k==='bicycle'||k==='motorbike'?[.8,1.97]:k==='rickshaw'?[1.18,2.55]:[1.65,3.25]
       flat('disc',px+.12,py-.16,.06,sw,sh,0x202232,.36,angle)
-      flat('veh-'+k,px,py,.38,sw,sh,color,1,angle)
+      flat(k==='bus'?'bus':'veh-'+k,px,py,.38,sw,sh,color,1,angle)
       if(driver) person(px+Math.sin(angle)*.24,py+Math.cos(angle)*.24,angle,0xffeec4,.93,.84)
       if(nightfall) stage.pool.add(px,.52,-py,6,0xfdbc74,.82,true,angle,.78)
     }
@@ -130,8 +172,11 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       flat('disc',p.x,p.y,.04,1,1,0xf5cc57,.45)
     }
     for(const p of region.spots) if(near(p.x,p.y)) {
-      const active=p.id===(w.job?.to??w.waypoint)
+      const active=p.id===(stop(w))
       const col=active?0xffce59:0xfff4c9
+      if(boards['sign-'+p.id]&&eye.height<41) {
+        flat('sign-'+p.id,p.x,p.y+2.3,1.82,5.6,1.16,0xffffff,active?1:.88)
+      }
       flat('ring',p.x,p.y,.1,2.4,2.4,col,active?1:.52)
       if(nightfall) stage.pool.add(p.x,.1,-p.y,5,0xffc764,.72,true)
       if(active) m.put('arrow',p.x,1,-p.y,1,1,1,Math.PI,col)
@@ -148,7 +193,10 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       stage.pool.add(w.guide.x,.3,-w.guide.y,3,0xffbe4e,1,true)
     }
     const angle=w.heading+(w.kind==='foot'&&!reduce?Math.sin(w.walk*6)*.07:0)
-    vehicle(w.kind,x,y,angle,0xffffff)
+    vehicle(w.kind,x,y,angle,w.kind==='foot'?0xffffff:islands.paint[w.extras.coat]!)
+    if(w.kind==='rickshaw'&&w.extras.hood) for(let i=-1;i<=1;i++)
+      flat(w.extras.hood===1?'disc':'flare',x-.8*Math.sin(angle)+i*.28*Math.cos(angle),y-.8*Math.cos(angle)-i*.28*Math.sin(angle),
+        .6,.2,.24,0xffde74,1,angle)
     m.put('ring',x,.17,-y,1.34,1.34,1,0,0xffdb86,.8)
     if(w.ring) m.put('ring',x,.75,-y,4-w.ring*.04,4-w.ring*.04,1,0,0xfff7ac,.52)
     if(nightfall) {
@@ -156,9 +204,20 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       m.put('glow',x+.35,.75,-y,1,1,1,0,0xffcd5f)
     }
     if(w.swing) m.put('ring',x,.72,-y,5-w.swing*.18,5-w.swing*.18,1,0,0xffc259,w.swing/20)
-    const target=spot(w.job?.to??w.waypoint)
+    const target=spot(stop(w))
     if(distance(w,target)>5) m.put('arrow',x+1.35*(target.x-x)/distance(w,target),1,-y-1.35*(target.y-y)/distance(w,target),
       .62,.77,1,Math.atan2(target.x-x,target.y-y),0xffda73)
+    if(w.extras.bamboo) flat('white',150,302,.3,14,.4,0x9ba259)
+    if(w.extras.confusion) flat('spirit',360,124,.8,2,2.6,0x9ed0cf,.76)
+    if(w.extras.nishi) flat('spirit',x-2,y-2,.7,1.5,2,0x98bacf,.65)
+    if(night(w)&&w.extras.warnings.includes('brahmo')) flat('spirit',197,340,.4,1.7,2.2,0xffe5ad,.7)
+    const sky=weather(w)
+    if(sky===1||sky===3) m.put('white',cx,6,-cy,160,100,1,0,0x9caab0,sky===1?.31:.12)
+    if(sky>=2) for(let i=0;i<(sky===3?235:115);i++) {
+      const offset=i*31.7
+      const px=cx+((offset+time*2)%80)-40,py=cy+20-((i*13.67+time*17)%40)
+      m.put('white',px,3,-py,.025,.72,1,-.2,0xbfdce1,.46)
+    }
     stage.draw(camera,lighting(w),0x334a50,dt)
   }
   return {stage,render,eye}

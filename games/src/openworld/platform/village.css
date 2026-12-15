@@ -3,6 +3,11 @@
 .region-map { width: 100%; aspect-ratio: 576/448; background: #13212d; touch-action: none; }
 .region-map svg { width: 100%; height: 100%; display: block; }
 .playing .panel .story-card { color: #f6dfb0; border-left: 2px solid #c08b4b; padding: 6px 14px; }
+.pastime { height: 108px; position: relative; overflow: hidden; background: #354f49; border: 2px solid #936840; }
+.pastime.carrom { background: #a97949; box-shadow: inset 0 0 0 8px #714525; }
+.pastime.kite { background: linear-gradient(#355983,#d78d62); }
+.pastime .band { position: absolute; top: 0; bottom: 0; width: 19%; background: #ffce6290; transform: translateX(-50%); }
+.pastime .piece { position: absolute; color: white; bottom: 32%; transform: translateX(-50%); font-size: 27px; text-shadow: 1px 2px #181e2c; }
 .playing .route { text-align: left; padding: 4px 10px; color: #ffe09c; }
 @media (max-height: 460px) {
   .playing .radar { top: 62px; }

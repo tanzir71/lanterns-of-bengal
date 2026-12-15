@@ -1,0 +1,67 @@
+{
+  "id": "char-3",
+  "chapter": 6,
+  "bonus": false,
+  "name": {
+    "en": "The lamp on the point",
+    "bn": "চরের শেষ বাতি"
+  },
+  "item": "oil",
+  "request": {
+    "en": "Bring fresh oil to the last light on the char.",
+    "bn": "চরের শেষ বাতিতে তেল নিয়ে চলো।"
+  },
+  "memory": {
+    "en": "That lamp marks the way home for the whole river.",
+    "bn": "সারা নদীর ঘরে ফেরার পথ দেখায় ওই বাতি।"
+  },
+  "jars": [
+    3,
+    18,
+    30
+  ],
+  "keepsake": 34,
+  "chunks": [
+    "lane",
+    "bank",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "ferry",
+    "ferry",
+    "bank",
+    "bank",
+    "steps",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "ferry",
+    "lane",
+    "bridge",
+    "gap",
+    "high",
+    "pier",
+    "stile",
+    "marsh",
+    "ferry",
+    "bank",
+    "bank",
+    "lane"
+  ],
+  "threats": []
+}

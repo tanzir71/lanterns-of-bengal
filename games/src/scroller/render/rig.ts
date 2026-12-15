@@ -1,6 +1,8 @@
 import type { Stage } from '../../engine/render/stage'
 import { feet, type Walk } from '../sim/world'
 
+export const role = { id:'anchor-sv-boy', height:116 }
+
 export function figure(stage:Stage,x:number,y:number,dir:number,scale:number,step:number,pose?:Walk,tint=0xffffff,head=true) {
   const still=pose?.reduce, ride=pose && feet(pose)?.tile==='boat'
   const swing=pose?.swing??0, raised=pose?.raised
@@ -31,10 +33,18 @@ export function figure(stage:Stage,x:number,y:number,dir:number,scale:number,ste
     part('foot',kx+3,ky-2,21,27,air?.5:-a+.12,.95,clr)
     part('cloth',side*4,-48,24,32,-a,1,clr)
   }
+  if(pose && !ride && !air && Math.abs(pose.dx)<1 && !swing && !raised && !pose.land && stage.sprites.atlas.frames.has(role.id)) {
+    stage.sprites.put(role.id,x,-y,5,29*dir*scale,role.height*scale,0,0,tint,1,36/58,0)
+    if(pose.cargo&&pose.route.item!=='child') part(pose.route.item==='oil'?'can':pose.route.item,16,-56,26,26,.12)
+    const lx=x-8*dir*scale,ly=-y+36*scale
+    stage.mask.put('glow',lx,ly,8,66,66,0,0,0xff9129,.52)
+    stage.mask.put('disc',lx,ly,8,5,8,0,0,0xffe89e)
+    return {x:lx,y:ly}
+  }
   arm(.46+stride*.55,true)
   leg(false);leg(true)
-  part('torso',0,-66,38,45,stride*.03)
-  if(head) part('head',3,-98,40,39,stride*.04)
+  part('torso',0,-66,29,45,stride*.03)
+  if(head) part('head',3,-102,27,29,stride*.04)
   if(pose?.cargo && pose.route.item!=='child') part(pose.route.item==='oil'?'can':pose.route.item,-16,-57,29,29,.12)
   const arc=swing?Math.sin(Math.PI*Math.min(1,swing/31)):0
   const angle=raised?-2.05:-.78-arc*1.3+stride*.11

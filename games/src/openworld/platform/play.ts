@@ -5,8 +5,9 @@ import { saves } from '../../engine/platform/storage'
 import { ui, words } from '../../engine/platform/words'
 import { scenery } from '../render/scene'
 import { create, day, hour, migrate, night, part, type Village, type Work, type Vehicle } from '../sim/state'
-import { enter, nearest, parked, start } from '../sim/life'
-import { spot, zone } from '../sim/region'
+import { enter, location, nearest, parked, start } from '../sim/life'
+import { boatKind, spot, zone } from '../sim/region'
+import { stop, weather } from '../sim/extras'
 import { PhysicsPort } from '../sim/physics/port'
 import { step, teleport } from '../sim/village'
 import { workMenu, price } from './jobs'
@@ -14,22 +15,34 @@ import { navigatorMap, text, tuning } from './map'
 import { audio, attribution } from '../../engine/platform/audio'
 import table from '../assets/audio/audio.json'
 import credits from '../assets/audio/credits.json'
+import { illustration } from './story-card'
 
 export async function play(scene:string) {
   const h=hud('openworld'),yard=scene==='yard'||scene==='stress',stress=scene==='stress'||params.has('stress')
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
   h.credits(p=>attribution(p,credits))
-  const sandbox=testing||yard||scene==='editor'
-  const disk=saves('lob-ow',2,migrate)
+  const visits=new Map([['town','market'],['haat','haat'],['port','port'],['capital','capital'],
+    ['bus','bus'],['flood','flood'],['courier','repair']])
+  const visit=visits.get(scene)
+  const sandbox=testing||yard||scene==='editor'||!!visit
+  const disk=saves('lob-ow',3,migrate)
   const store={...disk,write:(v:Village,slot=0)=>sandbox?Promise.resolve():disk.write(v,slot)}
   const previous=sandbox?undefined:await store.read().catch(()=>{h.toast(ui.failed);return undefined})
   let w=previous??create(17,yard,stress),physics=new PhysicsPort()
-  const view=scenery(h.canvas,h.quality)
+  if(visit) {
+    location(w,spot(visit))
+    w.waypoint=visit
+    if(visit==='flood') w.extras.season=1
+    w.cash=500
+  }
+  await document.fonts.load(document.documentElement.lang==='bn'?'20px "Hind Siliguri"':'20px "Intel One Mono"').catch(()=>{})
+  const view=scenery(h.canvas,h.quality,document.documentElement.lang==='bn'?'bn':'en')
   const map=navigatorMap(h,()=>w)
   const act=h.add('act'),use=h.add('use'),bell=h.add('bell'),runButton=h.add('run'),drop=h.add('drop')
   const save=()=>{ if(!sandbox) void store.write(w).catch(()=>h.toast(ui.failed)) }
   const jobs=workMenu(h,()=>w,save,()=>map.show())
   const restore=(next:Village)=>{w=next;physics=new PhysicsPort();map.refresh(true)}
+  button(h.actions,text('phone'),jobs.phone)
   const menu=h.menu(view.stage,store,()=>w,restore,p=>{
     jobs.status(p)
     button(p,text('dolil'),jobs.story)
@@ -38,6 +51,7 @@ export async function play(scene:string) {
     button(p,t(ui.help),()=>h.modal(t(ui.help),body=>{ el('div',body,text('controls'));el('div',body,text('intro')) },menu.pause))
     if(params.has('debug')||yard) button(p,t(ui.editor),()=>map.show(true))
   },p=>{
+    jobs.climate(p)
     el('strong',p,text('assist'))
     for(const key of Object.keys(w.assists) as (keyof typeof w.assists)[])
       toggle(p,text(key),w.assists[key],v=>{w.assists[key]=v;save()})
@@ -47,12 +61,13 @@ export async function play(scene:string) {
   function react() {
     for(const event of w.events.splice(0)) {
       const k=event.kind
-      mix.effect(k)
+      const pitch=w.kind==='motorbike'?1.35:w.kind==='bus'?.67:boatKind(w.kind)?.75:1
+      mix.effect(k,['bell','double','long'].includes(k)?pitch*(1+w.extras.bell*.14):1)
       if(k==='save') save()
       if(k==='interact'&&!testing) jobs.interact()
       if(k==='story'&&!testing) jobs.story()
       if(k==='paid') h.toast(text(k)+' · '+price(event.value!))
-      if(['accepted','poor','bank','closed','vehicle','bump','trouble','dusk','hurt','faint','morning','drifter','aleya','thief','stolen'].includes(k))
+      if(['accepted','poor','bank','closed','vehicle','bump','trouble','dusk','hurt','faint','morning','drifter','aleya','thief','stolen','nextStop','cast','caught','escaped','full','arbitration','impound','besho','mamdo','nishi','brahmo'].includes(k))
         h.toast(text(k))
       if(['bell','bump','paid','swing','hurt'].includes(k)) h.vibrate()
     }
@@ -75,7 +90,7 @@ export async function play(scene:string) {
       view.render(w,alpha,dt,h.prefs.reduce)
       const dest=map.refresh()
       const at=nearest(w), boat=parked(w), dark=night(w)
-      mix.update(w.y<115||w.kind==='nouka'?'amb-river':dark?'amb-crickets':'',dark?'mus-ow-night':'mus-ow-title')
+      mix.update(w.y<115||boatKind(w.kind)?'amb-river':dark?'amb-crickets':'',dark?'mus-ow-night':'mus-ow-title')
       const hh=String(Math.floor(hour(w))).padStart(2,'0'),mm=String(Math.floor(w.seconds%60)).padStart(2,'0')
       const mood=w.job?' · '+Math.round(w.job.mood)+'%':''
       const info=text('day')+' '+day(w)+'   '+hh+':'+mm+'   '+price(w.cash)+
@@ -83,12 +98,13 @@ export async function play(scene:string) {
       h.info.textContent=info+'\n'+(at?t(at.name):text(zone(w.x,w.y)))+' · '+text(['bhor','shokal','dupur','bikel','shondha','raat'][part(w)]!)+
         (yard?' · '+(w.speed*3.6).toFixed(1)+' km/h · '+(physics.world.getBodyCount())+' ◇':'')
       h.hint.textContent=dest+mood+(stress&&w.tick>0?' · '+clock.stats().stepMs.toFixed(2)+' ms':'')
-      const ready=w.job&&distance(w,spot(w.job.to))<(w.job.type==='ferry'?8:4.5)
-      act.textContent=ready?text('finish'):at?text('talk'):dark?t(ui.act):text('interact')
+      const ready=(w.job||w.extras.trip)&&distance(w,spot(stop(w)))<(boatKind(w.kind)?8:4.5)
+      act.textContent=ready?text(w.extras.trip?.kind==='conductor'?'tickets':'finish'):at?text('talk'):dark?t(ui.act):text('interact')
       use.hidden=w.kind==='foot'&&!boat
       use.textContent=text(w.kind==='foot'?'enter':'leave')
       runButton.hidden=w.kind!=='foot';bell.hidden=w.kind==='foot'||w.kind==='nouka'
       drop.hidden=w.job?.payload!=='fish';drop.textContent=text('drop')
+      if(weather(w)===3&&w.tick%900===1) h.toast(text('stormHint'))
       act.style.setProperty('--oil',(dark?w.oil:0)+'%')
     },
   })
@@ -97,7 +113,9 @@ export async function play(scene:string) {
   if(scene==='map'||scene==='editor') map.show(scene==='editor')
   else if(scene==='settings') menu.setup()
   else if(yard) h.toast(text('yard'),5000)
+  else if(visit) h.toast(t(spot(visit).name)+' · '+text('talk'),4800)
   else if(!previous&&!testing) h.modal(t(ui.openworld),p=>{
+    illustration(p,0)
     el('div',p,text('intro'))
     el('div',p,text('grandmother'),'story-card')
     button(p,t(ui.next),h.resume,'primary')

@@ -1,8 +1,49 @@
 import { block, effects, ellipse, ink, line, shape } from '../../engine/render/brush'
 import { transport } from '../../engine/render/street'
 import type { Painter } from '../../engine/render/batch'
+export function signboards(spots:{id:string,name:{en:string,bn:string}}[],lang:'en'|'bn') {
+  const boards:Record<string,Painter>={}
+  for(const {id,name} of spots) {
+    if(['river','bridge','banyan','beel','field','flood','grove','lane','pond','char'].includes(id)) continue
+    boards['sign-'+id]=c=>{
+      c.scale(1,5)
+      block(c,'#39242b',0,0,128,25.6)
+      block(c,'#daa55c',1,1,126,23.6)
+      block(c,'#163538',2,2,124,21.6)
+      c.fillStyle='#fff2ce'
+      c.textAlign='center'
+      c.textBaseline='middle'
+      c.font=lang==='bn'?'17px "Hind Siliguri", sans-serif':'14px "Intel One Mono",monospace'
+      c.fillText(name[lang],64,13.7,117)
+    }
+  }
+  return boards
+}
 export const paint:Record<string,Painter>={
   ...effects,...transport,
+  'veh-easybike':c=>{
+    transport['veh-rickshaw']!(c)
+    block(c,'#235755',11,38,106,74);block(c,'#789e6e',13,39,102,11)
+    block(c,'#dfb753',15,60,98,6);block(c,'#afdaaa',24,78,80,18)
+  },
+  'veh-cng':c=>{
+    shape(c,'#10584b','M19 15 Q64 -8 109 15 L118 104 Q115 127 64 125 Q11 127 10 104Z',ink,3)
+    shape(c,'#89bcbb','M24 21 Q64 4 104 21 L108 43 20 43Z',ink,2)
+    block(c,'#2c383b',13,49,102,65);block(c,'#ffcb5e',20,105,88,6)
+    for(const x of [33,95]) ellipse(c,x,11,6,4,'#ffec8f')
+  },
+  'veh-motorbike':c=>{
+    transport['veh-bicycle']!(c);ellipse(c,64,51,27,20,'#ca4731',ink)
+    line(c,ink,32,64,67,64,97);line(c,'#f0ab46',5,49,100,79,100)
+  },
+  'veh-engineboat':c=>{
+    transport['veh-nouka']!(c);block(c,'#253133',44,80,40,31);block(c,'#d3693b',51,83,26,17)
+  },
+  'veh-launch':c=>{
+    shape(c,'#f4e7b3','M10 27 Q64 -20 118 27 L115 121 13 121Z',ink,3)
+    block(c,'#42818a',19,30,90,79);block(c,'#dfa744',27,33,74,64)
+    for(let i=0;i<4;i++) block(c,'#fcd79a',34,43+i*12,60,7)
+  },
   earth:c=>{
     block(c,'#b6996b',0,0,128,128)
     for(let i=0;i<100;i++) ellipse(c,i*23%128, i*i*7%127, .8+i%4,.6, i%3?'#d9c08c':'#986f50')

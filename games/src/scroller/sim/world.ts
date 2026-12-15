@@ -1,5 +1,5 @@
 import { clamp, idle, type Signal } from '../../engine/core/game'
-import { base, feel, routes, terrain, width, type Route } from '../content/routes'
+import { base, feel, lanternOrders, routes, terrain, width, type Route } from '../content/routes'
 export interface Ground { x:number, y:number, w:number, one:boolean, tile:string, origin:number, area:number }
 export type Difficulty = 'calm'|'story'|'dark'
 export type Progress = {
@@ -20,6 +20,13 @@ export function loadProgress(data: unknown): Progress {
 export function choose(p:Progress, i:number) {
   Object.assign(p,{current:i,checkpoint:0,lit:[],jars:[],out:false,lost:false})
 }
+export const puzzleStart=width+160
+export const puzzleGate=width+440
+export const wickX=(slot:number)=>puzzleStart+slot*110
+export const blocked=(w:Walk)=>w.wicksLit<w.order.length
+export function wickAt(w:Walk) {
+  return w.order.find(slot=>Math.abs(w.x-wickX(slot))<46)
+}
 export function makeWorld(route: Route, progress = fresh(), seed = 1) {
   const ground: Ground[] = []
   const lamps = route.chunks.map((tile,area)=>{
@@ -35,6 +42,7 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     return {x:origin+48,y:base,lit:area%3!==1 || progress.lit.includes(area),area}
   })
   const start = lamps[progress.checkpoint] ?? lamps[0]!
+  const order=lanternOrders[route.id]??[]
   start.lit=true
   const spirits=route.threats.map(v=>({...v,x:v.at*width+290,home:v.at*width+290,y:base-56,
     warning:0, gone:false,chase:false,dir:0,grab:0}))
@@ -49,6 +57,7 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
   })
   return {
     route,progress,ground,lamps,spirits,pickups,rng:seed,tick:0, events:[] as Signal[], prev:idle(),
+    order,wicksLit:start.area>1?order.length:0,
     x:start.x,y:start.y,oldX:start.x,oldY:start.y,dx:0,dy:0,rx:0,ry:0,face:1,walk:0,hold:0,cut:false,
     rider:ground.findIndex(g=>g.x<=start.x&&g.x+g.w>start.x&&g.y===start.y),coyote:0,jump:0,action:0,
     safeX:start.x,safeY:start.y,safeTicks:0,fallStart:start.y,invuln:0,oil:100,swing:0,raise:0,raised:false,
