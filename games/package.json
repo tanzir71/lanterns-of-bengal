@@ -1,0 +1,48 @@
+{
+  "name": "lanterns-of-bengal-games",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Lanterns of Bengal: the upgraded side-scroller and the open-world game, built from one shared engine. The original Canvas 2D prototype lives untouched at the repository root.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:site": "node tools/build-site.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:legacy": "node tools/check-legacy.mjs",
+    "check:layers": "node tools/check-layers.mjs",
+    "check:site": "node tools/check-site.mjs",
+    "verify": "node tools/verify.mjs",
+    "deploy:wait": "node tools/wait-for-deploy.mjs",
+    "art": "node tools/art/run.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-da-2": "5.3.1",
+    "@fontsource/hind-siliguri": "5.3.1",
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "idb-keyval": "6.3.0",
+    "inkjs": "2.4.0",
+    "planck": "1.5.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
+    "fast-check": "4.11.0",
+    "free-tex-packer-core": "0.5.0",
+    "lil-gui": "0.21.0",
+    "sharp": "0.35.6",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "vitest": "5.1.2",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,11 @@
+# Files the pre-push hook pins, by git object id at the commit being pushed (blob for a file,
+# tree for a folder). A line is: <object id>  <path from the repository root>
+# Only the owner changes this file. When a pinned file changes, the hook prints the new line.
+# Guard scripts the hook runs:
+c825a9b41f56fbf91edc8dcbf7ea4dd9cf633ed4  games/tools/check-legacy.mjs
+7d3c73d42ec901e768d4ad50f14dbf8508f381ed  games/tools/check-site.mjs
+ba38500873b642d0f73c1dbb02c958acc2585764  games/tools/site-lib.mjs
+# The art pipeline and its thresholds and prompt blocks (relaxing a check is the owner's call):
+44ca4b9d426aa9c60fd7eba2dc2b212b9f2d1ee3  games/tools/art
+40e2d74727c46765ccec98d5222a58242c9b11a2  games/art-src/art.config.json
+3b8636809e72fdafbd78f1dc41a0e72c3e3f5200  games/art-src/prompt-blocks.json

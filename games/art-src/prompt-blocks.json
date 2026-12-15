@@ -1,0 +1,89 @@
+{
+  "note": "Fixed prompt blocks, copied verbatim (line by line) from docs/scroller/ART.md section 2 (side view, strips) and docs/openworld/ART.md section 2 (top down, tiles). Prompts are assembled by tools/art/lib/prompt.mjs; never retype them. selftest compares these lines with the docs when ../docs exists.",
+  "blocks": {
+    "side": {
+      "source": "docs/scroller/ART.md section 2, Fixed block for side-view art",
+      "lines": [
+        "Hand-painted game asset in soft gouache with a clean, even, dark-brown outline and",
+        "muted earthy colours, flat cel shading with at most two tones per material. Flat,",
+        "even, neutral daylight. Strict side view (orthographic side elevation), facing right,",
+        "no perspective, no three-quarter angle. A single object, entirely inside the frame",
+        "with a clear margin on every side, its base resting on one straight horizontal ground",
+        "line. Background: [BACKGROUND]. No text, letters, numbers, logos or watermarks. No",
+        "ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no",
+        "background scene."
+      ]
+    },
+    "top": {
+      "source": "docs/openworld/ART.md section 2, Fixed block for top-down world art",
+      "lines": [
+        "Hand-painted game asset in soft gouache with a clean, even, dark-brown outline and",
+        "muted earthy colours. Flat, even, neutral daylight from directly above. Seen from",
+        "directly overhead: orthographic top-down view, camera looking straight down, no",
+        "perspective, no horizon, no visible side faces. A single object, centred, with its",
+        "front pointing to the top of the image, entirely inside the frame with a clear margin",
+        "on every side. Background: [BACKGROUND]. No text, letters, numbers, logos or",
+        "watermarks. No ground, no cast shadow, no glow, no light beams, no background scene."
+      ]
+    },
+    "tile": {
+      "source": "docs/openworld/ART.md section 2, Fixed block for tiles (ground, wall, roof)",
+      "lines": [
+        "Hand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral",
+        "daylight, no shadows, no highlights, no vignette. The image is one continuous square",
+        "surface filling the whole frame edge to edge, seen straight on, uniform in density so",
+        "it can repeat seamlessly. No objects, no text, no borders, no perspective."
+      ]
+    },
+    "strip": {
+      "source": "docs/scroller/ART.md section 2, Fixed block for strips (ground tops, far backdrops)",
+      "lines": [
+        "Hand-painted game asset in soft gouache with a clean, even, dark-brown outline and",
+        "muted earthy colours, flat cel shading with at most two tones per material. Flat,",
+        "even, neutral daylight. Strict side view (orthographic side elevation), no perspective.",
+        "One continuous horizontal band about three times as wide as it is tall, running off",
+        "the left and right edges of the frame with no end caps, its base on one straight",
+        "horizontal line, with a clear margin above and below. Background: [BACKGROUND]. No text,",
+        "letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist,",
+        "no sky."
+      ]
+    }
+  },
+  "backgrounds": {
+    "magenta": "flat, uniform pure magenta (#FF00FF) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no magenta anywhere in the subject",
+    "green": "flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject",
+    "transparent": "fully transparent (a real alpha channel), with no backdrop colour, no checkerboard pattern and no white fill"
+  },
+  "anchorRoles": {
+    "style": "match its brushwork, outline weight and shading",
+    "palette": "take colours from it",
+    "scale": "keep the same size relative to it",
+    "model sheet": "the same character, from this camera",
+    "identity": "the same object or person"
+  },
+  "palette": {
+    "note": "Provisional palette constants for code-made modules and for prompts that need exact colours, taken from the identity in docs/ART_BIBLE.md section 1. Replace with the palette derived from approved anchors once they exist.",
+    "colours": {
+      "outline": "#3a2a20",
+      "night-blue": "#050815",
+      "lantern-gold": "#f6c36b",
+      "paddy-green": "#6f8f3e",
+      "paddy-dark": "#4d6b2e",
+      "banana-leaf": "#7da04a",
+      "clay-red": "#a8553a",
+      "brick-red": "#8e3b2c",
+      "mud-wall": "#a98a66",
+      "tin-grey": "#8a9196",
+      "tin-blue": "#5f7d95",
+      "tin-rust": "#9a6040",
+      "river-grey-green": "#6f8378",
+      "sand": "#cdb58a",
+      "cloth-off-white": "#e8dfcc",
+      "rickshaw-red": "#b8432f",
+      "rickshaw-teal": "#2f7f7a",
+      "wood-brown": "#7a5a3c",
+      "bamboo": "#b39b5e",
+      "rubber-black": "#2a2624"
+    }
+  }
+}

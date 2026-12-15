@@ -1,0 +1,79 @@
+#!/bin/sh
+# Pre-push guard for lanterns-of-bengal.
+#
+# Enable once, from the repository root:
+#     git config core.hooksPath .codex/git-hooks
+#
+# There is no CI and no GitHub Actions here: a push to main is the deploy, so
+# this hook is the last check before the live site changes. It lives under
+# .codex/ because Codex's sandbox cannot write there; an agent cannot quietly
+# change the hook or the list of guard scripts beside it.
+#
+#   1. Pure git, no project code: the frozen prototype in what is being pushed
+#      is identical to the baseline commit, and nothing is being deleted.
+#   2. Pure git: games/ and the generated site have no uncommitted changes, so
+#      what was checked is what is pushed.
+#   3. The files pinned in guards.txt are unchanged: the guard scripts it runs
+#      (a push runs outside the sandbox with your permissions, so this hook
+#      refuses to run a script that changed since you last looked at it), the
+#      art pipeline folder and its thresholds.
+#   4. Those scripts: the full freeze check, and "the committed site is the
+#      build of the committed source".
+#
+# To push anyway, as the owner, on purpose:  git push --no-verify origin main
+
+BASE=15d13fcf88537b19602f14fdaf0f0ba857135ec6
+FROZEN="index.html style.css game.js assets .htaccess .nojekyll .gitattributes"
+GENERATED="scroller openworld _app preview version.json"
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+fail() {
+  echo "" >&2
+  echo "pre-push REFUSED: $1" >&2
+  exit 1
+}
+
+# 1. What is being pushed.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    *[!0]*) ;;
+    *) fail "this push would delete $remote_ref. Deleting a remote branch or tag is the owner's call." ;;
+  esac
+  # shellcheck disable=SC2086
+  if ! git diff --quiet "$BASE" "$local_sha" -- $FROZEN; then
+    git diff --stat "$BASE" "$local_sha" -- $FROZEN >&2
+    fail "the frozen prototype in $local_ref differs from the baseline. Restore it with: git checkout $BASE -- <path>, commit, and push again."
+  fi
+done
+
+# 2. Nothing unchecked on disk.
+# shellcheck disable=SC2086
+dirty=$(git status --porcelain -- games $GENERATED)
+if [ -n "$dirty" ]; then
+  echo "$dirty" >&2
+  fail "games/ or the generated site has uncommitted changes. Commit them (after npm run verify) or put them aside, then push."
+fi
+
+# 3. Pinned files are unchanged in what is being pushed: the guard scripts this hook runs, the
+#    art pipeline (one line pins the whole folder by its git tree id) and its thresholds, so a
+#    check cannot be weakened without the owner seeing it. Read from HEAD, which step 2 has just
+#    shown matches the working tree.
+list="$root/.codex/git-hooks/guards.txt"
+[ -f "$list" ] || fail ".codex/git-hooks/guards.txt is missing."
+while read -r want path; do
+  case "$want" in ''|\#*) continue ;; esac
+  have=$(git rev-parse "HEAD:$path" 2>/dev/null)
+  if [ "$have" != "$want" ]; then
+    fail "$path is not the version pinned in .codex/git-hooks/guards.txt.
+  Owner: read the change (git log -p -- $path). If you accept it, replace its line in guards.txt with:
+      $have  $path
+  and commit that file yourself."
+  fi
+done < "$list"
+
+# 4. The guards.
+node games/tools/check-legacy.mjs || fail "the freeze check failed (see above)."
+node games/tools/check-site.mjs || fail "the site check failed (see above)."
+exit 0

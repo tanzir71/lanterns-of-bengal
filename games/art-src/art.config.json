@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "games": {
+    "scroller": {
+      "view": { "v": "side", "why": "The night walk is a strict side elevation (docs/scroller/ART.md section 2)." },
+      "texelsPerMetre": { "v": 160, "why": "80 world units per metre at 2 texels per unit (docs/scroller/ART.md section 2)." },
+      "sets": { "v": [{"name":"2x","factor":1},{"name":"1x","factor":0.5}], "why": "The 80-texel set for weaker phones is resized from the same masters, never from the 160 set." },
+      "pageGroup": { "v": "chapter", "why": "Night-walk pages load per chapter (docs/ART_BIBLE.md section 4 step 6)." },
+      "maxPages": { "v": 6, "why": "Page budget per chapter and set; about 60 slice images fit in 2 to 4 pages of 2048 px." }
+    },
+    "openworld": {
+      "view": { "v": "top", "why": "The open world looks straight down (docs/openworld/ART.md section 1)." },
+      "texelsPerMetre": { "v": 64, "why": "One global scale, 64 px per metre: a 2 m cell is a 128 px tile (docs/openworld/ART.md section 3)." },
+      "longTexelsPerMetre": { "v": 32, "why": "Assets longer than 8 m marked long are authored at 32 px per metre (same section)." },
+      "sets": { "v": [{"name":"1x","factor":1}], "why": "The open world ships one texel set." },
+      "pageGroup": { "v": "game", "why": "The open world's slice is one map; pages are per game." },
+      "maxPages": { "v": 8, "why": "About 100 slice images at 64 px per metre need 3 to 6 pages of 2048 px." }
+    }
+  },
+  "prefixes": {
+    "veh": "vehicle",
+    "hood": "hood",
+    "ped": "people",
+    "gnd": "ground",
+    "roof": "roof",
+    "wall": "wall",
+    "prop": "prop",
+    "dec": "decal",
+    "kit": "kit",
+    "bg": "backdrop",
+    "item": "item",
+    "spirit": "spirit",
+    "part": "part",
+    "card": "card",
+    "anchor": "anchor"
+  },
+  "softAlphaCategories": { "v": ["decal","backdrop"], "why": "Decals have soft alpha edges by design and far strips may fade; they skip the translucency check." },
+  "prompt": {
+    "backgroundRoute": { "v": "magenta", "why": "Default until the A0 smoke test runs: flat magenta works whether or not native alpha is clean (docs/ART_BIBLE.md section 3)." }
+  },
+  "alpha": {
+    "native": {
+      "borderAlphaMax": { "v": 8, "why": "An image whose border alpha median is at most 8 is treated as carrying native alpha." },
+      "minTransparentFraction": { "v": 0.05, "why": "At least 5% non-opaque pixels, or the alpha channel is a formality." },
+      "snapLow": { "v": 11, "why": "Alpha below 12 is generator dust (research: zero alpha below 12 of 255); snapped to 0." },
+      "snapHigh": { "v": 247, "why": "Native opaque areas come back at 252 to 254 (Codex research); 247 and above snap to 255, so none remain in 250 to 254." },
+      "matteFitPx": { "v": 3, "why": "Edge pixels look for their interior colour within 3 px (generator edge ramps are 1 to 3 px)." },
+      "matteMinEdgePx": { "v": 200, "why": "A matte is fitted only from at least 200 edge pixels." },
+      "whiteMatteMin": { "v": 230, "why": "A fitted matte with every channel at least 230 means edges were matted on white (edges research)." },
+      "blackMatteMax": { "v": 25, "why": "A fitted matte within 25 of black means the file holds premultiplied colour (edges research)." }
+    },
+    "chroma": {
+      "borderBandFrac": { "v": 0.004, "why": "The key is estimated from a border band 0.4% of the short side wide, at least 3 px (edges research: 3 to 6 px)." },
+      "differenceMinKeyChroma": { "v": 100, "why": "Backdrops with channel spread of at least 100 are keyed by colour difference; greyer ones (the prototype's sheets) by distance." },
+      "candidateSignalFrac": { "v": 0.85, "why": "Plate candidates carry at least 85% of the border's key signal (edges research)." },
+      "candidateRatio": { "v": 0.8, "why": "and their key signal is at least 80% of their brightest channel (edges research)." },
+      "distanceMin": { "v": 10, "why": "Distance mode: plate candidates lie within at least 10 RGB units of the border median." },
+      "distanceNoiseMul": { "v": 2, "why": "Distance mode: or twice the border's 90th-percentile distance, whichever is larger." },
+      "plateCellPx": { "v": 32, "why": "The plate is a 32 px grid of medians, upsampled bilinearly (edges research)." },
+      "plateCellMinFrac": { "v": 0.25, "why": "A grid cell needs 25% candidates to set its own plate value; others are filled from neighbours." },
+      "plateMaxRange": { "v": 64, "why": "A plate varying more than 64 levels is a gradient or scene, not a backdrop; the research's realistic test backdrop measured 48." },
+      "borderKeyLikeMin": { "v": 0.9, "why": "At least 90% of the border band must look like the key, or the backdrop is missing (painted scene, checkerboard, cast ground)." },
+      "matteLow": { "v": 0.1, "why": "Raw matte below 0.10 is background; edges research K2 best setting (alpha error 0.0014)." },
+      "matteHigh": { "v": 0.8, "why": "Raw matte above 0.80 is opaque; same K2 setting." },
+      "matteBandPx": { "v": 2, "why": "Soft alpha only within 2 px of accepted background (K2 best: band 2); interior stays opaque whatever its colour." },
+      "matteRefRadius": { "v": 2, "why": "Distance mode: reference colours for the colour-line matte are looked for within 2 px, no closer to the background." },
+      "holeMinArea": { "v": 1, "why": "Any enclosed region that matches the plate is background, however small (tiny pockets between spokes showed as magenta dots at 12)." },
+      "holeAlphaRawMax": { "v": 0.03, "why": "An enclosed pixel matches the plate when its raw matte is below 0.03 (edges research)." },
+      "holeCleanFrac": { "v": 0.5, "why": "An enclosed region is background when more than half of it matches the plate (edges research)." },
+      "shadowChromaFrac": { "v": 0.8, "why": "A shadow on the backdrop keeps at least 80% of the key's chromaticity (edges research)." },
+      "shadowMinValue": { "v": 0.3, "why": "and at least 30% of the plate's brightness (edges research)." },
+      "shadowMaxF": { "v": 40, "why": "After unmixing, a partial pixel whose brightest channel is below 40 is a cast shadow (edges research)." },
+      "shadowCoreDistPx": { "v": 3, "why": "if it lies more than 3 px from the solid core (edges research)." },
+      "despillExtraPx": { "v": 2, "why": "Despill reaches 2 px past the matte band." },
+      "despillMargin": { "v": 6, "why": "An edge pixel may carry 6 units more key signal than the colour further in before it is corrected." },
+      "snapLow": { "v": 3, "why": "Matte alpha at or below 3 is snapped to 0 (edges research: alpha <= 3 to 0)." },
+      "snapHigh": { "v": 252, "why": "Matte alpha at or above 252 is snapped to 255 (edges research)." },
+      "collisionAlphaRaw": { "v": 0.9, "why": "Subject colours with a raw matte below 0.9 collide with the key (pink and purple under magenta)." },
+      "distanceFloor": { "v": 3, "why": "Distance mode: the background threshold never drops below 3 RGB units." },
+      "distanceNoiseRmsMul": { "v": 6, "why": "Distance mode: after the plate is found, background is within 6 times the backdrop noise of it. Calibrated on the prototype sheets (noise 1.2 to 1.3): 4 kept the boat hull but left 3,347 backdrop specks on the transport sheet, 8 lost more hull; 6 keeps more hull with 81 specks." }
+    },
+    "external": {
+      "command": { "v": [], "why": "Empty until the owner installs a background remover (rembg with BiRefNet); see the README." }
+    }
+  },
+  "components": {
+    "componentAlpha": { "v": 32, "why": "Shapes are counted on alpha of at least 32 so faint matte noise does not join separate objects." },
+    "speckMinPx": { "v": 6, "why": "Components under 6 px are always specks." },
+    "speckFrac": { "v": 0.0005, "why": "Components under 0.05% of the main shape's area are specks, removed and counted." },
+    "speckKeepNearPx": { "v": 2, "why": "Tiny bits within 2 px of the object are part of its edge, not specks." },
+    "mergeGapMinPx": { "v": 3, "why": "Detached parts within 3 px of the object (a flame tip, a spoke end) stay with it, and are reported." },
+    "mergeGapFrac": { "v": 0.01, "why": "The automatic merge distance grows to 1% of the object's diagonal; anything farther needs an explicit merge rule in the row." },
+    "secondObjectFrac": { "v": 0.01, "why": "A separate shape of at least 1% of the main area is a second object." }
+  },
+  "measure": {
+    "contactTolMinPx": { "v": 1, "why": "Columns within 1 px of the lowest row are in ground contact." },
+    "contactTolFrac": { "v": 0.01, "why": "Or within 1% of the object's height for large masters." },
+    "contactGroupGapPx": { "v": 2, "why": "Contact columns more than 2 px apart are separate feet or wheels." },
+    "hazeBodyAlpha": { "v": 128, "why": "The solid body is alpha of at least 128." },
+    "hazeDistMinPx": { "v": 2, "why": "Semi-transparent pixels more than 2 px outside the body are haze, not edge ramp." },
+    "hazeDistFrac": { "v": 0.003, "why": "On large masters the allowed ramp grows to 0.3% of the long side (3 px at 1024)." },
+    "interiorDepthPx": { "v": 3, "why": "Interior means more than 3 px from transparency." },
+    "translucentBelow": { "v": 250, "why": "Interior alpha below 250 counts as translucent." },
+    "residueDist": { "v": 60, "why": "An edge pixel within 60 RGB units of the key colour reads as key residue on screen." },
+    "residueZonePx": { "v": 2, "why": "Residue is counted in the outer 2 px of the object." },
+    "shadowTMin": { "v": 0.15, "why": "Darkened key between 15% and 85% of the key's brightness is a painted shadow on the key." },
+    "shadowTMax": { "v": 0.85, "why": "Above 85% it is the key itself or its matte." },
+    "shadowLineDist": { "v": 28, "why": "Within 28 units of the black-to-key line." },
+    "shadowAlphaMin": { "v": 20, "why": "Native alpha: dark pixels with alpha 20 to 200 are a translucent shadow." },
+    "shadowAlphaMax": { "v": 200, "why": "Above 200 they are dark art, such as the outline." },
+    "shadowLumaMax": { "v": 70, "why": "Dark means luma at most 70." },
+    "groundBandFrac": { "v": 0.05, "why": "The bottom 5% of a side-view object is checked for a painted ground patch." },
+    "markCornerFrac": { "v": 0.12, "why": "Generator marks sit within 12% of the short side of a corner (the prototype's sheets: 35 to 98 px marks)." },
+    "markMinContrast": { "v": 40, "why": "On opaque sheets a mark is at least 40 luma brighter than the corner's median." },
+    "markMinLuma": { "v": 170, "why": "On keyed images a mark is bright: luma of at least 170." },
+    "markMaxSaturation": { "v": 70, "why": "Marks are grey-white: channel spread at most 70." },
+    "markMinArea": { "v": 20, "why": "Smaller bright blobs are noise." },
+    "markFillMin": { "v": 0.12, "why": "A four-point star fills 12% to 65% of its box; a disc or square fills more." },
+    "markFillMax": { "v": 0.65, "why": "Upper bound of the star fill ratio." },
+    "markStarness": { "v": 1.6, "why": "Arms on the axes: at least 1.6 times more coverage on the axes than on the diagonals." },
+    "spillBandPx": { "v": 2, "why": "Key-hue spill is looked for in the outer 2 px of the object." },
+    "spillMinChroma": { "v": 0.08, "why": "Only pixels with Oklab chroma above 0.08 can carry a visible key hue (consistency research)." },
+    "spillMaxHueDeg": { "v": 25, "why": "Within 25 degrees of the key's Oklab hue counts as key spill (consistency research)." },
+    "shadowAwayPx": { "v": 3, "why": "Native alpha: a translucent dark pixel counts as shadow only more than 3 px from the solid body." }
+  },
+  "limits": {
+    "borderPx": { "v": 0, "why": "No visible pixel may touch the image border before trimming (the object was cut off)." },
+    "minMarginFrac": { "v": 0.04, "why": "Margins under 4% of the short side are reported as a warning: the prompt asks for a clear margin (consistency research)." },
+    "hazeFraction": { "v": 0.003, "why": "Haze pixels at most 0.3% of the body area." },
+    "translucentInterior": { "v": 0.001, "why": "Interior partial alpha (more than 3 px inside) at most 0.1% of interior pixels. Research start value 0.05%; converging wheel spokes leave sub-pixel pockets measured at 0.057% on a clean synthetic wheel, so 0.1%." },
+    "residueFraction": { "v": 0.01, "why": "At most 1% of edge pixels may sit near the key colour." },
+    "haloLuma": { "v": 25, "why": "A rim more than 25 luma lighter than the pixels 3 px inside is a light halo." },
+    "shadowFraction": { "v": 0.01, "why": "At most 1% of object pixels may look like a painted shadow." },
+    "groundOverhang": { "v": 0.12, "why": "A solid bottom band more than 12% wider than the object above it is a painted ground patch." },
+    "groundBottomFill": { "v": 0.9, "why": "and the band is solid across at least 90% of its own width (two wheels or feet leave a gap)." },
+    "tiltDeg": { "v": 1.5, "why": "The supporting edge under the centre of mass must be level within 1.5 degrees." },
+    "tiltMinSupportFrac": { "v": 0.15, "why": "Tilt is judged only when the supporting edge spans at least 15% of the width (two feet, two wheels)." },
+    "comOffset": { "v": 0.2, "why": "Top down: centre of mass within 20% of the bounds' centre per axis; real vehicles are front-light (the code-made rickshaw measures 17%), a stray piece or cut part is far beyond." },
+    "aspect": { "v": 0.2, "why": "Aspect error above 20% fails: the drawing's proportions are wrong for the real size (research; the prototype's defects were 8 to 36%)." },
+    "dimPx": { "v": 2, "why": "Scaled size within 2 px of real size times scale on the fit dimension (docs/ART_BIBLE.md section 4)." },
+    "seamRatio": { "v": 1.6, "why": "Seam ratio above 1.6 fails; non-tileable textures measure 2.4 to 4.5 (research)." },
+    "duplicateHamming": { "v": 2, "why": "128-bit dHash within 2 bits of another master is a duplicate (dhash author's threshold, research)." },
+    "bakeBboxTolerance": { "v": 0.05, "why": "A code-made model's bounding box must match the manifest's metres within 5% per axis (Astra research)." },
+    "aspectWarn": { "v": 0.1, "why": "Aspect error above 10% against the manifest is a warning (consistency research)." },
+    "partialRatioWarn": { "v": 2, "why": "Partial-alpha pixels per perimeter pixel above 2 is a warning (research: clean edge 0.58)." },
+    "partialRatio": { "v": 4, "why": "Above 4 fails: a glow, soft shadow or haze (research: soft shadow 14.7, glow 41 to 162)." },
+    "skirtFraction": { "v": 0.005, "why": "Side view: visible pixels below the foot-line above 0.5% of the opaque area are a painted shadow or ground (research)." },
+    "glowExcessL": { "v": 0.15, "why": "Partial pixels brighter than the body by more than 0.15 Oklab L are a baked glow (research)." },
+    "keyHueSpill": { "v": 0.01, "why": "At most 1% of the edge band may carry the key's hue (research)." },
+    "straightCut": { "v": 0.25, "why": "A solid run over 25% of a top, left or right bounds edge suggests a straight crop; a warning (research)." },
+    "seamRatioWarn": { "v": 1.3, "why": "Seam ratio above 1.3 is a warning; tileable textures measure 0.96 to 1.00 (research)." },
+    "tileDrift": { "v": 0.02, "why": "Tiles and strips: lighting drift across the swatch above 0.02 Oklab L (one just-noticeable difference) tiles into stripes (research)." },
+    "outlierZ": { "v": 3.5, "why": "Style features with a modified z-score above 3.5 against approved assets of the category are outliers (Iglewicz and Hoaglin)." },
+    "outlierMinApproved": { "v": 8, "why": "Outliers only fail once 8 approved assets exist in the category; before that they warn (research)." },
+    "symmetryAxisDeg": { "v": 2, "why": "Rows marked symmetric (top-down vehicles): principal axis within 2 degrees of vertical (research)." },
+    "mirrorIoU": { "v": 0.95, "why": "Rows marked symmetric: mask IoU with the mirror image at least 0.95 (research)." },
+    "moduleMaxLines": { "v": 400, "why": "Code-made modules obey the project's 400-line ceiling (AGENTS.md)." },
+    "keyCollisionEdge": { "v": 0.02, "why": "More than 2% of the silhouette in key-colliding colours loses edge opacity: regenerate on the other key (edges research)." },
+    "keyCollisionCore": { "v": 0.005, "why": "More than 0.5% of the interior in key-colliding colours is a warning: protected by the trimap, but choose the other key next time (edges research)." },
+    "partialRatioLow": { "v": 0.5, "why": "Below 0.5 partial pixels per perimeter pixel the edge is a 1-bit staircase (edges research G2); a warning at master resolution." },
+    "groundDarkL": { "v": 0.3, "why": "A wide bottom band darker than Oklab L 0.3 is a painted shadow (the prototype's palm sits on one)." },
+    "groundHueDiffDeg": { "v": 40, "why": "Or one whose hue differs from the object above by more than 40 degrees is painted ground (consistency research); a flared trunk or plinth shares the object's colour." }
+  },
+  "scale": {
+    "kernel": { "v": "lanczos2", "why": "Measured on an outlined test disc at 2x to 6x: lowest premultiplied error with less ringing than lanczos3." },
+    "snapLow": { "v": 3, "why": "Resampling ringing leaves alpha 1 to 3 just outside edges; snapped to 0." },
+    "snapHigh": { "v": 252, "why": "Ringing dips opaque interiors to 252 to 254; snapped to 255." },
+    "upscaleWarnAbove": { "v": 0.05, "why": "Masters enlarged by more than 5% are reported: they will look soft." }
+  },
+  "seamless": {
+    "bandFrac": { "v": 0.12, "why": "The join is cross-faded over 12% of the width each side: wide enough to hide the step, narrow enough to limit ghosting." },
+    "minBandPx": { "v": 8, "why": "At least 8 px of cross-fade on small tiles." }
+  },
+  "bleed": {
+    "layers": { "v": 4, "why": "Four rings of averaged edge colour cover 2 px padding, bilinear taps and one mip level." },
+    "nearestPx": { "v": 8, "why": "Beyond that, 8 more px take the nearest edge colour; the rest is the mean edge colour (flat, cheap to encode)." }
+  },
+  "harmonise": {
+    "enabled": { "v": false, "why": "Off until the owner approves anchors; then a category's approved anchors supply the target statistics." },
+    "strength": { "v": 0.5, "why": "Half strength (consistency research: global Oklab moves at half strength)." },
+    "maxLShift": { "v": 0.03, "why": "Mean lightness moves by at most 0.03 Oklab L (1.5 just-noticeable differences)." },
+    "minChromaScale": { "v": 0.85, "why": "Chroma is scaled by no less than 0.85 ..." },
+    "maxChromaScale": { "v": 1.15, "why": "... and no more than 1.15 (research)." },
+    "maxP95Change": { "v": 0.04, "why": "If the 95th-percentile per-pixel change exceeds 0.04 Oklab (2 JND), regenerate instead of correcting (research)." }
+  },
+  "pack": {
+    "maxPage": { "v": 2048, "why": "Pages of at most 2048 px (docs/ART_BIBLE.md section 4 step 6; safe on every sampled phone)." },
+    "powerOfTwo": { "v": true, "why": "Power-of-two pages: the safe choice for mipmapped pages on older mobile GPUs." },
+    "games": { "v": {"scroller":{"padding":2,"align":1,"mipLevels":0},"openworld":{"padding":4,"align":4,"mipLevels":2}}, "why": "Night walk: no mipmaps, 2 texels of transparent padding per side. Open world: a custom mip chain to level 2, so frames align to 4 with 4 texels per side (edges research: gutter at least 2^L, frames aligned to 2^L)." },
+    "extrude": { "v": 1, "why": "Tiles and strips get 1 texel of wrapped extrusion inside their padding, so bilinear sampling at a cell edge reads the wrap neighbour." },
+    "innerPad": { "v": {"part":4,"spirit":8}, "why": "Transparent margin inside the frame: rig parts rotate (rig research: 4 texels); spirits are displaced by a vertex shader (8 texels)." },
+    "bleedTestMax": { "v": 1, "why": "Sampling bleed test: a frame sampled on its page may differ from the same frame alone by at most 1/255 (edges research G10)." }
+  },
+  "encode": {
+    "candidates": { "v": [{"name":"lossy-q85-drawing","quality":85,"alphaQuality":100,"exact":true,"effort":6,"preset":"drawing"},{"name":"lossy-q90-drawing","quality":90,"alphaQuality":100,"exact":true,"effort":6,"preset":"drawing"},{"name":"lossy-q95-drawing","quality":95,"alphaQuality":100,"exact":true,"effort":6,"preset":"drawing"},{"name":"lossless-exact","lossless":true,"exact":true,"effort":6}], "why": "Smallest first. Edges research E6: q85 exact drawing gave 37.1 dB and edge p99 9.9; alpha stays lossless at alphaQuality 100; exact keeps hidden colour; smartSubsample did not help." },
+    "limits": {
+      "alphaChanged": { "v": 0, "why": "No alpha value may change in the round trip (edges research G9)." },
+      "psnr": { "v": 36, "why": "Alpha-weighted PSNR of at least 36 dB (edges research G9)." },
+      "edgeCompositeP99": { "v": 12, "why": "Partial-alpha pixels composited over black and over white: 99th-percentile error at most 12 levels (edges research G9, measured on partial-alpha pixels as in E6)." }
+    }
+  },
+  "bake": {
+    "supersample": { "v": 4, "why": "4x4 supersampling: exact coverage alpha in 16 steps from an unlit render." },
+    "marginTexels": { "v": 4, "why": "4 texels of empty margin around a baked view; anything in it means the frame clipped the model." },
+    "timeoutMs": { "v": 60000, "why": "A bake page that takes longer than a minute is stuck." }
+  },
+  "contact": {
+    "grey": { "v": "#808080", "why": "Mid-grey ground for judging edges (docs/ART_BIBLE.md section 3)." },
+    "night": { "v": "#050815", "why": "The prototype's night blue." },
+    "maxWidth": { "v": 2400, "why": "Contact sheets wider than 2400 px are hard to read on a phone; larger sets wrap." }
+  },
+  "split": {
+    "mergePx": { "v": 2, "why": "Shapes within 2 texels are one object (a 2 px dilation, as the rig research specifies for parts sheets); reported per object." },
+    "minFrac": { "v": 0.001, "why": "Fragments under 0.1% of the largest object are rejected (rig research)." },
+    "minPx": { "v": 30, "why": "and anything under 30 px (the prototype's hero frames had 4 to 24 speckle islands under 30 px)." },
+    "marginPx": { "v": 4, "why": "Each split object is written with 4 transparent texels around it." },
+    "solidAlpha": { "v": 128, "why": "Shapes are counted on alpha of at least 128; solid=<alpha> raises it for sheets whose painted glows join separate figures (reported)." }
+  }
+}

@@ -1,0 +1,58 @@
+# Codex rules: let the agent commit and push milestones to main by itself.
+#
+# This is a DRAFT kept under docs/ so that it is inert. To use it (docs/KICKOFF.md, step 6):
+#   1. Copy it to  .codex/rules/git-milestones.rules  in this repository.
+#   2. Check it:   codex execpolicy check --pretty --rules .codex/rules/git-milestones.rules -- git push origin main
+#      The answer should be "allow". Then check  -- git push origin main --force  : it should be "forbidden".
+#      If Codex reports a syntax error, its rules format has changed: delete the copied file.
+#   3. Trust the project in Codex so project rules load.
+#
+# "allow" means Codex runs the command outside its sandbox without asking, as
+# your normal Windows user, so git uses the credentials you are already signed
+# in with. Two limits to know:
+#
+#   - Matching is by argument prefix only. A rule sees the start of a command,
+#     not flags added after it. The "forbidden" entries below close the common
+#     spellings and no more. The real protection against a force push is the
+#     GitHub ruleset on main (docs/KICKOFF.md, step 2).
+#   - A push runs the pre-push hook outside the sandbox. That hook lives in
+#     .codex/git-hooks/, which the sandbox cannot write, and it refuses to run a
+#     guard script that differs from the version pinned beside it.
+#
+# Nothing here allows running a script the agent can edit. In particular
+# `npm run deploy:wait` is deliberately not allow-listed: it needs the network,
+# so Codex asks, or reports that it could not check.
+
+# Reading the repository is always fine.
+prefix_rule(pattern = ["git", ["status", "diff", "log", "show", "rev-parse", "ls-files", "ls-tree", "cat-file"]], decision = "allow")
+
+# The ship loop, one plain command at a time (docs/SHIPPING.md).
+prefix_rule(pattern = ["git", "add"], decision = "allow")
+prefix_rule(pattern = ["git", "commit", "-F"], decision = "allow",
+            justification = "Milestone commits only, message read from a file")
+prefix_rule(pattern = ["git", "fetch", "origin"], decision = "allow")
+prefix_rule(pattern = ["git", "merge", "--ff-only", "origin/main"], decision = "allow")
+prefix_rule(pattern = ["git", "push", "origin", "main"], decision = "allow",
+            match = ["git push origin main"],
+            not_match = ["git push --force origin main"])
+prefix_rule(pattern = ["git", "revert"], decision = "allow",
+            justification = "Rolling back is always a new commit")
+
+# Tags are the owner's call.
+prefix_rule(pattern = ["git", "tag"], decision = "prompt")
+
+# History on main is append-only, and the hook is never skipped.
+prefix_rule(pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--force-if-includes", "--delete", "-d", "--mirror", "--all", "--no-verify"]],
+            decision = "forbidden", justification = "Never force, delete, mirror or skip the hook; use git revert")
+prefix_rule(pattern = ["git", "push", "origin", "main", ["--force", "-f", "--force-with-lease", "--force-if-includes", "--no-verify", "--delete", "-d"]],
+            decision = "forbidden", justification = "Never force or skip the hook; use git revert",
+            match = ["git push origin main --force", "git push origin main --no-verify"])
+prefix_rule(pattern = ["git", "push", "origin", ["+main", ":main", "--delete", "-d", "--force", "-f", "--no-verify"]],
+            decision = "forbidden", justification = "Never force-update or delete main")
+prefix_rule(pattern = ["git", ["rebase", "filter-branch", "filter-repo"]], decision = "forbidden",
+            justification = "Never rewrite history; use git revert")
+prefix_rule(pattern = ["git", "reset", "--hard"], decision = "forbidden")
+prefix_rule(pattern = ["git", "commit", ["--amend", "--no-verify", "-n"]], decision = "forbidden")
+prefix_rule(pattern = ["git", "add", "--renormalize"], decision = "forbidden",
+            justification = "Renormalising line endings would rewrite the frozen prototype files")
+prefix_rule(pattern = ["git", ["config", "remote", "checkout", "restore", "clean", "stash", "branch", "switch", "-c", "-C"]], decision = "prompt")
