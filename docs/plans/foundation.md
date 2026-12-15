@@ -90,6 +90,7 @@ Creates: `tools/verify.mjs`; the Vite and TypeScript configuration; the Playwrig
 - [x] 2026-12-15 22:31 Dhaka. F1.2 ran all six steps in the foreground. See `games/.verify/report.json`.
 - [x] 2026-12-15 22:34 Dhaka. F1.3 confirmed no workflow, hook path `.codex/git-hooks`, clean frozen paths and `i/lf w/crlf` for all six frozen text files.
 - [x] 2026-12-15 22:37 Dhaka. F1.4 shipped `cac1d91`, build `01f6104`, live in 21 s. Chromium followed both live links and returned to the preview.
+- [x] 2026-12-15 22:47 Dhaka. F1 visual revision `d034f9b`, build `c4ef078`, live in 31 s. A second clean clone passed `npm ci`, `npm run check:site` and all six steps of `npm run verify`. The live `node tests/e2e/titles.mjs` check confirmed both local fonts, languages, WebGL 2 and build IDs. Inspected the new captures and tested movement in the original again.
 - [ ] F2.1 Core
 - [ ] F2.2 Platform
 - [ ] F2.3 Headless WebGL spike

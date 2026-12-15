@@ -6,9 +6,9 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 
 | | |
 |---|---|
-| Milestone | F1 site and ship loop. The next step after the phone check is F2 in a fresh session. |
+| Milestone | F1 shipped. Awaiting the owner's phone check before F2 in a fresh session. |
 | Current plan | `docs/plans/foundation.md` |
-| Last site commit and build | F1 `cac1d91`, build `01f6104` confirmed live after 21 s |
+| Last site commit and build | F1 `d034f9b`, build `c4ef078` confirmed live after 31 s |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -99,3 +99,4 @@ One line per session: date, milestone, what was pushed (commit, build id, live o
 - 2026-12-15 pre-flight. Confirmed branch publishing, activated the default branch ruleset against deletion and force pushes, removed the old workflow, and enabled `.codex/git-hooks`. Restricted the Windows Users group to read and execute on this checkout. Node 24.23.0, `npm ci`, Chromium install, legacy and site checks passed. The draft policy returned allow and forbidden as expected. Used the step 6 fallback to leave the protected `.codex/` files untouched.
 - 2026-12-15 22:26 Dhaka. Pre-flight `42d64cb`, build `474b6fd` live after 31 s. All five repository skills were available.
 - 2026-12-15 22:37 Dhaka. F1 `cac1d91`, build `01f6104` live after 21 s. Staging, commit and push ran without prompts. The hook printed both checks. Chromium opened both games from the live preview and loaded the hashed files. The live prototype matched the baseline and responded to movement.
+- 2026-12-15 22:47 Dhaka. F1 `d034f9b`, build `c4ef078` live after 31 s. Restored Doto and Intel One Mono to the new screens and preview, with pixelated river scenes. Clean-clone verification, the push guard, live font and navigation tests, baseline comparison and original game movement all passed. Next is the F1 phone check above.
