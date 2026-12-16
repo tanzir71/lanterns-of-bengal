@@ -33,15 +33,21 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Added low drifter patrols, a harmless first encounter that can be dispersed, pursuit and retreat, cloth motion, a visible swing arc and buffered input during hit-stop.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
 
+2026-12-16 · Keep the hem 11 units above flat ground, with four units of movement either way. Follow the bank independently of the boy.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+The harmless pass was fixed in place at a height of 188. A lamp could also pin an approaching ghost indefinitely.
 
 No observations from playtests.
 

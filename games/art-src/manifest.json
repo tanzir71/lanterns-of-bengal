@@ -1270,6 +1270,355 @@
       }
     },
     {
+      "id": "kit-clay",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Full frame texture of compact russet clay seen in vertical cross section, a subtle stipple of fine sienna gravel with a few thin, faint ochre veins throughout. Flat even coverage of the same warm clay colour from corner to corner with no surface line or grass. Use both references for brush style only.",
+      "file": "scroller/kit/kit-clay-v1.png",
+      "sha256": "6f0005e5a84f594570f58534e35797bb1c7eb58b9c9854705c115a60fa704945",
+      "sizeMetres": {
+        "length": 1.85
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Full frame texture of compact russet clay seen in vertical cross section, a subtle stipple of fine sienna gravel with a few thin, faint ochre veins throughout. Flat even coverage of the same warm clay colour from corner to corner with no surface line or grass. Use both references for brush style only.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-60199e8d-47cf-49e1-802e-64012cca56e1.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "kit-soil",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Square texture of rich dark chocolate brown riverbank soil seen in vertical cross section, faint winding thin roots and tiny scattered bits of ochre grit. Entire page covered with one uniform mid-dark earthy material, no horizontal line or grass. Use both references only for the gouache surface treatment.",
+      "file": "scroller/kit/kit-soil-v1.png",
+      "sha256": "02e40e4a6604f9964efd212a51356ea5f7c940388caef1118281263b94ddbee9",
+      "sizeMetres": {
+        "length": 1.85
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Square texture of rich dark chocolate brown riverbank soil seen in vertical cross section, faint winding thin roots and tiny scattered bits of ochre grit. Entire page covered with one uniform mid-dark earthy material, no horizontal line or grass. Use both references only for the gouache surface treatment.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-4e8dfe2c-92c4-40f9-a711-110b9ec2ab62.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "kit-sv-bamboo",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "strip",
+      "view": "side",
+      "subject": "Continuous rectangular edge of a traditional bamboo footbridge. Three horizontal golden bamboo poles tightly stacked lengthwise on top of one another in direct contact, bound with two narrow dark jute ties inside the band. Top and bottom are straight and parallel, no supporting posts. Match the reference bank shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "sizeMetres": {
+        "length": 0.75
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "placeholder",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": []
+    },
+    {
+      "id": "kit-sv-brick",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "strip",
+      "view": "side",
+      "subject": "A level raised embankment path in cross-section. Three small neat horizontal courses of old burnt-sienna brick in running bond set in fine coffee-coloured mortar, with a narrow ochre rim along the straight walking surface. Use the bank reference for shape, the house for brushwork. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "file": "scroller/kit/kit-sv-brick-v3.png",
+      "sha256": "f4a0834fa03b1fdf4d6cac596d4ffd41e7cb29b854e8426b3c336de748cb2aeb",
+      "sizeMetres": {
+        "length": 2.25
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A level raised embankment path in cross-section. Three small neat horizontal courses of old burnt-sienna brick in running bond set in fine coffee-coloured mortar, with a narrow ochre rim along the straight walking surface. Use the bank reference for shape, the house for brushwork. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), no perspective. One continuous horizontal band about three times as wide as it is tall, running off the left and right edges of the frame with no end caps, its base on one straight horizontal line, with a clear margin above and below. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist, no sky.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in kit-sv-brick-v1.png (36fa00d211c8b827bed3ce8694ab0f6a2feea756bc6015d76786e1059e6f5dcf) to remove key-colour specks in the outer margin.",
+        "blockSha256": "105f0c171948eea880b73476d9193f616e60d4217f6aabeeff7cb7e44563b84a",
+        "sourceFile": "kit-shapes/kit-sv-brick-v1-01.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1262,
+          "h": 318,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "kit-sv-grass",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "strip",
+      "view": "side",
+      "subject": "Square 1:1 texture page. Use the bank reference shape with a narrow smooth olive grass top over a rectangle of red clay with fine brown roots. Flat rim with a bold straight dark brown keyline on both horizontal edges, no projecting grass blades, absolutely no other objects. Place the strip across only the middle third of a square page, leaving a huge clean zone of entirely solid pure key colour for the entire top third and bottom third, especially all corners, absolutely no speckle or grain. Every pixel above and below the band must be 100% flat solid key colour, like a digital fill.",
+      "file": "scroller/kit/kit-sv-grass-v3.png",
+      "sha256": "b9e3e6c06b9a9f87b881e82d13ed88d7e9a654a697d2890ce6e0a0543b077a99",
+      "sizeMetres": {
+        "length": 2.55
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Square 1:1 texture page. Use the bank reference shape with a narrow smooth olive grass top over a rectangle of red clay with fine brown roots. Flat rim with a bold straight dark brown keyline on both horizontal edges, no projecting grass blades, absolutely no other objects. Place the strip across only the middle third of a square page, leaving a huge clean zone of entirely solid pure key colour for the entire top third and bottom third, especially all corners, absolutely no speckle or grain. Every pixel above and below the band must be 100% flat solid key colour, like a digital fill.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), no perspective. One continuous horizontal band about three times as wide as it is tall, running off the left and right edges of the frame with no end caps, its base on one straight horizontal line, with a clear margin above and below. Background: flat, uniform pure magenta (#FF00FF) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no magenta anywhere in the subject. No text, letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist, no sky.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in kit-sv-grass-v2.png (94f8b8954dfe127d93862880f060f52108c68652b8ff111eb934fa223e74be4f) to remove key-colour specks in the outer margin.",
+        "blockSha256": "105f0c171948eea880b73476d9193f616e60d4217f6aabeeff7cb7e44563b84a",
+        "sourceFile": "kit-shapes/kit-sv-grass-v2-01.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1262,
+          "h": 326,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "kit-sv-post",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "One very slender upright bamboo support post, golden ochre with simple dark joints at intervals and a band of brown coir rope near its top. Make a single unbroken straight vertical pole about twelve times taller than it is wide, with a level flat cut at both ends. Place it in the centre with a generous completely plain key-colour margin all around, no other objects. Use both references for painting style only.",
+      "sizeMetres": {
+        "height": 2.22
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "placeholder",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": []
+    },
+    {
+      "id": "kit-sv-step",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "strip",
+      "view": "side",
+      "subject": "A continuous rectangular band showing a single level embankment step, face on. Large warm grey stone blocks with a few dark hairline joints and one continuous lighter buff sandstone lip at the top of the step. The flat walkable edge is completely straight. No stairs rising at either end, use the reference for the band shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "sizeMetres": {
+        "length": 1.35
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "placeholder",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": []
+    },
+    {
+      "id": "kit-sv-wood-cap",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "A single short square wooden end block for a footbridge, about as tall as wide. Smooth squared ends, a single large dark iron peg at its centre and bold vertical jute lashings on either side. Simple legible silhouette taking up 65 percent of the image, perfectly flat top and bottom. Use the references for painting style only.",
+      "file": "scroller/kit/kit-sv-wood-cap-v1.png",
+      "sha256": "4401bb47a179cda57f999c8b5ce8a5e26013ff202198d510d366c48361922dab",
+      "sizeMetres": {
+        "height": 0.25
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A single short square wooden end block for a footbridge, about as tall as wide. Smooth squared ends, a single large dark iron peg at its centre and bold vertical jute lashings on either side. Simple legible silhouette taking up 65 percent of the image, perfectly flat top and bottom. Use the references for painting style only.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-d01f215f-f2c5-4732-86a0-2bb1ed2cabdf.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "kit-sv-wood-mid",
+      "game": "scroller",
+      "category": "kit",
+      "kind": "strip",
+      "view": "side",
+      "subject": "The straight side of an old wooden walking platform from rural Bengal. Thick rectangular plank of warm cinnamon-brown hardwood showing restrained horizontal painted grain, a golden worn upper rim and dark straight lower rim. No supports or other objects, use the bank as a template for the shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "file": "scroller/kit/kit-sv-wood-mid-v1.png",
+      "sha256": "21b51effaa1eaadec018619e20139c65df299aefef727be34aba66cbbe366414",
+      "sizeMetres": {
+        "length": 0.75
+      },
+      "fit": "length",
+      "long": false,
+      "chapter": 1,
+      "anchor": "base",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "The straight side of an old wooden walking platform from rural Bengal. Thick rectangular plank of warm cinnamon-brown hardwood showing restrained horizontal painted grain, a golden worn upper rim and dark straight lower rim. No supports or other objects, use the bank as a template for the shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), no perspective. One continuous horizontal band about three times as wide as it is tall, running off the left and right edges of the frame with no end caps, its base on one straight horizontal line, with a clear margin above and below. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist, no sky.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "105f0c171948eea880b73476d9193f616e60d4217f6aabeeff7cb7e44563b84a",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-3ec4f05d-8192-4575-8810-2886b868e349.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
       "id": "part-sv-basket",
       "game": "scroller",
       "category": "part",
@@ -1627,6 +1976,563 @@
         "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
         "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-c28362db-01e7-4a0b-a0d2-3cae1b8e069f.png",
         "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "spirit-sv-drifter",
+      "game": "scroller",
+      "category": "spirit",
+      "kind": "sprite",
+      "view": "side",
+      "subject": "An eerie ancient Bengali river ghost gliding to the right, silhouetted like a long wind-torn pennant. Grave, sinister and uncanny. A hunched, narrow wraith entirely wrapped in VERY DARK ragged layers of near-black petrol blue and charcoal, faint weathered grey moss green edge highlights. The deep hanging hood is a BLACK CAVITY framing a very small, sunken, ashen green-grey death mask: long gaunt hollow cheeks, thin crooked mouth, two deep black pits with the tiniest ice-blue pinprick pupils. No hair, no skin tone, no beautiful human face. Two long bony grey hands with thin dangling fingers emerge from shredded sleeves, one reaching ahead. An upright stooped silhouette, almost as tall as it is wide. The shroud flows down and trails a short distance to the left. The jagged bottom fringe of the cloak hangs in long tapered fingers like the hem of a tattered curtain, ALL THE LOWEST TIPS meeting exactly the same invisible horizontal plane from left to right. The bottom edge is level and completely horizontal, parallel to the bottom edge of the page. No legs or feet. Single connected silhouette close to square, bold almost-black outer contour. Float completely within the middle half of a square page, a wide uninterrupted border of clean key colour on ALL FOUR sides. The tapering tattered tips are airborne above an invisible guide. No lines underneath, no ground plane or baseline drawn. No detached wisps. Use the reference only for brush texture.",
+      "file": "scroller/spirit/spirit-sv-drifter-v7.png",
+      "sha256": "cfda69d4d56615df9bd6b04f0dd298407115775971c21457288e2bf8ff694c1d",
+      "sizeMetres": {
+        "height": 1.56
+      },
+      "fit": "height",
+      "long": false,
+      "chapter": 1,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "references": [
+        {
+          "id": "anchor-sv-boy",
+          "role": "style"
+        }
+      ],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An eerie ancient Bengali river ghost gliding to the right, silhouetted like a long wind-torn pennant. Grave, sinister and uncanny. A hunched, narrow wraith entirely wrapped in VERY DARK ragged layers of near-black petrol blue and charcoal, faint weathered grey moss green edge highlights. The deep hanging hood is a BLACK CAVITY framing a very small, sunken, ashen green-grey death mask: long gaunt hollow cheeks, thin crooked mouth, two deep black pits with the tiniest ice-blue pinprick pupils. No hair, no skin tone, no beautiful human face. Two long bony grey hands with thin dangling fingers emerge from shredded sleeves, one reaching ahead. An upright stooped silhouette, almost as tall as it is wide. The shroud flows down and trails a short distance to the left. The jagged bottom fringe of the cloak hangs in long tapered fingers like the hem of a tattered curtain, ALL THE LOWEST TIPS meeting exactly the same invisible horizontal plane from left to right. The bottom edge is level and completely horizontal, parallel to the bottom edge of the page. No legs or feet. Single connected silhouette close to square, bold almost-black outer contour. Float completely within the middle half of a square page, a wide uninterrupted border of clean key colour on ALL FOUR sides. The tapering tattered tips are airborne above an invisible guide. No lines underneath, no ground plane or baseline drawn. No detached wisps. Use the reference only for brush texture.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure magenta (#FF00FF) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no magenta anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [
+          "anchor-sv-boy"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in spirit-sv-drifter-v6.png (5e9f83755d7e904bd71180635aa39fed3ffbb34a0eaecd0ea203bd766940a86b) to remove key-colour specks in the outer margin.",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "character-shapes/spirit-sv-drifter-v6-01.png",
+        "attempt": 7,
+        "pixels": {
+          "w": 1017,
+          "h": 926,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      },
+      "notes": "Owner requested a darker, eerier drifter after v3. V3 was isolated by shape from generation two."
+    },
+    {
+      "id": "wall-bamboo-mat",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Flat wall of woven split bamboo matting. Fine over-under basket weave of honey and straw-coloured flattened strips, vertical and horizontal with delicate fibres visible. Very small scale weave with at least fifty strips across each axis and low contrast between adjacent reeds, identical brightness across all edges.",
+      "file": "openworld/wall/wall-bamboo-mat-v2.png",
+      "sha256": "a66a40e2424e2f022a1c82c167b4ffd00a394fc3f77957ed5ef8217691cd0638",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Flat wall of woven split bamboo matting. Fine over-under basket weave of honey and straw-coloured flattened strips, vertical and horizontal with delicate fibres visible. Very small scale weave with at least fifty strips across each axis and low contrast between adjacent reeds, identical brightness across all edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-821437a7-37f3-4350-b3bb-4012ade39a6a.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-brick",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "An even swatch of fine, tightly set red brick masonry, viewed from farther back to show about twenty-four rows of small handmade bricks. Very subtle thin dark russet joints in warm terracotta, barely perceptible, like a brick-red limewash applied over old finely textured brickwork. Keep the flecked terracotta tone exactly the same from edge to edge and in every corner.",
+      "file": "openworld/wall/wall-brick-v3.png",
+      "sha256": "006bcfc7d676d6fe8f0df166f3f549237da1730b219d25320143c6f12281e817",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An even swatch of fine, tightly set red brick masonry, viewed from farther back to show about twenty-four rows of small handmade bricks. Very subtle thin dark russet joints in warm terracotta, barely perceptible, like a brick-red limewash applied over old finely textured brickwork. Keep the flecked terracotta tone exactly the same from edge to edge and in every corner.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-48e1801e-cdbf-415d-bd80-9d7253f81d50.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-door-wood",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Warm dark teak planked wooden door surface with vertical hand-planed boards, thin deep umber seams and a little curved wood grain. Six boards reaching top to bottom across the entire image. No hinges, frame, latch or light behind the door.",
+      "file": "openworld/wall/wall-door-wood-v1.png",
+      "sha256": "01baab8d04445754ac481d9817d323d0ad75ff58e15488caff7229c23ab1a25b",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Warm dark teak planked wooden door surface with vertical hand-planed boards, thin deep umber seams and a little curved wood grain. Six boards reaching top to bottom across the entire image. No hinges, frame, latch or light behind the door.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-6e628662-66c8-4127-98df-d1c509d1c98e.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-mud",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A continuous surface of a smooth, hand-plastered sun-dried clay wall in rural Bengal. Warm cinnamon ochre with only a few fine straw flecks and shallow trowel marks. Faint tooth of gouache. Keep the same warm midtone and texture density at all edges.",
+      "file": "openworld/wall/wall-mud-v1.png",
+      "sha256": "a72bc87f00638e7eede34383194982c23371b28af241d8fd25314686cd9cc202",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A continuous surface of a smooth, hand-plastered sun-dried clay wall in rural Bengal. Warm cinnamon ochre with only a few fine straw flecks and shallow trowel marks. Faint tooth of gouache. Keep the same warm midtone and texture density at all edges.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-6d58e525-d8b3-4a0a-be1a-09d5fb395da1.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-plaster-ochre",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Continuous golden ochre lime plaster, matte with a little muted yellow dust and scattered traces of almost invisible worn trowel marks. Keep midtone brightness even throughout, no vignette, no patches of contrasting material. Use the reference for gouache brushwork only.",
+      "file": "openworld/wall/wall-plaster-ochre-v1.png",
+      "sha256": "ffec2758637f599b5a15abfe984af1c27d2ca2815269e071e89d0a1bd469ec13",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Continuous golden ochre lime plaster, matte with a little muted yellow dust and scattered traces of almost invisible worn trowel marks. Keep midtone brightness even throughout, no vignette, no patches of contrasting material. Use the reference for gouache brushwork only.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-274bdb4c-c2a9-42b7-b6fa-8e36b94e3560.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-plaster-white",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A continuous soft warm chalk-white limewashed plaster surface with faint warm grey trowel strokes and sparse pale sand granules. Very subtle, dry and clean. Even off-white value throughout the whole page. Use the reference for gouache brushwork only.",
+      "file": "openworld/wall/wall-plaster-white-v1.png",
+      "sha256": "8062bc02aac0257e6d3bcc054f677cd50a80198b5ef16ea06f747b9a74aebce4",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A continuous soft warm chalk-white limewashed plaster surface with faint warm grey trowel strokes and sparse pale sand granules. Very subtle, dry and clean. Even off-white value throughout the whole page. Use the reference for gouache brushwork only.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-896fc4bb-fcad-4968-9c40-5c5cf0b961e3.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-shutter-closed",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Continuous teal blue-grey metal rolling shop shutter, closed. Shallow horizontal ridges and grooves at very even intervals across the whole page, a few chips of faded paint. Make about eighteen horizontal ribs across the height. Flat surface only, no handles, people, border or scene.",
+      "file": "openworld/wall/wall-shutter-closed-v1.png",
+      "sha256": "935225806a7b738bf6b4a72ccf930c942c987e599eeeb9a9afc9d9fc23f7d186",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Continuous teal blue-grey metal rolling shop shutter, closed. Shallow horizontal ridges and grooves at very even intervals across the whole page, a few chips of faded paint. Make about eighteen horizontal ribs across the height. Flat surface only, no handles, people, border or scene.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-beaa400f-57ec-438f-b758-16e295fb66d6.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-shutter-open",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Fill the entire square with a close-up of an open Bengali grocery shop display, seen perfectly face-on as a flat wall texture. Three repeating rows of horizontal wooden shelves packed uniformly with small squat jars and unmarked cylindrical tins in muted mustard, sage, terracotta and slate blue. Equally spaced and distributed throughout with narrow deep umber gaps. No labels, no symbols, no shop frame or surroundings.",
+      "file": "openworld/wall/wall-shutter-open-v1.png",
+      "sha256": "a529ba5c227341cc451cf3f71ba2b939639a30f29760ee5b25fdc9009a118ee0",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Fill the entire square with a close-up of an open Bengali grocery shop display, seen perfectly face-on as a flat wall texture. Three repeating rows of horizontal wooden shelves packed uniformly with small squat jars and unmarked cylindrical tins in muted mustard, sage, terracotta and slate blue. Equally spaced and distributed throughout with narrow deep umber gaps. No labels, no symbols, no shop frame or surroundings.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-fb36752e-3363-499a-9859-614a929c115e.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-tin-blue",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Painted Bengali corrugated iron siding, weather-softened medium peacock blue with narrow straight vertical flutes and a few understated pale scratches. Evenly spaced parallel ribs, about sixteen across, no panel boundaries or bolts.",
+      "file": "openworld/wall/wall-tin-blue-v1.png",
+      "sha256": "2565eab560a9fa834b9da5f752f33927c7a2fc9ccee6a3482fd5245b95fae297",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Painted Bengali corrugated iron siding, weather-softened medium peacock blue with narrow straight vertical flutes and a few understated pale scratches. Evenly spaced parallel ribs, about sixteen across, no panel boundaries or bolts.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-a082496d-e171-4308-a07e-10bed6cdaa32.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-tin-grey",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "Galvanised dull grey corrugated tin siding with straight, narrow, vertical ribs as in the reference. Soft pewter with a faint olive grey weathering. Strictly parallel ribs, closely spaced, about 16 across, no bolts, no panel boundaries or holes.",
+      "file": "openworld/wall/wall-tin-grey-v1.png",
+      "sha256": "3d7a5f71721d304a8b2ba79972d787a65b5a76bc6cae4e7d246a073f5b9b178d",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Galvanised dull grey corrugated tin siding with straight, narrow, vertical ribs as in the reference. Soft pewter with a faint olive grey weathering. Strictly parallel ribs, closely spaced, about 16 across, no bolts, no panel boundaries or holes.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-98913be0-cbd9-4f10-a135-3f5df4ddb85f.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "wall-window-grille",
+      "game": "openworld",
+      "category": "wall",
+      "kind": "tile",
+      "view": "tile",
+      "subject": "A continuous fine repeating iron grille over matte sand-coloured textured glass, like closely spaced flyscreen mesh with a slightly thicker post every fourth bar. Fine low-contrast warm grey metal lines form about thirty identical narrow vertical rectangles across. The entire piece is an absolutely evenly coloured flat swatch with uniform brightness in every cell all the way to all four edges, no outer frame.",
+      "file": "openworld/wall/wall-window-grille-v2.png",
+      "sha256": "f844165455423d4f669fb04346533467cf46d5193758ea7796fc5562d77aa987",
+      "sizeMetres": {
+        "length": 2,
+        "width": 2
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A continuous fine repeating iron grille over matte sand-coloured textured glass, like closely spaced flyscreen mesh with a slightly thicker post every fourth bar. Fine low-contrast warm grey metal lines form about thirty identical narrow vertical rectangles across. The entire piece is an absolutely evenly coloured flat swatch with uniform brightness in every cell all the way to all four edges, no outer frame.\n\nHand-painted texture swatch in soft gouache, muted earthy colours, flat even neutral daylight, no shadows, no highlights, no vignette. The image is one continuous square surface filling the whole frame edge to edge, seen straight on, uniform in density so it can repeat seamlessly. No objects, no text, no borders, no perspective.",
+        "references": [
+          "anchor-ow-tin"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "874004c57fa6b22a4a2dfbc18b55be91bc7e196bca7acca3acf96c33005d2d76",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-ad189d92-359e-4867-b285-5863fe7d3822.png",
+        "attempt": 2,
         "pixels": {
           "w": 1254,
           "h": 1254,

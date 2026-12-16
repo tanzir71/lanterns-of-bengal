@@ -90,7 +90,8 @@ export function hud(game: GameId) {
     input.mirror = prefs.mirror
     input.classic = prefs.arrows
     main.classList.toggle('mirror', prefs.mirror)
-    arrows.hidden = !prefs.arrows
+    arrows.hidden = game==='openworld'&&!prefs.arrows
+    main.classList.toggle('classic',prefs.arrows)
     main.style.setProperty('--scale', String(prefs.scale))
     settings(key, prefs)
   }

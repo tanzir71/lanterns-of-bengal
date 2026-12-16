@@ -3,15 +3,20 @@ import { approach, clamp } from '../../engine/core/game'
 import type { Painting } from '../../engine/render/paintings'
 import { atlas } from '../../engine/render/batch'
 import { Stage, type Tier } from '../../engine/render/stage'
+import { swingArc } from '../content/encounters'
 import { base, width } from '../content/routes'
 import { blocked, feet, puzzleGate, radius, wickX, type Walk } from '../sim/world'
 import { figure } from './rig'
 import { cargo, cutout } from './carrier'
 import { paint } from './paint'
+import { bankScene, banks } from './banks'
+import { distant } from '../content/banks'
+import { apparition, shroud } from './spectre'
+import { kit, terrain } from './terrain'
 import { transport } from '../../engine/render/street'
 
 export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},study?:Record<string,Painting>) {
-  const stage=new Stage(canvas,atlas({...paint,...transport,...study,...cutout(study?.['anchor-sv-boy'])}),quality)
+  const stage=new Stage(canvas,atlas({...paint,...kit,...banks,...transport,'spirit-sv-drifter':shroud,...study,...cutout(study?.['anchor-sv-boy'])}),quality)
   const aspect=(id:string,fallback:number)=>study?.[id]?.aspect??fallback
   const camera=new OrthographicCamera(-1,1,1,-1,.1,160)
   const b=stage.sprites, m=stage.mask
@@ -28,14 +33,17 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     }
     if((x-last)*face>0) last=x
     if((x-last)*face<-48) { face=-face;last=x }
-    const delta=dt||1
+    const delta=Math.min(dt||1/120,1/24)
     zoom=approach(zoom,riding&&!w.reduce?.9:1,.11*delta)
     viewH=540/zoom; viewW=stage.aspect*viewH
-    look=approach(look,riding?0:face*viewW*.12,360*delta)
+    const ahead=Math.min(viewW*.13,127)
+    look+=((riding?0:face*ahead)-look)*(1-Math.exp(-4.6*delta))
     const diff=x+look-cx
-    cx+=(diff-clamp(diff,-32,32))*(1-Math.exp(-6*delta))
-    cx=clamp(cx,viewW/2-24,Math.max(viewW/2,w.length-viewW/2+12))
-    if(feet(w)||Math.abs(cy+135-y)>130) cy+=(y-135-cy)*(1-Math.exp(-7.5*delta))
+    cx+=(diff-clamp(diff,-19,19))*(1-Math.exp(-8*delta))
+    const start=viewW/2-Math.min(viewW*.24,275)
+    cx=clamp(cx,start,Math.max(start,w.length-viewW/2+12))
+    const targetY=feet(w)?y-135:clamp(cy,y-224,y-42)
+    cy+=(targetY-cy)*(1-Math.exp(-5.4*delta))
     const px=viewH/stage.height
     const shake=w.reduce?0:Math.sin(w.feedback*2)*(w.feedback/15)**2
     camera.position.set(Math.round((cx+shake)/px)*px,-Math.round(cy/px)*px,60)
@@ -57,7 +65,8 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     b.put('sky',cx,-cy,-10,viewW+8,viewH+8)
     if(dawn) b.put('dawn',cx,-cy,-9.8,viewW+8,viewH+8,0,0,0xffffff,dawn)
     const moon=cx+viewW*.22, moonY=cy-viewH*(.28-.32*dawn)
-    b.put('disc',moon,-moonY,-9,72,72,0,0,0xf2e6ba,1-dawn)
+    b.put('moon',moon,-moonY,-9,72,72,0,0,0xfff6da,1-dawn)
+    m.put('moon',moon,-moonY,-9,72,72,0,0,0xfff9da,.42*(1-dawn))
     orb(moon,moonY,188,0xffedae,.22*(1-dawn))
     const sunrise=cx+viewW*.11, sunY=base-89-165*sun
     if(sun) {
@@ -73,17 +82,25 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       const sx=left+((i*197-cx*.03)%viewW+viewW)%viewW
       m.put('disc',sx,-cy+70+(i*47)%233,0,2,2,0,0,0xffefbd,(1-dawn)*(.4+.3*Math.sin(i+clock)))
     }
-    const horizon=base-95
+    const horizon=base-distant.horizon
     for(let layer=0;layer<2;layer++) {
-      const speed=layer?.36:.13, period=layer?152:97
-      for(let i=Math.floor((left-cx*(1-speed))/period)-2;i*period+cx*(1-speed)<right+210;i++) {
-        const at=i*period+cx*(1-speed), h=layer?130+54*Math.sin(i*17):64+27*Math.cos(5*i)
-        const col=layer?0x486164:0x858b8f
-        b.put('disc',at,-horizon,-8,period*1.86,h,0,0,col)
-        if(i%3===0) b.put('palm',at,-horizon,-8,h,h*1.34,0,0,col,.95,.5,0)
-        if(i%4===1) b.put('house',at,-horizon,-8,88,52,0,0,col,.87,.5,0)
+      const speed=layer?.32:.12, period=distant.period*(layer?1:.77),offset=cx*(1-speed)
+      const col=layer?0x91a7aa:0xa7b6d4
+      for(let i=Math.floor((left-offset)/period);i*period+offset<right;i++) {
+        const at=i*period+offset
+        b.put('thicket',at,-horizon,-8,period+1,layer?148:211,0,0,col,layer?.96:.61,0,0)
+        for(const dx of [86,196,482,684]) {
+          const h=83+33*Math.sin(i*17+dx)
+          b.put('palm',at+dx,-horizon+22,-8,h,h*1.43,0,0,0x435568,.86,.5,0)
+        }
+        if(layer) for(const dx of [218,312,588]) {
+          const h=39+14*Math.cos(dx*i)
+          b.put('house',at+dx,-horizon+3,-7,1.66*h,h,0,0,0x667282,1,.5,0)
+          for(const sign of [-1,1]) m.put('disc',at+dx+sign*h*.42,-horizon+h*.37,-7,4,5,0,0,0xffb45e,.67)
+        }
       }
     }
+    b.put('haze',cx,-horizon+21,-6.5,viewW+4,95,0,0,0xa2bcca,.55)
     b.put('river',cx,-horizon,-6,viewW+6,500,0,0,0xffffff,1,.5,1)
     for(let i=0;i<100;i++) {
       const sy=horizon+(i*31%190),sx=left+((i*89+Math.sin(clock+i)*6-cx*.29)%viewW+viewW)%viewW
@@ -101,21 +118,8 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     for(let i=Math.floor(left/width)-1;i<=Math.ceil(right/width)+1;i++) {
       const at=i*width
       const tile=w.route.chunks[i]
-      if(!tile||tile==='ferry'||tile==='moving') continue
-      const hut=i%4===0||chapter===5&&i%2===0
-      const parked=chapter===5?i%3===1:i%11===1&&chapter!==4
-      if(hut) {
-        b.put('anchor-sv-house',at+237,-base,-4,400,400/aspect('anchor-sv-house',400/280),0,0,0xd6bfac,1,.5,0)
-        for(const dx of [-77,77]) {
-          stage.pool.add(at+237+dx*1.32,-base+96,0,104,0xff993f,.82)
-          orb(at+237+dx*1.32,base-96,63,0xffaf41,.35)
-        }
-      }
-      const tree=chapter===4?'grove':i%3===1?'mangoTree':'palm'
-      if(chapter!==3||i%2===0) b.put(tree,at+(hut?430:260),-base,-4,tree==='palm'?348:290,
-        tree==='mangoTree'?310:448,0,0,0xbbc7ac,1,.5,0)
-      if(chapter===4) b.put('grove',at+39,-base,-4,245,526,0,0,0x929e78,.9,.5,0)
-      if(chapter===1&&i%3===0) b.put('anchor-sv-banana',at+42,-base,-3,240*aspect('anchor-sv-banana',215/240),240,0,0,0xdde6bc,1,.5,0)
+      if(!tile) continue
+      bankScene(stage,w,i,tile)
       if(tile==='rope') {
         const pivot=at+210,high=base-294
         const held=w.rope>0&&Math.abs(w.ropeX-pivot)<185
@@ -123,10 +127,8 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
         rect(pivot+dx/2,high+dy/2,5,Math.hypot(dx,dy),0xb4985d,1,Math.atan2(dx,dy))
         b.put('ring',pivot+dx,-high-dy,2,21,22,0,0,0xffd278)
       }
-      for(let j=0;j<4;j++) b.put('reeds',at+50+j*109,-base,-3,110,45+20*Math.sin(i+j),0,0,0xb3c793,1,.5,0)
-      if(parked&&['lane','stile','bank','steps'].includes(tile))
-        b.put('anchor-sv-rickshaw',at+334,-base+6,-2,192,128,0,0,0xffeddb,1,.5,0)
     }
+    if(left<0) terrain(b,{area:-1,x:-540,y:base,w:540,one:false,tile:'bank',origin:-540},chapter)
     for(const g of w.ground) {
       if(!visible(g.x,560)) continue
       if(g.tile==='boat') {
@@ -135,18 +137,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       } else if(g.tile==='cart') {
         b.put('rickshaw',g.x+58,-g.y-39,0,138,155,0,0,0xffffff,1,.5,0)
         rect(g.x+g.w/2,g.y+3,g.w,7,0xb37636)
-      } else if(g.one) {
-        if(g.tile!=='platform') for(let j=8;j<g.w;j+=76) rect(g.x+j,g.y+100,6,200,0x745030)
-        b.put('planks',g.x,-g.y,0,g.w+1,15,0,0,0xffffff,1,0,1)
-      } else {
-        const n=Math.ceil(g.w/185)
-        for(let k=0;k<n;k++) b.put('ground',g.x+k*g.w/n,-g.y,0,g.w/n+.6,300,0,0,0xffffff,1,0,1)
-        if(study?.['anchor-sv-bank']) {
-          const pieces=Math.max(1,Math.round(g.w/240)), size=g.w/pieces
-          for(let k=0;k<pieces;k++)
-            b.put('anchor-sv-bank',g.x+k*size,-g.y,.04,size+.5,size/aspect('anchor-sv-bank',3),0,0,0xffffff,1,0,1)
-        }
-      }
+      } else terrain(b,g,chapter)
       if(g.tile==='marsh'&&g.y>base) rect(g.x+g.w/2,base+8,g.w,32,0x5096b2,.55)
     }
     if(w.order.length&&visible(puzzleGate,520)) {
@@ -170,8 +161,10 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       rect(1244,base-56,66,9,0xdea050)
     }
     for(const lamp of w.lamps) if(visible(lamp.x)) {
-      const lx=lamp.x, ly=lamp.y-122
-      rect(lx-22,ly+50,6,145,0x50352b);rect(lx-10,ly-21,42,5,0x8c5c36)
+      const lx=lamp.x, ly=lamp.y-151
+      rect(lx-28,ly+65,7,174,0x49332e);rect(lx-12,ly-21,47,6,0x8c5c36)
+      rect(lx-18,ly-11,4,29,0x9f7645,.95,.76)
+      for(const dy of [-18,5,127]) rect(lx-28,ly+dy,9,6,0xd29a54)
       b.put('part-sv-lantern',lx,-ly,2,34*aspect('part-sv-lantern',24/34),34,0,0,lamp.lit?0xffdb86:0x5e5960)
       if(lamp.lit) {
         stage.pool.add(lx,-ly,2,206,0xffba59,.97)
@@ -180,12 +173,14 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       }
     }
     for(const p of w.pickups) if(!p.got&&visible(p.x)) {
-      const id=p.kind==='memory'?'letter':p.kind==='jar'?'anchor-sv-jar':p.kind, py=p.y+Math.sin(clock*2+p.x)*4
+      const id=p.kind==='memory'?'letter':p.kind==='jar'?'anchor-sv-jar':p.kind, py=p.y-(p.kind==='can'?0:Math.sin(clock*2+p.x)*2)
       stage.pool.add(p.x,-py,2,67,0xffef94,.82)
-      b.put(id,p.x,-py,3,36*aspect(id,34/36),36)
+      const height=p.kind==='can'?31:p.kind==='memory'?27:36
+      b.put('disc',p.x,-p.y-height*.64,1,35,6,0,0,0x171723,.33)
+      b.put(id,p.x,-py,3,height*aspect(id,p.kind==='memory'?1.44:34/36),height)
       m.put('flare',p.x+12,-py+16,3,13,19,0,0,0xfff7bd)
     }
-    for(const s of w.spirits) if(!s.gone&&visible(s.x)) {
+    for(const s of w.spirits) if((!s.gone||s.fade>0)&&visible(s.x)) {
       const sy=s.y+Math.sin(clock*2)*8
       if(s.kind==='guide') {
         const carried=figure(stage,s.x,base,1,1.08,clock*4,undefined,0x7e989f,false)
@@ -203,20 +198,28 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
         for(let j=-1;j<=1;j++) rect(s.x+j*27,base-9,4,13,0x69833b)
         continue
       }
-      if(s.kind==='caller'&&!s.chase&&!s.safe) continue
-      const hue=s.kind==='thief'?0x93f6bf:s.chase?0xe2baff:0xacfbff
-      stage.pool.add(s.x,-sy,2,153,hue,.74)
-      b.put('spirit',s.x,-sy,2,88,139,0,Math.sin(clock*1.7)*.07,hue,.86)
-      if(s.kind==='thief') for(const side of [-1,1]) rect(s.x+side*47,sy+23,8,92,hue,.72,side*.58)
-      orb(s.x,sy,192,hue,.33)
-      if(s.grab) orb(w.cargo?x:w.dropAt,w.cargo?y-60:w.dropY-18,90,0xddfffa,.85)
+      if(s.kind==='caller'&&!s.chase) continue
+      apparition(stage,w,s,clock,x,y)
     }
-    for(const px of [86,w.end+53]) if(visible(px)) figure(stage,px,base,px===86?1:-1,1.12,0,undefined,0xc98c79)
+    for(const px of [-48,w.end+70]) if(visible(px)) figure(stage,px,base,px<0?1:-1,1.06,0,undefined,0xd8b494)
     if(w.route.item==='child') figure(stage,w.child,Math.abs(x-w.child)<radius(w)?y:base, w.face,.66,Math.abs(x-w.child)<radius(w)?w.walk/18:0,undefined,0xffbf72)
     if(w.dropAt>=0) cargo(stage,w.route.item,w.dropAt,-w.dropY+15,1,1.25)
     if(feet(w)) b.put('disc',x,-y+1,0,62,9,0,0,0x161329,.44)
     const lamp=figure(stage,x,y,w.face,1,feet(w)?w.walk/16:0,w,w.invuln&&w.tick%14<7?0xff7040:0xffffff)
     stage.pool.add(lamp.x,lamp.y,4,radius(w),0xffc272,1.25)
+    if(w.swing&&!w.reduce) {
+      const elapsed=w.swing/120-w.feel.windup
+      const tip=clamp(elapsed/w.feel.swing,0,1)
+      const opacity=clamp(1-(elapsed-w.feel.swing)/swingArc.linger,0,1)
+      for(let j=0;j<21&&tip>0;j++) {
+        const t=tip*(1-j/21),a=(t-.5)*swingArc.sweep
+        const reach=swingArc.radius-j*.42
+        const px=x+Math.cos(a)*w.face*reach,py=-y+58+Math.sin(a)*reach*.79
+        const k=(1-j/21)*opacity
+        m.put('glow',px,py,7,25,25,0,0,0xff9c39,k*.28)
+        m.put('disc',px,py,7,3+1.6*k,8,0,a*w.face,0xffecad,k)
+      }
+    }
     if(art) {
       if(study?.['anchor-sv-boy']) b.put('anchor-sv-boy',x+76,-base,0,29,116,0,0,0xffffff,1,.5,0)
       const side=study?.['anchor-sv-rickshaw.side']?'anchor-sv-rickshaw.side':'anchor-sv-rickshaw'
@@ -229,7 +232,7 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
       const fx=left+((i*251-cx+Math.sin(i+clock*.6)*24)%viewW+viewW)%viewW,fy=base-18-(i*51%142)+Math.sin(clock+i)*14
       orb(fx,fy,7,0xffec69,.58+.4*Math.sin(clock*2+i))
     }
-    const tint=new Color(chapter===1?0x8886ae:chapter===3?0x577795:chapter===4?0x576b82:0x616f9b)
+    const tint=new Color(chapter===1?0x697ca3:chapter===3?0x577795:chapter===4?0x576b82:0x616f9b)
     if(dawn) tint.lerp(new Color(0xffd5ab),dawn*dawn)
     stage.draw(camera,art?0xffffff:tint.getHex(),0x101b39,dt)
   }

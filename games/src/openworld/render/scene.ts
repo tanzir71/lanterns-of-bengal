@@ -18,6 +18,8 @@ import { ground } from './ground'
 import { roofs, roofId } from './roofs'
 import { facade, walls } from './walls'
 import { paint, signboards } from './paint'
+import { people, pedestrian } from './people'
+import { household, outfits, type Look } from '../content/people'
 
 const colors=[0xffb4a5,0x85d3da,0xffeaaa,0xcbb2e8,0xbdc970,0xf98c6e]
 const lightStops=[[0,0x464d8c],[5,0x776b91],[6,0xffc5a0],[8,0xfff5da],[12,0xffffff],[16,0xffe6b3],
@@ -31,7 +33,7 @@ function lighting(w:Village) {
 }
 export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number},art:Record<string,Painting>={}) {
   const boards=signboards(region.spots)
-  const stage=new Stage(canvas,atlas({...paint,...districtArt,...ground,...roofs,...walls,...art,...boards}),quality), eye=new StreetCamera()
+  const stage=new Stage(canvas,atlas({...paint,...districtArt,...ground,...roofs,...walls,...people,...art,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
@@ -49,7 +51,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     if(Math.hypot(cx-x,cy-y)>15) {cx=x;cy=y}
     cx+=(x+clamp(w.vx*1.4,-6,6)-cx)*s
     cy+=(y+clamp(w.vy*1.4,-6,6)-cy)*s
-    eye.height+=((w.kind==='foot'?26:reduce?34:30+3.2*w.speed)-eye.height)*s
+    eye.height+=((w.kind==='foot'?21:reduce?34:30+3.2*w.speed)-eye.height)*s
     const camera=eye.view(cx,cy,stage.aspect)
     const radius=Math.min(118,eye.height*.5*Math.max(1,stage.aspect)+12)
     const near=(px:number,py:number,r=0)=>Math.abs(px-cx)<radius+r&&Math.abs(py-cy)<radius+r
@@ -216,35 +218,35 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     tree(106,103,4.8,true)
     tree(200,341,16)
     for(let i=0;i<8;i++) flat('basket',358+i%4*1.2,173+Math.floor(i/4)*1.2,.18,.93,.93)
-    function person(px:number,py:number,angle:number,tint:number,z=.48,size=1) {
-      flat('disc',px+.09,py-.1,.08,.7,.6,0x242332,.38)
-      flat('ped-player',px,py,z,size,size,tint,1,angle)
+    function person(px:number,py:number,angle:number,look:Look,z=.48,size=1,d=0,speed=0) {
+      if(near(px,py,1)) pedestrian(b,look,px,py,angle,z,d,reduce?0:speed,size,z>.7)
     }
     function vehicle(k:Vehicle,px:number,py:number,angle:number,color:number,driver=true) {
       if(!near(px,py,5)) return
-      if(k==='foot') { flat('anchor-ow-person',px,py,.48,1,1,color,1,angle);return }
+      if(k==='foot') { person(px,py,angle,'ped-player',.48,1,w.walk,w.speed);return }
       const [sw,sh]=k==='bus'?[2.5,10]:k==='launch'?[3.5,12]:k==='nouka'?[1.4,6]:boatKind(k)?[1.65,6.1]:
         k==='bicycle'||k==='motorbike'?[.8,1.97]:k==='rickshaw'?[1.1,2.4]:[1.65,3.25]
       flat('disc',px+.12,py-.16,.06,sw,sh,0x202232,.36,angle)
       flat(k==='bus'?'bus':k==='rickshaw'||k==='nouka'?'anchor-ow-'+k:'veh-'+k,px,py,.38,sw,sh,color,1,angle)
-      if(driver) person(px+Math.sin(angle)*.24,py+Math.cos(angle)*.24,angle,0xffeec4,.93,.84)
+      if(driver) person(px+Math.sin(angle)*.24,py+Math.cos(angle)*.24,angle,boatKind(k)?'ped-boatman':'ped-man-lungi',.93,.84)
       if(nightfall) stage.pool.add(px,.52,-py,6,0xfdbc74,.82,true,angle,.78)
     }
     for(const v of riverTraffic(w,monsoon(w))) if(!v.under&&near(v.x,v.y,6)) {
       vehicle(v.kind,v.x,v.y,v.angle,colors[v.color]!)
-      if(v.kind==='nouka') person(v.x-Math.sin(v.angle),v.y-Math.cos(v.angle),v.angle,0xffbf71,.85)
+      if(v.kind==='nouka') person(v.x-Math.sin(v.angle),v.y-Math.cos(v.angle),v.angle,'ped-boatman',.85)
     }
     for(const v of w.parked) if(has(w,v.kind)) vehicle(v.kind,v.x,v.y,0,0xffffff,false)
     for(const v of w.cars) vehicle(v.kind,v.x,v.y,v.dir,colors[v.color]!)
-    for(const p of w.crowd) person(p.x,p.y,p.dir,colors[p.color]!)
+    for(const p of w.crowd) person(p.x,p.y,p.dir,outfits[1+Math.abs(p.id)%8]!, .48,1,p.s,p.queue||p.wait?0:p.speed)
     const responder=w.extras.respondent
     if(w.trouble&&responder&&near(responder.x,responder.y)) {
-      person(responder.x,responder.y,Math.atan2(x-responder.x,y-responder.y),0xf08053)
+      person(responder.x,responder.y,Math.atan2(x-responder.x,y-responder.y),'ped-man-panjabi')
       m.put('ring',responder.x,.2,-responder.y,1.5,1.5,1,0,0xff8159)
     }
     for(const p of named(w)) if(near(p.x,p.y)) {
-      person(p.x,p.y,p.id,colors[p.id%6]!)
-      flat('disc',p.x,p.y,.04,1,1,0xf5cc57,.45)
+      flat('disc',p.x,p.y,.04,1,1,0xf5cc57,.33)
+      const facing=Math.hypot(x-p.x,y-p.y)<3.5?Math.atan2(x-p.x,y-p.y):Math.PI*1.5-p.id*2.4
+      person(p.x,p.y,facing,household[p.id]!)
       if(errand(w,p.id)) m.put('flare',p.x,1.3,-p.y-.82,.47,.54,1,0,0xffce62)
     }
     for(const p of region.spots) if(near(p.x,p.y)) {
@@ -280,7 +282,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
         wick(g.x+.65,g.y,.45,5)
       }
     }
-    const angle=w.heading+(w.kind==='foot'&&!reduce?Math.sin(w.walk*6)*.07:0)
+    const angle=w.heading
     if(boatKind(w.kind)&&w.speed>.22&&!reduce) {
       const dx=Math.sin(angle),dy=Math.cos(angle), strength=Math.min(1,w.speed/3)
       const beam=w.kind==='launch'?1.64:.65
@@ -293,12 +295,12 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       }
     }
     vehicle(w.kind,x,y,angle,w.kind==='foot'?0xffffff:islands.paint[w.extras.coat]!)
-    if(w.job?.escort&&w.kind==='foot') person(x-.91*Math.cos(angle),y+.91*Math.sin(angle),angle,0xe89560)
+    if(w.job?.escort&&w.kind==='foot') person(x-.91*Math.cos(angle),y+.91*Math.sin(angle),angle,'ped-woman-kameez',.48,1,w.walk,w.speed)
     if(w.job?.type==='fare'||w.job?.type==='ferry'||w.stage===2&&w.kind==='nouka') {
       const count=w.job?.count??1
       for(let i=0;i<count;i++) {
         const seat=w.kind==='nouka'?1.8-i*.68:.72
-        person(x-seat*Math.sin(angle),y-seat*Math.cos(angle),angle,colors[(i+2)%6]!,.76,.77)
+        person(x-seat*Math.sin(angle),y-seat*Math.cos(angle),angle,outfits[1+(i+2)%8]!,.76,.77)
       }
     }
     if(w.kind==='rickshaw'&&w.extras.hood) for(let i=-1;i<=1;i++)

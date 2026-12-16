@@ -102,6 +102,7 @@ export class Batch extends Instances {
   kind = this.attribute('kind', 1)
   period = this.attribute('period', 1)
   sheet = this.attribute('sheet', 1)
+  flow = this.attribute('flow', 2)
   constructor(page: Atlas, capacity = 4096, cutout = false) {
     super(sprites(page.map, cutout, page.pages), capacity)
     this.atlas = page
@@ -118,7 +119,24 @@ export class Batch extends Instances {
     this.kind.setX(i, mode)
     this.period.setX(i, period)
     this.sheet.setX(i,this.atlas.pageOf.get(id)??0)
+    this.flow.setXY(i,0,0)
     this.tint(i, tint, alpha)
+  }
+
+  // Adjacent strips share the same displaced edge. Their UVs always stay
+  // inside the original frame, including at the furthest tip of a loose hem.
+  drape(id:string,x:number,y:number,z:number,w:number,h:number,tint:number,opacity:number,
+      bend:(v:number)=>number,fade=0) {
+    const slices=24
+    const frame=this.atlas.frames.get(id)!
+    let bottom=bend(0)
+    for(let i=0;i<slices;i++) {
+      const v=i/slices,top=bend((i+1)/slices), index=this.count
+      this.put(id,x+bottom,y+(v-.5)*h,z,w,h/slices,0,0,tint,opacity,.5,0)
+      this.rect.setXYZW(index,frame[0],frame[1]+frame[3]*v,frame[2],frame[3]/slices)
+      this.flow.setXY(index,top-bottom,fade)
+      bottom=top
+    }
   }
 }
 

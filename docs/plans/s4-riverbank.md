@@ -35,6 +35,10 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Integrated six approved ground and platform pieces and the darker hooded drifter. Added a moon, distant village silhouettes and varied homesteads with clear stretches of river.
+
+- [x] 2026-12-16 12:37 Dhaka · GitHub Pages published `a1468f3`, build `35bd446`.
+
 - [x] 2026-12-16 · The owner approved the mango basket and brass lantern. Preserve their proportions at both atlas resolutions.
 
 - [x] 2026-12-16 01:48 Dhaka · GitHub Pages published `031d4bc`, build `97fddde`.
@@ -56,9 +60,13 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Decision Log
 
+2026-12-16 · Use the darker version from the owner’s second review. Its garment ripples along shared edges of 24 bands with UVs confined to the painted frame.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+The first drifter had a ground line. The darker slanted take failed its base measurement. The final upright version needed the shape splitter and has a tight margin. The brick has a soft-edge warning.
 
 No observations from playtests.
 

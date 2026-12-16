@@ -59,6 +59,9 @@
     {"id":"O5","title":"A bundle of saris","try":"Collect a delivery from Weavers’ Lane. Drop it with the tailors, then take a return job to the town market.","open":"openworld/?scene=weavers","date":"2026-12-16"},
     {"id":"O2","title":"Three ways through the delta","try":"Drag the map east to the city. Zoom in, tap a stop or choose it from the list, and use Find me to get back. Your route changes when you board a boat or get out to walk.","open":"openworld/?scene=map","date":"2026-12-16"},
     {"id":"S4","title":"Brass light on the riverbank","try":"Follow the warm lamps past the banana plants. Find the painted mango basket near the path.","open":"scroller/?scene=walk-01","date":"2026-12-16"},
-    {"id":"O3","title":"Tin, thatch and tarpaulins","try":"Start in the village and ride toward the bazaar. New tin, rusted metal, thatch, tarpaulins and two concrete finishes now cover the rooftops.","open":"openworld/?scene=landing","date":"2026-12-16"}
+    {"id":"O3","title":"Tin, thatch and tarpaulins","try":"Start in the village and ride toward the bazaar. New tin, rusted metal, thatch, tarpaulins and two concrete finishes now cover the rooftops.","open":"openworld/?scene=landing","date":"2026-12-16"},
+    {"id":"O3","title":"The village on foot","try":"Look for distinct walkers, passengers and boatmen beside the eleven new wall finishes. The people still use temporary drawings.","open":"openworld/?scene=play","date":"2026-12-16"},
+    {"id":"S1","title":"Cross the river in one motion","try":"Hold an arrow to walk onto the boat, pole across and hop onto the bank. Try a short tap and a held jump.","open":"scroller/?scene=yard","date":"2026-12-16"},
+    {"id":"S4","title":"A shadow on the lantern path","try":"Slide between the arrows. Watch the dark drifter skim the path and turn at lamplight. Catch its robe in the gold arc.","open":"scroller/?scene=path","date":"2026-12-16"}
   ]
 }

@@ -2,6 +2,7 @@ import { approach, clamp, type Command } from '../../engine/core/game'
 import { base, width } from '../content/routes'
 import { areaAt, blocked, emit, feet, loseCargo, moveTo, puzzleGate, radius, wake, wickAt, type Walk } from './world'
 import { bank, disembark, travel } from './move'
+import { driftTick, disperse, sheltered as safe } from './drifter'
 
 export function action(w:Walk) {
   const area=areaAt(w), lamp=w.lamps[area]!
@@ -14,7 +15,6 @@ export function action(w:Walk) {
   if(w.route.chunks[area]==='rope' && w.x-area*width>54 && w.x-area*width<180) return 'rope'
   return 'swing'
 }
-const safe = (w:Walk,x:number) => w.lamps.some(l=>l.lit && Math.abs(x-l.x)<120)
 export function goals(w:Walk) {
   return (w.pickups.every(p=>p.kind!=='jar'||p.got)?1:0) | (w.progress.out?0:2) | (w.lamps.every(l=>l.lit)?4:0)
 }
@@ -31,7 +31,7 @@ function deliver(w:Walk) {
 }
 function startAction(w:Walk) {
   const kind=action(w)
-  if(w.swing||w.rope) return
+  if(w.swing||w.rope||w.shore) return
   w.action=0
   switch(kind) {
     case 'deliver': return deliver(w)
@@ -57,6 +57,15 @@ function startAction(w:Walk) {
       emit(w,'save');return
     case 'swing':
       if(w.cargo && w.route.item==='pots') { emit(w,'hands'); return }
+      // When standing still, help a last-second tap face the closest threat.
+      if(Math.abs(w.dx)<20) {
+        let best=115
+        for(const s of w.spirits) {
+          const dx=s.x-w.x
+          if(s.gone||!s.warning||!['drifter','thief'].includes(s.kind)||Math.abs(dx)>=best) continue
+          best=Math.abs(dx);w.face=Math.sign(dx)||w.face
+        }
+      }
       w.swing=1; emit(w,'swing'); return
   }
 }
@@ -71,7 +80,11 @@ export function struck(w:Walk,dir:number) {
 function ghosts(w:Walk) {
   const active=w.swing>=w.feel.windup*120&&w.swing<=(w.feel.windup+w.feel.swing)*120
   for(const s of w.spirits) {
-    if(s.gone) continue
+    if(s.gone) { if(s.fade>0) s.fade--;continue }
+    if(s.kind==='drifter') {
+      if(driftTick(w,s,active)) struck(w,Math.sign(w.x-s.x)||-w.face)
+      continue
+    }
     const d=w.x-s.x, dist=Math.abs(d), dir=Math.sign(d)
     if(dist>560&&!s.chase&&!(s.kind==='thief'&&w.dropAt>=0&&Math.abs(w.dropAt-s.x)<300)) continue
     if(s.kind==='guide') {
@@ -82,7 +95,10 @@ function ghosts(w:Walk) {
     if(!s.warning) emit(w,s.kind,s.x,s.y)
     s.warning++
     if(s.safe) {
-      s.y=base-188
+      if(s.kind==='thief') {
+        s.x=s.home+Math.sin(s.warning/147)*107
+        s.y=base-76
+      }
       if(s.kind==='caller'&&[1,96,191].includes(s.warning)) emit(w,'call',s.x,s.y)
       continue
     }
@@ -117,20 +133,20 @@ function ghosts(w:Walk) {
         if(s.grab===0) emit(w,'glint',tx,ty)
         if(++s.grab>=72&&!safe(w,tx)) {
           // A swing on the last glint frame still interrupts the grab.
-          if(active&&dist<126&&d*w.face<=18) emit(w,'banish',s.x,s.y)
+          if(active&&dist<126&&d*w.face<=18) disperse(w,s)
           else { w.cargo=true;loseCargo(w) }
           s.gone=true;continue
         }
       } else s.grab=0
       if(!w.cargo&&s.warning>=60) {
-        if(active&&dist<126&&d*w.face<=18) {s.gone=true;emit(w,'banish',s.x,s.y)}
+        if(active&&dist<126&&d*w.face<=18) disperse(w,s)
         else {s.x=approach(s.x,tx,1.18);s.y=approach(s.y,ty,.45)}
         continue
       }
     }
     if(active && dist<126 && d*w.face<=18 && Math.abs(s.y-(w.y-56))<106) {
-      s.gone=true; w.feedback=16; if(!w.reduce) w.freeze=7
-      emit(w,'banish',s.x,s.y); continue
+      disperse(w,s); w.feedback=16; if(!w.reduce) w.freeze=7
+      continue
     }
     if(s.warning<60) continue
     if(w.raised && dist<radius(w)) { s.x=approach(s.x,s.home,1); continue }
@@ -145,7 +161,14 @@ function ghosts(w:Walk) {
 export function tick(w:Walk,c:Command) {
   w.events.length=0
   if(w.finish) return
-  if(w.freeze>0) { w.freeze--; return }
+  if(w.freeze>0) {
+    // A thumb tap during hit-stop belongs to the first available frame.
+    if(c.jump&&!w.prev.jump) w.jump=Math.round(w.feel.buffer*120)
+    if(c.act&&!w.prev.act||c.use&&!w.prev.use) w.action=Math.round(w.feel.buffer*120)
+    w.prev={...c}
+    w.freeze--
+    return
+  }
   w.tick++
   w.oldX=w.x; w.oldY=w.y
   if(w.invuln>0) w.invuln--

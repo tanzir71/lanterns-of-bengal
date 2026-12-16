@@ -17,7 +17,7 @@
         "image": "atlas-ch1-1x-0.webp",
         "w": 1024,
         "h": 512,
-        "sha256": "8dce10917d1f9dca0dd9de62eda48dbf7dafd41da17766a5e6770b406cee0681",
+        "sha256": "55b0c793ea38dc89a5e3e73160dc5a215c1fa8d803b82c2ffbf68f96ffb79233",
         "mips": []
       }
     ]
@@ -103,8 +103,8 @@
       "id": "anchor-sv-boy",
       "page": 0,
       "frame": {
-        "x": 906,
-        "y": 2,
+        "x": 814,
+        "y": 122,
         "w": 29,
         "h": 116
       },
@@ -180,8 +180,8 @@
       "id": "anchor-sv-jar",
       "page": 0,
       "frame": {
-        "x": 939,
-        "y": 36,
+        "x": 986,
+        "y": 2,
         "w": 32,
         "h": 36
       },
@@ -254,11 +254,239 @@
       "source": "image",
       "status": "approved"
     },
+    "kit-clay": {
+      "id": "kit-clay",
+      "page": 0,
+      "frame": {
+        "x": 870,
+        "y": 67,
+        "w": 148,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 148,
+        "h": 148
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 148,
+        "h": 148
+      },
+      "pivot": {
+        "x": 74,
+        "y": 74
+      },
+      "pivotInFrame": {
+        "x": 74,
+        "y": 74
+      },
+      "kind": "tile",
+      "wrap": "xy",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 1.85
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "kit-soil": {
+      "id": "kit-soil",
+      "page": 0,
+      "frame": {
+        "x": 662,
+        "y": 122,
+        "w": 148,
+        "h": 148
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 148,
+        "h": 148
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 148,
+        "h": 148
+      },
+      "pivot": {
+        "x": 74,
+        "y": 74
+      },
+      "pivotInFrame": {
+        "x": 74,
+        "y": 74
+      },
+      "kind": "tile",
+      "wrap": "xy",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 1.85
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "kit-sv-brick": {
+      "id": "kit-sv-brick",
+      "page": 0,
+      "frame": {
+        "x": 2,
+        "y": 435,
+        "w": 180,
+        "h": 44
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 180,
+        "h": 45
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 1,
+        "w": 180,
+        "h": 44
+      },
+      "pivot": {
+        "x": 90,
+        "y": 23
+      },
+      "pivotInFrame": {
+        "x": 90,
+        "y": 22
+      },
+      "kind": "strip",
+      "wrap": "x",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 2.25
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "kit-sv-grass": {
+      "id": "kit-sv-grass",
+      "page": 0,
+      "frame": {
+        "x": 662,
+        "y": 67,
+        "w": 204,
+        "h": 51
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 204,
+        "h": 53
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 1,
+        "w": 204,
+        "h": 51
+      },
+      "pivot": {
+        "x": 102,
+        "y": 27
+      },
+      "pivotInFrame": {
+        "x": 102,
+        "y": 26
+      },
+      "kind": "strip",
+      "wrap": "x",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 2.55
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "kit-sv-wood-cap": {
+      "id": "kit-sv-wood-cap",
+      "page": 0,
+      "frame": {
+        "x": 986,
+        "y": 42,
+        "w": 23,
+        "h": 20
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 31,
+        "h": 31
+      },
+      "spriteSourceSize": {
+        "x": 4,
+        "y": 6,
+        "w": 23,
+        "h": 20
+      },
+      "pivot": {
+        "x": 16,
+        "y": 26
+      },
+      "pivotInFrame": {
+        "x": 12,
+        "y": 20
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "height": 0.25
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "kit-sv-wood-mid": {
+      "id": "kit-sv-wood-mid",
+      "page": 0,
+      "frame": {
+        "x": 2,
+        "y": 483,
+        "w": 60,
+        "h": 15
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 60,
+        "h": 60
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 22,
+        "w": 60,
+        "h": 15
+      },
+      "pivot": {
+        "x": 30,
+        "y": 30
+      },
+      "pivotInFrame": {
+        "x": 30,
+        "y": 8
+      },
+      "kind": "strip",
+      "wrap": "x",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "length": 0.75
+      },
+      "source": "image",
+      "status": "approved"
+    },
     "part-sv-basket": {
       "id": "part-sv-basket",
       "page": 0,
       "frame": {
-        "x": 939,
+        "x": 906,
         "y": 2,
         "w": 44,
         "h": 30
@@ -297,7 +525,7 @@
       "id": "part-sv-lantern",
       "page": 0,
       "frame": {
-        "x": 987,
+        "x": 954,
         "y": 2,
         "w": 28,
         "h": 42
@@ -328,6 +556,44 @@
       "sizeMetres": {
         "length": 0.29,
         "height": 0.425
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "spirit-sv-drifter": {
+      "id": "spirit-sv-drifter",
+      "page": 0,
+      "frame": {
+        "x": 198,
+        "y": 303,
+        "w": 153,
+        "h": 141
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 138,
+        "h": 127
+      },
+      "spriteSourceSize": {
+        "x": -7,
+        "y": -7,
+        "w": 153,
+        "h": 141
+      },
+      "pivot": {
+        "x": 55,
+        "y": 126
+      },
+      "pivotInFrame": {
+        "x": 62,
+        "y": 133
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 80,
+      "sizeMetres": {
+        "height": 1.56
       },
       "source": "image",
       "status": "approved"

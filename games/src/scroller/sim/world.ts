@@ -1,3 +1,4 @@
+import { drift, ledges, shelf } from '../content/encounters'
 import { clamp, idle, type Signal } from '../../engine/core/game'
 import { base, feel, lanternOrders, routes, terrain, width, type Route } from '../content/routes'
 export interface Ground { x:number, y:number, w:number, one:boolean, tile:string, origin:number, area:number }
@@ -56,12 +57,20 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     (progress.lost?start:undefined):lamps[progress.parcelLamp]
   const order=lanternOrders[route.id]??[]
   start.lit=true
-  const spirits=route.threats.map(v=>({...v,x:v.at*width+290,home:v.at*width+290,y:base-56,
-    warning:0, gone:false,chase:false,dir:0,grab:0}))
+  const spirits=route.threats.map(v=>{
+    const home=v.at*width+(v.kind==='drifter'?282:290)
+    const y=base-(v.kind==='drifter'?((v.safe?drift.lessonHeight:drift.height)/2+drift.clearance):56)
+    return {...v,x:home,home,y,warning:0,gone:false,chase:false,dir:0,grab:0,fade:0,retreat:0}
+  })
   const pickups = route.chunks.flatMap((tile,i)=>{
     const items:{kind:string,x:number,y:number,got:boolean,area:number}[]=[]
-    const add=(kind:string,got=false)=>items.push({kind, x:i*width+(tile==='ferry'?472:365),
-      y:base-(tile==='steps'||tile==='high'?112:tile==='pier'?94:50), got, area:i})
+    const add=(kind:keyof typeof shelf,got=false)=>{
+      const spots=ledges[tile]??ledges.lane!
+      const x=i*width+spots[(i*7+route.chapter+Math.floor(i/3))%spots.length]!
+      const top=ground.filter(g=>g.area===i&&x>=g.x&&x<=g.x+g.w&&
+        !['boat','platform','cart'].includes(g.tile)).reduce((y,g)=>Math.min(y,g.y),base+16)
+      items.push({kind,x,y:top-shelf[kind],got,area:i})
+    }
     if(route.jars.includes(i)) add('jar',progress.jars.includes(i))
     else if(route.keepsake===i) add('memory',progress.memories.includes(progress.current))
     else if(i%5===2) add('can')
@@ -74,7 +83,7 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     rider:ground.findIndex(g=>g.x<=start.x&&g.x+g.w>start.x&&g.y===start.y),coyote:0,jump:0,action:0,
     safeX:start.x,safeY:start.y,safeTicks:0,fallStart:start.y,invuln:0,oil:100,swing:0,raise:0,raised:false,
     cargo:!progress.lost&&!parcel,dropAt:parcel?.x??-1,dropY:parcel?.y??start.y,child:start.x-32,finish:false,saved:false,gate:route.id!=='walk-01'||start.area>0,
-    rope:0,ropeX:0,wet:false,feedback:0,freeze:0,reduce:false,feel:{...feel},land:0,
+    shore:0,shoreFrom:0,shoreTo:0,docked:0,rope:0,ropeX:0,wet:false,feedback:0,freeze:0,reduce:false,feel:{...feel},land:0,
     length:route.chunks.length*width, end:(route.chunks.length-1)*width+180,
   }
 }
@@ -84,7 +93,7 @@ export const feet = (w:Walk) => w.ground[w.rider]
 export const areaAt = (w:Walk) => clamp(Math.floor(w.x/width),0,w.lamps.length-1)
 export const radius = (w:Walk) => (90+1.3*w.oil)*(w.progress.mode==='dark'?.82:1)*(w.progress.unlocked>=3?1.15:1)*(w.raised?1.25:1)
 export function moveTo(w: Walk, x:number,y:number) {
-  Object.assign(w,{x,oldX:x,y,oldY:y,dx:0,dy:0,rx:0,ry:0,rider:-1,rope:0,fallStart:y})
+  Object.assign(w,{x,oldX:x,y,oldY:y,dx:0,dy:0,rx:0,ry:0,rider:-1,rope:0,shore:0,docked:0,fallStart:y})
 }
 export function loseCargo(w:Walk) {
   if (!w.cargo) return

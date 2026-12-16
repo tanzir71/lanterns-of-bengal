@@ -11,6 +11,8 @@ const padActions: Partial<Record<number, Action>> = {
 
 export class Input {
   held = new Set<string>()
+  private rocker = new Map<number,number>()
+  private buttons: HTMLElement[]
   pointers = new Map<number, keyof Command | '-x' | '-y' | 'stick'>()
   edges = new Set<Action>()
   stick = { x: 0, y: 0, left: 0, top: 0 }
@@ -21,7 +23,10 @@ export class Input {
   pad = -1
   abort = new AbortController()
 
+  private surface: HTMLElement
   constructor(surface: HTMLElement, vertical: boolean) {
+    this.surface=surface
+    this.buttons=[]
     this.vertical = vertical
     const signal = this.abort.signal
     const key = (e: KeyboardEvent) => {
@@ -30,7 +35,7 @@ export class Input {
       if ((e.target as Element)?.closest('input,select,textarea,[contenteditable]')) return
       if ((e.target as Element)?.closest('button,a') && ['Space','Enter'].includes(e.code)) return
       e.preventDefault()
-      const action = codes[e.code]!
+      const action = !vertical && (e.code==='ArrowUp'||e.code==='KeyW')?'jump':codes[e.code]!
       if (!e.repeat && action !== 'x' && action !== '-x' && action !== 'y' && action !== '-y') this.edges.add(action)
       this.held.add(e.code)
     }
@@ -51,6 +56,11 @@ export class Input {
       e.preventDefault()
       surface.setPointerCapture(e.pointerId)
       this.pointers.set(e.pointerId, what)
+      if(!vertical&&(what==='x'||what==='-x')) {
+        const arrows=node!.parentElement!.getBoundingClientRect()
+        this.rocker.set(e.pointerId,arrows.left+arrows.width/2)
+      }
+      this.highlight()
       if (what === 'stick') {
         this.stick = { x: 0, y: 0, left: e.clientX, top: e.clientY }
         surface.style.setProperty('--stick-x', e.clientX + 'px')
@@ -59,11 +69,24 @@ export class Input {
       } else if (what !== 'x' && what !== '-x' && what !== 'y' && what !== '-y') this.edges.add(what)
     }, { signal })
     surface.addEventListener('pointermove', e => {
+      const centre=this.rocker.get(e.pointerId)
+      if(centre!==undefined) {
+        const delta=e.clientX-centre
+        if(Math.abs(delta)>3) this.pointers.set(e.pointerId,delta<0?'-x':'x')
+        this.highlight()
+        return
+      }
       if (this.pointers.get(e.pointerId) !== 'stick') return
+      // Let a long drag pull its origin along. Reversing never needs a
+      // sweep all the way back to the first point of contact.
+      if(!vertical) {
+        this.stick.left=clamp(this.stick.left,e.clientX-26,e.clientX+26)
+        surface.style.setProperty('--stick-x',this.stick.left+'px')
+      }
       const dx = e.clientX - this.stick.left
       const dy = vertical ? this.stick.top - e.clientY : 0
       const d = Math.hypot(dx, dy)
-      const gain = clamp((d - 12) / 28, 0, 1) / Math.max(d, 1)
+      const gain = clamp(vertical?(d-12)/28:(d-6)/16,0,1)/Math.max(d,1)
       this.stick.x = dx * gain
       this.stick.y = dy * gain
       surface.style.setProperty('--stick-dx', this.stick.x * 30 + 'px')
@@ -77,10 +100,18 @@ export class Input {
         surface.style.setProperty('--stick-dy', '0px')
       }
       this.pointers.delete(e.pointerId)
+      this.rocker.delete(e.pointerId)
+      this.highlight()
     }
     surface.addEventListener('pointerup', release, { signal })
     surface.addEventListener('pointercancel', release, { signal })
     surface.addEventListener('lostpointercapture', release, { signal })
+  }
+
+  private highlight() {
+    if(!this.buttons.length) this.buttons=Array.from(this.surface.querySelectorAll<HTMLElement>('[data-action]'))
+    const down=new Set<string>(this.pointers.values())
+    for(const b of this.buttons) b.classList.toggle('held',down.has(b.dataset.action!))
   }
 
   sample() {
@@ -103,6 +134,7 @@ export class Input {
     cmd.y = clamp(this.stick.y - axis(1) + Number(actions.has('y') || !!pad?.buttons[12]?.pressed)
       - Number(actions.has('-y') || !!pad?.buttons[13]?.pressed), -1, 1)
     for (const key of actions) if (key && key !== 'x' && key !== 'y' && key !== '-x' && key !== '-y') cmd[key] = true
+    if(!this.vertical) cmd.jump ||= !!(this.held.has('ArrowUp')||this.held.has('KeyW')||pad?.buttons[12]?.pressed)
     return cmd
   }
 
@@ -110,6 +142,10 @@ export class Input {
     this.edges.clear()
     this.held.clear()
     this.pointers.clear()
+    this.rocker.clear()
+    this.highlight()
+    this.surface.style.removeProperty('--stick-dx')
+    this.surface.style.removeProperty('--stick-dy')
     this.stick.x = this.stick.y = 0
     document.querySelector('.sliding')?.classList.remove('sliding')
   }

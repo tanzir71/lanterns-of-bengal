@@ -13,11 +13,13 @@ import { workshop } from './tools'
 import { audio, attribution } from '../../engine/platform/audio'
 import table from '../assets/audio/audio.json'
 import credits from '../assets/audio/credits.json'
+import './controls.css'
 
 const label=(key:string)=>names[key]?t(names[key]):key
 const bits=(mask:number)=>[1,2,4].filter(i=>mask&i).length
 export async function play(scene:string) {
   const h=hud('scroller')
+  h.main.classList.add('walk-controls')
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
   h.credits(p=>attribution(p,credits))
   const requested=routes.findIndex(s=>s.id===scene)
@@ -164,7 +166,7 @@ export async function play(scene:string) {
       grounded:!!feet(world),rider:feet(world)?.tile,progress:world.progress,finish:world.finish,action:action(world)}),
     world:()=>world,stats:()=>view.stage.stats(),
     extensions:{loadScene:(id:string)=>{const route=routes.find(r=>r.id===id)??labs[id];if(route)world=makeWorld(route)},
-      spawn:(kind:string,x:number)=>world.spirits.push({kind,x,home:x,y:350,safe:false,at:0,warning:0,grab:0,dir:0,chase:false,gone:false})},
+      spawn:(kind:string,x:number)=>world.spirits.push({kind,x,home:x,y:350,safe:false,at:0,warning:0,grab:0,dir:0,chase:false,gone:false,fade:0,retreat:0})},
     tick:cmd=>{
       if(tools.editing()) return
       world.reduce=h.prefs.reduce
@@ -187,9 +189,12 @@ export async function play(scene:string) {
       if(!h.paused()) mix.update(feet(world)?.tile==='boat'||world.wet?'amb-river':'amb-crickets',
         'mus-nw-ch'+(world.route.chapter===6?2:world.route.chapter),!!calling)
       const a=action(world),item=world.route.item
-      act.textContent=label(a)
-      jump.hidden=!h.input.classic
-      drop.hidden=!world.cargo||item==='child'
+      if(act.textContent!==label(a)) act.textContent=label(a)
+      if(act.dataset.intent!==a) act.dataset.intent=a
+      jump.hidden=feet(world)?.tile==='boat'
+      const atLamp=world.lamps.some(l=>l.lit&&Math.abs(l.x-world.x)<120)&&
+        !['cart','boat','platform'].includes(feet(world)?.tile??'')
+      drop.hidden=!world.cargo||item==='child'||(item!=='oil'&&(!atLamp||!feet(world)||world.y>base))
       drop.textContent=item==='oil'?label('use'):t(ui.drop)
       act.style.setProperty('--oil',world.oil+'%')
       h.info.textContent=(world.cargo?label(item)+'  ·  ':'')+'✧ '+world.progress.jars.length+'/'+world.route.jars.length
@@ -197,7 +202,7 @@ export async function play(scene:string) {
         world.dropAt>=0&&Math.abs(world.x-world.dropAt)>60?(world.dropAt<world.x?'← ':'→ ')+label('pick')+' · '+label(item):
         blocked(world)&&world.x>puzzleStart-270?label('sequence')+' '+world.wicksLit+'/3':
         feet(world)?.tile==='boat'?label('board'):world.x<460?label('movement'):
-        a!=='swing'?label(a)+'  ·  X':''
+        a!=='swing'&&matchMedia('(pointer:fine)').matches?label(a)+'  ·  X':''
     },
   })
   h.bind(loop.pause)

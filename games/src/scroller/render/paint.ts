@@ -69,9 +69,9 @@ export const paint:Record<string,Painter>={
   },
   'anchor-sv-bank':c=>{c.scale(1,4);ground(c)},
   'anchor-sv-jar':c=>paint.jar!(c),
-  sky:c=>gradient(c,'#23345c','#526895','#b88177','#e7ad73'),
+  sky:c=>gradient(c,'#101a37','#283f61','#66869a','#c0a676'),
   dawn:c=>gradient(c,'#606e9c','#be8e9a','#ffc784','#ffefc2'),
-  river:c=>gradient(c,'#6299a3','#52788b','#325770','#263d54'),
+  river:c=>gradient(c,'#537e8d','#3a647b','#294b68','#142c49'),
   palm:c=>palm(c,58,128,.318,'#29493e'),
   boat:c=>{c.translate(64,125); c.scale(.34,.93); boat(c,true)},
   grove:c=>{

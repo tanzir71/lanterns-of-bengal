@@ -1,0 +1,88 @@
+.walk-controls {
+  --pad: clamp(50px, min(8.6vw,17svh) * var(--scale), 86px);
+  --dock: max(18px, env(safe-area-inset-bottom));
+}
+.walk-controls .arrows, .walk-controls .cluster {
+  bottom: var(--dock);
+  gap: 16px;
+  max-width: none;
+  flex-wrap: nowrap;
+}
+.walk-controls .arrows button, .walk-controls .cluster button {
+  position: relative;
+  width: var(--pad);
+  height: var(--pad);
+  padding: 2px;
+  color: #fff5d2;
+  font: 700 clamp(11px, 1.65vw, 15px)/1.1 var(--mono);
+  background: linear-gradient(170deg,#203445d9,#081526dc);
+  border: 1px solid #b2c9cc95;
+  box-shadow: 0 3px #050a16b8, inset 0 2px #c8dcdf26, inset 0 -4px #0004;
+  touch-action: none;
+}
+.walk-controls .arrows button {
+  font-size: clamp(19px,3.8vw,30px);
+  color: #e6e9d3;
+}
+.walk-controls .cluster button::before {
+  display: block;
+  content: '';
+  height: calc(.4 * var(--pad));
+  width: calc(.4 * var(--pad));
+  background-color: currentColor;
+  margin: 0 auto 3px;
+}
+.walk-controls [data-action=jump]::before {
+  clip-path: polygon(43% 5%,57% 5%,57% 16%,67% 16%,67% 26%,78% 26%,78% 37%,89% 37%,89% 54%,68% 54%,68% 91%,32% 91%,32% 54%,11% 54%,11% 37%,22% 37%,22% 26%,33% 26%,33% 16%,43% 16%);
+}
+.walk-controls .cluster [data-action=act] {
+  color: #ffe3a3;
+  border-color: #efbe6bae;
+  background: linear-gradient(165deg,#5c402bd4,#291e22e6);
+  box-shadow: 0 3px #140f1a99,inset 0 2px #ffcf7544,inset 0 -4px #0004;
+}
+.walk-controls [data-action=act]::before {
+  clip-path: polygon(35% 19%,35% 0,65% 0,65% 19%,86% 27%,86% 37%,77% 37%,85% 75%,90% 84%,90% 98%,10% 98%,10% 84%,15% 75%,23% 37%,14% 37%,14% 27%,35% 19%,50% 35%,33% 40%,28% 74%,72% 74%,66% 40%,50% 35%,44% 16%,56% 16%,56% 8%,44% 8%);
+}
+.walk-controls [data-action=act]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: var(--oil);
+  background: #ffbb55;
+}
+.walk-controls .cluster [data-action=act]:not([data-intent=swing]) {
+  color: #fff0be;
+  border-color: #ffce75;
+  box-shadow: inset 0 0 16px #f7aa4b55,0 0 18px #ffaf4644;
+}
+.walk-controls .cluster [data-action=drop] {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--pad) + 16px);
+  height: 48px;
+  min-width: 48px;
+  font-size: 11px;
+  background: #09192bbd;
+}
+.walk-controls.mirror .cluster [data-action=drop] { left: 0; right: auto; }
+.walk-controls .cluster [data-action=drop]::before { display: none; }
+.walk-controls .arrows button.held, .walk-controls .cluster button.held {
+  color: white;
+  transform: translateY(3px);
+  border-color: #ffdf9c;
+  background: #8e602fda;
+  box-shadow: inset 0 2px 6px #0008;
+}
+.walk-controls.sliding .arrows { opacity:.25; }
+.walk-controls .hint { max-width: min(44vw, 440px); }
+.walk-controls .readout, .walk-controls .notice { border-left-width: 2px; }
+@media (orientation:portrait) {
+  .walk-controls { --pad: clamp(48px, 14vw * var(--scale), 70px); }
+  .walk-controls .hint { max-width: 87%; bottom: calc(var(--pad) + var(--dock) + 72px); }
+}
+@media (pointer:fine) and (min-width:900px) {
+  .walk-controls .cluster, .walk-controls .arrows { opacity:.8; }
+}

@@ -33,6 +33,10 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 · Integrated all eleven approved wall finishes. Added nine distinct costume placeholders, footsteps driven by distance, and a closer camera on foot.
+
+- [x] 2026-12-16 12:37 Dhaka · GitHub Pages published `a1468f3`, build `35bd446`.
+
 - [x] 2026-12-16 · The owner approved concrete, weathered concrete, tarpaulin, thatch and both tin finishes. The map keeps separate water tanks, ridges and roof edges.
 
 - [x] 2026-12-16 01:48 Dhaka · GitHub Pages published `031d4bc`, build `97fddde`.
@@ -55,9 +59,13 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Decision Log
 
+2026-12-16 · The player and people retain their clothing colours. Assign the named residents their own outfits. Use painted replacements as the owner approves them.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+The street crowd, crews and neighbours previously shared one tinted static figure.
 
 No observations from playtests.
 

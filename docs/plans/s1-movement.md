@@ -33,15 +33,21 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Added a two-way thumb rocker, visible jump, pressed states and quicker stops. Added short hops ashore and reduced forward camera swing.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
 
+2026-12-16 · Use the alternate 84-unit jump with a 0.36-second rise, carry at 96 percent speed, and preserve slide controls alongside the arrows.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+Jump used to be hidden unless the classic option was on. A finger captured by an arrow stayed locked to that direction.
 
 No observations from playtests.
 

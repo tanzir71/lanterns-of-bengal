@@ -1,13 +1,34 @@
 {
-  "sourceHash": "35bd446d4ca1904d203d873fec7b77585a26a62efe83be7497008e0ec79780ce",
-  "short": "35bd446",
-  "builtAt": "2026-12-16T06:36:38.203Z",
-  "builtOnTopOf": "42df644708d20dab8c894242892f380de8dc5175",
+  "sourceHash": "aab62f5b97402c4ef4114129f408bbbd9282d7fa4b2e941e076262d48988c3fb",
+  "short": "aab62f5",
+  "builtAt": "2026-12-16T07:13:54.173Z",
+  "builtOnTopOf": "a1468f38b3817ae018f618797f382c7fc0edbb25",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "S4",
+      "title": "A shadow on the lantern path",
+      "try": "Slide between the arrows. Watch the dark drifter skim the path and turn at lamplight. Catch its robe in the gold arc.",
+      "open": "scroller/?scene=path",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S1",
+      "title": "Cross the river in one motion",
+      "try": "Hold an arrow to walk onto the boat, pole across and hop onto the bank. Try a short tap and a held jump.",
+      "open": "scroller/?scene=yard",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O3",
+      "title": "The village on foot",
+      "try": "Look for distinct walkers, passengers and boatmen beside the eleven new wall finishes. The people still use temporary drawings.",
+      "open": "openworld/?scene=play",
+      "date": "2026-12-16"
+    },
     {
       "id": "O3",
       "title": "Tin, thatch and tarpaulins",

@@ -13,12 +13,16 @@ export function sprites(map: Texture, cutout: boolean, pages:Texture[]=[]) {
     vertexShader: `
       attribute vec4 pose, extent, rect, colour;
       attribute float kind, period, sheet;
+      attribute vec2 flow;
+      varying float vanish;
       varying float page;
       varying vec2 lookup;
       varying vec4 tileBounds;
       varying vec4 tint;
       void main() {
         vec2 p = (uv - extent.zw) * extent.xy;
+        p.x += uv.y * flow.x;
+        vanish = flow.y;
         float c = cos(pose.w), s = sin(pose.w);
         p = mat2(c, -s, s, c) * p;
         vec4 mv = viewMatrix * vec4(pose.xyz, 1.);
@@ -36,6 +40,7 @@ export function sprites(map: Texture, cutout: boolean, pages:Texture[]=[]) {
       }`,
     fragmentShader: `
       ${declarations}
+      varying float vanish;
       varying float page;
       varying vec2 lookup;
       varying vec4 tileBounds;
@@ -59,6 +64,11 @@ export function sprites(map: Texture, cutout: boolean, pages:Texture[]=[]) {
       void main() {
         vec4 src = spriteTexel();
         float a = src.a * tint.a;
+        if (vanish > 0.) {
+          vec2 cell = floor(lookup * 720.);
+          float grain = fract(52.982 * fract(dot(cell, vec2(.06711,.00584))));
+          a *= smoothstep(vanish - .18, vanish + .03, grain);
+        }
         if (a < ${cutout ? '0.5' : '0.003'}) discard;
         vec3 col = sRGBTransferEOTF(vec4(src.rgb / max(src.a, .001), 1.)).rgb;
         col *= sRGBTransferEOTF(vec4(tint.rgb, 1.)).rgb;

@@ -1,6 +1,7 @@
 import { approach, clamp, type Command } from '../../engine/core/game'
+import { crossing } from '../content/encounters'
 import { base, width } from '../content/routes'
-import { areaAt, blocked, emit, feet, loseCargo, moveTo, puzzleGate, wake, type Ground, type Walk } from './world'
+import { areaAt, blocked, emit, feet, loseCargo, puzzleGate, wake, type Ground, type Walk } from './world'
 
 const overlaps = (x:number,g:Ground) => x+12>g.x && x-12<g.x+g.w
 export function bank(w:Walk) {
@@ -11,8 +12,11 @@ export function bank(w:Walk) {
 export function disembark(w:Walk) {
   const side=bank(w), g=feet(w)
   if (!g || !side) return
-  moveTo(w, g.origin+(side<0?62:478),base)
-  w.face=side
+  w.shoreFrom=w.x
+  w.shoreTo=g.origin+(side<0?62:478)
+  w.shore=Math.round(120*crossing.seconds)
+  w.rider=-1; w.face=side
+  w.docked=w.coyote=w.jump=w.rx=w.ry=w.dy=w.dx=0
   emit(w,'step')
 }
 function moving(w:Walk,c:Command) {
@@ -34,7 +38,14 @@ function moving(w:Walk,c:Command) {
       w.x+=g.x-before
       if(g.tile==='boat') {
         if(c.x) w.face=Math.sign(c.x)
-        w.x=approach(w.x,g.x+g.w/2,1.6)
+        // Take a few steps along the moving deck toward the shore. Walk
+        // only when steering, and keep the planted foot on the final board.
+        const from=w.x
+        const dx=c.x*crossing.approach/120
+        const margin=crossing.dock
+        const target=clamp(from+dx,g.x+margin,g.x+g.w-margin)
+        w.x=approach(from,target,crossing.approach/120)
+        w.walk+=Math.abs(w.x-from)
         w.dx=0
       }
     }
@@ -42,7 +53,22 @@ function moving(w:Walk,c:Command) {
 }
 export function travel(w: Walk,c: Command) {
   const f=w.feel
-  moving(w,c)
+  if(!w.shore) moving(w,c)
+  const side=bank(w)
+  if(side&&c.x*side>.3) w.docked++
+  else w.docked=0
+  if(side&&(w.docked>=15||c.jump&&!w.prev.jump)) disembark(w)
+  if(w.shore>0) {
+    const t=1-(--w.shore)/Math.round(120*crossing.seconds)
+    w.x=w.shoreFrom+(w.shoreTo-w.shoreFrom)*t
+    w.y=base-4*t*(1-t)*crossing.launch
+    if(!w.shore) {
+      w.rider=w.ground.findIndex(g=>g.tile!=='boat'&&g.y===base&&overlaps(w.x,g))
+      w.land=11; w.dx=c.x*f.speed; w.fallStart=base
+      emit(w,'land')
+    }
+    return
+  }
   const ride=feet(w), onBoat=ride?.tile==='boat'
   if(c.jump&&!w.prev.jump) w.jump=Math.round(f.buffer*120)
   if(w.rope>0) {
@@ -55,6 +81,7 @@ export function travel(w: Walk,c: Command) {
     if(--w.rope===0 || (c.jump&&!w.prev.jump)) {w.rope=0; w.dx=f.speed; w.dy=-130; w.jump=0}
     return
   }
+  if(onBoat) {w.jump=w.coyote=w.ry=w.dy=0; w.wet=false; return}
   if(ride) w.coyote=Math.round(f.coyote*120)
   else if (w.coyote>0) w.coyote--
   const area=areaAt(w)

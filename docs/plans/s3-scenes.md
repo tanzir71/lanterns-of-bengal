@@ -33,6 +33,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Moved the first encounter to the fifth stretch. Placed items on the actual walkable tops, including the high route and the landing.
+
 - [x] 2026-12-16 01:07 Dhaka · Published the editor and painting update, `33e4bb8`, build `8cf2842`.
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
@@ -41,9 +43,13 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Decision Log
 
+2026-12-16 · Choose a ledge before calculating each pickup height. Keep lamp approaches clear.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+One pickup offset had been reused even on uneven ground.
 
 No observations from playtests.
 
