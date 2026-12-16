@@ -17,7 +17,7 @@
         "image": "atlas-ch1-2x-0.webp",
         "w": 2048,
         "h": 1024,
-        "sha256": "2211ff2d3b307fe156a946c41e46992027e7eb041a16186159ba1b501a9f2c5c",
+        "sha256": "77379093359d244b7ee47d3c93ba06a19d3e11a90d8669d439e29174b27a9b3b",
         "mips": []
       }
     ]
@@ -180,8 +180,8 @@
       "id": "anchor-sv-jar",
       "page": 0,
       "frame": {
-        "x": 2,
-        "y": 859,
+        "x": 1861,
+        "y": 58,
         "w": 63,
         "h": 72
       },
@@ -250,6 +250,84 @@
         "length": 2.4,
         "width": 1.1,
         "height": 1.8
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "part-sv-basket": {
+      "id": "part-sv-basket",
+      "page": 0,
+      "frame": {
+        "x": 1861,
+        "y": 2,
+        "w": 80,
+        "h": 52
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 73,
+        "h": 45
+      },
+      "spriteSourceSize": {
+        "x": -3,
+        "y": -4,
+        "w": 80,
+        "h": 52
+      },
+      "pivot": {
+        "x": 37,
+        "y": 44
+      },
+      "pivotInFrame": {
+        "x": 40,
+        "y": 48
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 160,
+      "sizeMetres": {
+        "length": 0.39,
+        "height": 0.275
+      },
+      "source": "image",
+      "status": "approved"
+    },
+    "part-sv-lantern": {
+      "id": "part-sv-lantern",
+      "page": 0,
+      "frame": {
+        "x": 1945,
+        "y": 2,
+        "w": 47,
+        "h": 76
+      },
+      "rotated": false,
+      "trimmed": true,
+      "sourceSize": {
+        "w": 40,
+        "h": 69
+      },
+      "spriteSourceSize": {
+        "x": -4,
+        "y": -4,
+        "w": 47,
+        "h": 76
+      },
+      "pivot": {
+        "x": 20,
+        "y": 68
+      },
+      "pivotInFrame": {
+        "x": 24,
+        "y": 72
+      },
+      "kind": "sprite",
+      "wrap": "none",
+      "texelsPerMetre": 160,
+      "sizeMetres": {
+        "length": 0.29,
+        "height": 0.425
       },
       "source": "image",
       "status": "approved"

@@ -19,6 +19,8 @@ Disable the entry point for offline, remove its data and keep unknown save field
 
 ## Progress and unverified work
 
+2026-12-16 02:07 Dhaka · Packaged build `28a7478` as `games/tmp/Lanterns-28a7478-offline.zip`. Installation was not tested.
+
 2026-12-15 23:53 Dhaka · Implemented in development build `3f82583`. The owner waived testing and playtesting. Acceptance remains unverified.
 
-Run `npm run build:site` and `npm run build:offline` in games. The local package in games/tmp/offline-3f82583 includes both games, an installable web manifest, a versioned cache and a localhost launcher. Start with `node start.mjs`, open http://127.0.0.1:4387/ and wait for the ready message before installing. This package is separate from the main site. Export saves from each game before changing origins.
+Run `npm run build:site` and `npm run build:offline` in games. The local package in games/tmp/offline-28a7478 includes both games, an installable web manifest, a versioned cache and a localhost launcher. Start with `node start.mjs`, open http://127.0.0.1:4387/ and wait for the ready message before installing. This package is separate from the main site. Export saves from each game before changing origins.

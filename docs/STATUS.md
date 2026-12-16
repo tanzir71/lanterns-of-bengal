@@ -8,7 +8,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 |---|---|
 | Milestone | Development preview through O6 and the island cards. Content, music and release review remain open. |
 | Current plan | [Night walk](plans/s7-night-walk.md), [char](plans/island-char.md), [open world](plans/o6-dolil.md) and [offline edition](plans/island-offline.md) |
-| Last site commit and build | `031d4bc`, [build 97fddde](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=97fddde), GitHub Pages reported built at 01:48 Dhaka |
+| Last site commit and build | `42df644`, [build 28a7478](https://tanzir71.github.io/lanterns-of-bengal/preview/?v=28a7478), GitHub Pages reported built at 02:07 Dhaka |
 | Live site | [GitHub Pages](https://tanzir71.github.io/lanterns-of-bengal/) serves the root of `main`. |
 | Prototype baseline | `15d13fcf88537b19602f14fdaf0f0ba857135ec6` |
 | Branch | `main` only. A push to `main` is the deploy. No GitHub Actions. |
@@ -18,7 +18,7 @@ The ledger. Read this first in every session; update it last. Keep it short: the
 The owner waived the phone checks and test runs. Use documented defaults until reviewed. No playtest, performance measurement or release sign-off is implied.
 
 - The owner approved the boy and painted rickshaw on the [first sheet](../games/art-src/_review/scroller-anchor-2026-12-15.png). The side and top model are comparison material only. The painted rickshaw has warnings for margins and proportions. The owner also approved the [banana, riverbank, house and firefly jar](../games/art-src/_review/scroller-anchor-2026-12-16.png), and [all 14 village ground paintings](../games/art-src/_review/openworld-ground-2026-12-16.png). The owner approved all six [overhead village paintings](../games/art-src/_review/openworld-anchor-2026-12-16.png). The boat and rickshaw have narrow margin warnings. The boy uses the route 3 cut-out rig with joint surfaces drawn in code. Further production scenery and commissioned panels remain outstanding. No protected pipeline or art threshold was changed.
-- The [six roof finishes](../games/art-src/_review/openworld-roof-2026-12-16.png) and [basket and lantern](../games/art-src/_review/scroller-part-2026-12-16.png) await the owner's decision. Both small objects have narrow margins and aspect warnings. Keep their proportions. The release atlas excludes both batches.
+- The owner approved all [six roof finishes](../games/art-src/_review/openworld-roof-2026-12-16.png) and both [basket and lantern](../games/art-src/_review/scroller-part-2026-12-16.png). Keep the cutouts' painted proportions because their margins are narrow.
 - The shipped effects and ambience come from four CC0 sources. The trial used 40 credits. Under the owner's delegation I chose [Night Walk Title 2](https://suno.com/song/a012330d-3959-4dda-8807-e299a25b3be0) and [Shondha 2](https://suno.com/song/a6b8d844-2e85-4b29-bc39-3657eaa94550) by duration and bar count. Keep the cue sheet for later batches. No original-game audio is included.
 - Under the owner's "you decide" instruction, the nw-2 takes to download are [Ghat 3](https://suno.com/song/1e57cba5-f071-4304-bdd1-3982530c5d7a), [Beel 1](https://suno.com/song/0c8dbbc5-a010-4511-9455-d9e6bcec8f28) and [Bash Bagan 3](https://suno.com/song/a89a3ca2-c5a5-4ed5-a6fa-712b351a0a60). Chosen by duration and approximate bar count at the requested tempo. No listening review. These three tracks have not been downloaded or added to the runtime yet.
 - Suno stopped on a human verification screen while generating Bhor pair two. The browser has been handed to the owner. Balance shown was 1,190 after 22 clips. Confirm whether Bhor finished before continuing. The two selected trial tracks are in the build. The [ledger](../games/audio-src/music/LEDGER.md) records takes, allowance and downloads.
@@ -32,6 +32,7 @@ Decisions the owner has made, newest first. Agents: record the owner's words and
 
 | Date | Decision | Where it applies |
 |---|---|---|
+| 2026-12-16 | "approve all six roofs, the basket and the lantern. keep going" | All six village roof materials, mango basket and brass lantern. |
 | 2026-12-16 | "Approve all 14" | Full overhead ground sheet, asphalt to river. |
 | 2026-12-16 | "Approve only the house and banana plant", then "also approve jar" and "also approve bank" | All four new side-view paintings. |
 | 2026-12-16 | "Approve all six" | Overhead reference sheet, cells 1–6. The nouka, paddy, palm, player, rickshaw and tin roof. |
@@ -109,6 +110,8 @@ Phone behaviour, frame budgets, scene completion, handling, save migration, offl
 ## Session log
 
 One line per session: date, milestone, what was pushed (commit, build id, live or not), what is next.
+
+- 2026-12-16 02:07 Dhaka · Pages published `42df644`, build `28a7478`. Both push guards passed on the 20.2 MB site. The new map, walkways, town and city fares, scheduled river traffic, charging stops, conductor work and market scenery are live. Two art decisions and human verification in Suno remain open. No test runs. Offline ZIP rebuilt.
 
 - 2026-12-16 01:48 Dhaka · Pages published `031d4bc`, build `97fddde`. Both guards passed for the 20.1 MB site. The two review sheets, radio ride, saved fireflies, native atlas rendering and endless route generator are public. No test runs. Offline ZIP rebuilt.
 

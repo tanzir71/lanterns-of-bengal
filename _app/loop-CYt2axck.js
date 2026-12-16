@@ -1,4 +1,4 @@
-import{c as e,f as t,m as n,u as r}from"./preload-helper-D976mjbQ.js";import{S as i,a,c as o,d as s,f as c,g as l,h as u,i as d,l as f,m as p,n as m,o as h,p as g,r as _,s as v,t as y,v as b,x,y as S}from"./three-DqEzVOlR.js";import{a as C,o as w,r as T,t as E}from"./game-DkhBEfSU.js";function D(e,t,n=[]){let r=[e,...n],i=r.map((e,t)=>`uniform sampler2D sheet`+t+`;`).join(`
+import{c as e,f as t,m as n,u as r}from"./preload-helper-CkFC1QMV.js";import{S as i,a,c as o,d as s,f as c,g as l,h as u,i as d,l as f,m as p,n as m,o as h,p as g,r as _,s as v,t as y,v as b,x,y as S}from"./three-DqEzVOlR.js";import{a as C,o as w,r as T,t as E}from"./game-DkhBEfSU.js";function D(e,t,n=[]){let r=[e,...n],i=r.map((e,t)=>`uniform sampler2D sheet`+t+`;`).join(`
 `),a=r.map((e,t)=>`if (page < `+(t+.5)+`) return samplePage(sheet`+t+`, dx, dy);`).join(`
 `);return new S({uniforms:Object.fromEntries(r.map((e,t)=>[`sheet`+t,{value:e}])),transparent:!t,depthWrite:t,depthTest:!0,side:2,forceSinglePass:!0,premultipliedAlpha:!t,alphaTest:t?.5:0,vertexShader:`
       attribute vec4 pose, extent, rect, colour;

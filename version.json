@@ -1,13 +1,27 @@
 {
-  "sourceHash": "28a747854039fbb33a9416568967f6531d0b540e987bf5b24bf81ff9362e94d6",
-  "short": "28a7478",
-  "builtAt": "2026-12-15T20:05:15.866Z",
-  "builtOnTopOf": "031d4bc3b26b705dac5e44f2b38d84ecb9c8b510",
+  "sourceHash": "35bd446d4ca1904d203d873fec7b77585a26a62efe83be7497008e0ec79780ce",
+  "short": "35bd446",
+  "builtAt": "2026-12-16T06:36:38.203Z",
+  "builtOnTopOf": "42df644708d20dab8c894242892f380de8dc5175",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O3",
+      "title": "Tin, thatch and tarpaulins",
+      "try": "Start in the village and ride toward the bazaar. New tin, rusted metal, thatch, tarpaulins and two concrete finishes now cover the rooftops.",
+      "open": "openworld/?scene=landing",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S4",
+      "title": "Brass light on the riverbank",
+      "try": "Follow the warm lamps past the banana plants. Find the painted mango basket near the path.",
+      "open": "scroller/?scene=walk-01",
+      "date": "2026-12-16"
+    },
     {
       "id": "O2",
       "title": "Three ways through the delta",
@@ -60,14 +74,14 @@
     {
       "id": "S4",
       "title": "The basket and the lantern",
-      "try": "Compare the two new cutouts below with the temporary basket and lampposts in the walk. The preview gallery shows both on light and dark backgrounds.",
+      "try": "Look for the painted basket and the brass lantern on the path. Both approved cutouts keep their original proportions.",
       "open": "scroller/?scene=walk-01",
       "date": "2026-12-16"
     },
     {
       "id": "O3",
       "title": "Market shutters at dusk",
-      "try": "The market shutters follow trading hours. The review gallery has six proposed roof finishes, from concrete to rusty tin. The game uses temporary finishes while they await approval.",
+      "try": "The market shutters follow trading hours. Ride past the market tarpaulins and compare the six approved finishes on the way into town.",
       "open": "openworld/?scene=radio",
       "date": "2026-12-16"
     },
