@@ -1,7 +1,8 @@
-import { distance } from '../../engine/core/game'
+import { clamp, distance } from '../../engine/core/game'
 import { button, el, hud, slider, t, toggle } from '../../engine/platform/hud'
 import { params, run, testing } from '../../engine/platform/loop'
-import { saves } from '../../engine/platform/storage'
+import { readSetting, saves, settings } from '../../engine/platform/storage'
+import { cameraTuning as cam } from '../content/camera'
 import { ui, words } from '../../engine/platform/words'
 import { villageArt } from '../render/paintings'
 import { scenery } from '../render/scene'
@@ -23,11 +24,13 @@ import { soundscape } from './sound'
 
 export async function play(scene:string) {
   const h=hud('openworld'),yard=scene==='yard'||scene==='stress',stress=scene==='stress'||params.has('stress')
+  h.main.classList.add('village-controls')
   const mix=audio(import.meta.glob<string>('../assets/audio/*.mp3',{query:'?url',import:'default',eager:true}),table,h.prefs)
   const sound=soundscape(mix)
   h.credits(p=>attribution(p,credits))
   const visits=new Map([['town','market'],['coach','coach'],['battery','market'],['weavers','weavers'],['gardens','gardens'],['haat','haat'],['port','port'],['capital','capital'],
     ['bus','bus'],['flood','flood'],['courier','repair'],['festival','field'],['tong','shop'],['guide','home'],['landing','ghat'],['ferry','ghat'],['radio','bazaar'],['crossing','ghat'],['crossroads','bridge']])
+  visits.set('vendor','fish')
   const visit=visits.get(scene)
   const sandbox=testing||yard||scene==='editor'||scene==='map'||!!visit
   const disk=saves('lob-ow',3,migrate)
@@ -38,6 +41,11 @@ export async function play(scene:string) {
     location(w,spot(visit))
     w.waypoint=visit
     if(visit==='flood') w.extras.season=1
+    if(scene==='vendor') {
+      const market=spot('fish')
+      location(w,{x:market.x-1.8,y:market.y-.7})
+      w.seconds=595
+    }
     if(scene==='landing') {
       location(w,{x:110,y:105})
       w.seconds=595;w.owned.push('rickshaw','nouka')
@@ -69,7 +77,15 @@ export async function play(scene:string) {
   if(scene==='map') w.waypoint='pots'
   await document.fonts.load('700 17px "Baloo Da 2"','মাঝির ঘাট').catch(()=>{})
   const view=scenery(h.canvas,h.quality,await villageArt())
+  const cameraKey='lob-ow'
+  const camera=readSetting(cameraKey,{zoom:cam.defaultZoom,tilt:0})
+  view.framing.zoom=Number.isFinite(camera.zoom)?clamp(camera.zoom,cam.minZoom,cam.maxZoom):cam.defaultZoom
+  view.eye.tilt=Number.isFinite(camera.tilt)?clamp(camera.tilt,0,cam.maxTilt):0
   const map=navigatorMap(h,()=>w)
+  const frame=()=>{
+    settings(cameraKey,Object.assign(h.prefs,{zoom:view.framing.zoom,tilt:view.eye.tilt}))
+    view.render(w,1,0,h.prefs.reduce,map.turn())
+  }
   const talk=speech(h,view.eye)
   const act=h.add('act'),use=h.add('use'),bell=h.add('bell'),runButton=h.add('run'),drop=h.add('drop')
   const save=()=>{ if(!sandbox) void store.write(w).catch(()=>h.toast(ui.failed)) }
@@ -84,13 +100,22 @@ export async function play(scene:string) {
     button(p,t(ui.help),()=>h.modal(t(ui.help),body=>{ el('div',body,text('controls'));el('div',body,text('intro')) },menu.pause))
     if(params.has('debug')||yard) button(p,t(ui.editor),()=>map.show(true))
   },p=>{
+    const zoom=slider(p,t(words('Camera zoom (%)','ক্যামেরার জুম (%)')),view.framing.zoom,
+      cam.minZoom,cam.maxZoom,cam.step,v=>{view.framing.zoom=v;frame()})
+    const tilt=slider(p,t(words('Camera tilt','ক্যামেরার কোণ')),view.eye.tilt,0,cam.maxTilt,1,v=>{view.eye.tilt=v;frame()})
+    for(const field of [zoom,tilt]) {
+      const row=field.closest('label')!
+      const show=()=>{p.classList.add('framing');row.classList.add('adjusting')}
+      const hide=()=>{p.classList.remove('framing');row.classList.remove('adjusting')}
+      field.addEventListener('pointerdown',show)
+      for(const name of ['pointerup','pointercancel','lostpointercapture','blur']) field.addEventListener(name,hide)
+    }
     jobs.climate(p)
     toggle(p,text('streetSpeech'),w.extras.speech,v=>{w.extras.speech=v;save()})
     toggle(p,text('twoLanguages'),w.extras.bilingual,v=>{w.extras.bilingual=v;save()})
     el('strong',p,text('assist'))
     for(const key of Object.keys(w.assists) as (keyof typeof w.assists)[])
       toggle(p,text(key),w.assists[key],v=>{w.assists[key]=v;save()})
-    slider(p,t(words('Camera tilt','ক্যামেরার কোণ')),view.eye.tilt,0,24,1,v=>view.eye.tilt=v)
   })
   if(yard) tuning(h,()=>w)
   function react() {

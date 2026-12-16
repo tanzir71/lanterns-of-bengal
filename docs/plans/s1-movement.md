@@ -33,6 +33,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 13:15 Dhaka · GitHub Pages published `ecb4211`, build `aab62f5`.
+
 - [x] 2026-12-16 · Added a two-way thumb rocker, visible jump, pressed states and quicker stops. Added short hops ashore and reduced forward camera swing.
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.

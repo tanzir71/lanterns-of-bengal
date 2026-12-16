@@ -33,6 +33,10 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 · Integrated nine approved overhead paintings in 14 generations including the vendor with her basket held forward. Retained separate footsteps for walking and set the boat crew and passengers on separate seats.
+
+- [x] 2026-12-16 13:15 Dhaka · GitHub Pages published `ecb4211`, build `aab62f5`.
+
 - [x] 2026-12-16 · Integrated all eleven approved wall finishes. Added nine distinct costume placeholders, footsteps driven by distance, and a closer camera on foot.
 
 - [x] 2026-12-16 12:37 Dhaka · GitHub Pages published `a1468f3`, build `35bd446`.
@@ -59,11 +63,17 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Decision Log
 
+2026-12-16 · The owner approved all nine then flagged the vendor’s head. The hip carry made her wrist look twisted. The owner approved the new forward grip. Use it in the atlas and match its silhouette in the fallback.
+
 2026-12-16 · The player and people retain their clothing colours. Assign the named residents their own outfits. Use painted replacements as the owner approves them.
 
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+Bina’s scheduled place at the fish market overlapped the original signboard. Move signs north of the standing area and fade them when anyone walks beneath. Open `?scene=vendor` for a morning visit without touching campaign saves.
+
+The first boatman wore an unintended crown. The first teacher had green spill. The shape splitter isolated the boatman, clerk, pupil, vendor and potter without hand cropping. The villager has a colour warning on the lungi.
 
 The street crowd, crews and neighbours previously shared one tinted static figure.
 
@@ -71,7 +81,7 @@ No observations from playtests.
 
 ## Outcomes and retrospective
 
-The player, cycle rickshaw, nouka, paddy, coconut canopy and tin roofs use six approved paintings. The renderer resolves frame bounds from the packed maps and retains a fallback for each object. The approved surfaces cover dry paths, courtyards, market, fields, landing steps and water. Time of day controls the light buffer. Other category batches remain open.
+The village uses six approved anchors, nine people, fourteen ground finishes, six roofs and eleven wall finishes. The renderer resolves frame bounds from the packed maps and retains a fallback for each object. The approved surfaces cover dry paths, courtyards, market, fields, landing steps and water. Time of day controls the light buffer. Other category batches remain open.
 
 ## Unverified
 

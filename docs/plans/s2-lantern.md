@@ -33,6 +33,10 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 · Added a range cue on the lantern button, a landing puff and an arc of fireflies after pickups. The jar tally flashes briefly.
+
+- [x] 2026-12-16 13:15 Dhaka · GitHub Pages published `ecb4211`, build `aab62f5`.
+
 - [x] 2026-12-16 · Added low drifter patrols, a harmless first encounter that can be dispersed, pursuit and retreat, cloth motion, a visible swing arc and buffered input during hit-stop.
 
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
@@ -41,11 +45,15 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Decision Log
 
+2026-12-16 · Keep the response close to the point of contact. Disable the particle bursts and tally pulse under reduced motion.
+
 2026-12-16 · Keep the hem 11 units above flat ground, with four units of movement either way. Follow the bank independently of the boy.
 
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+A standing swing and the range indicator need the same horizontal reach, including last-second turns.
 
 The harmless pass was fixed in place at a height of 188. A lamp could also pin an approaching ghost indefinitely.
 

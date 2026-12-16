@@ -1,13 +1,34 @@
 {
-  "sourceHash": "aab62f5b97402c4ef4114129f408bbbd9282d7fa4b2e941e076262d48988c3fb",
-  "short": "aab62f5",
-  "builtAt": "2026-12-16T07:13:54.173Z",
-  "builtOnTopOf": "a1468f38b3817ae018f618797f382c7fc0edbb25",
+  "sourceHash": "05afaa7832c085bb9f21464685a9653224a85e85eae7f7208a2ed53fed75601a",
+  "short": "05afaa7",
+  "builtAt": "2026-12-16T07:49:59.421Z",
+  "builtOnTopOf": "ecb421143b76dc511646638495d9a1d8803d8558",
   "games": [
     "scroller",
     "openworld"
   ],
   "milestones": [
+    {
+      "id": "O3",
+      "title": "Meet Bina at the market",
+      "try": "Look for the red sari and the basket of mangoes. Walk up to Bina and tap Talk. The market visit leaves your saved journey alone.",
+      "open": "openworld/?scene=vendor",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "O3",
+      "title": "A wider view of the village",
+      "try": "Meet the painted villagers in the queue at the ghat. Pause and open Settings to change Camera zoom and tilt. Drag either slider to see the street behind it. Both choices stay on this device.",
+      "open": "openworld/?scene=landing",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "S2",
+      "title": "A gold flash within reach",
+      "try": "Move toward a drifter. Swing when the lantern control brightens. Fireflies now fly back to the boy when he collects a jar.",
+      "open": "scroller/?scene=path",
+      "date": "2026-12-16"
+    },
     {
       "id": "S4",
       "title": "A shadow on the lantern path",
@@ -25,7 +46,7 @@
     {
       "id": "O3",
       "title": "The village on foot",
-      "try": "Look for distinct walkers, passengers and boatmen beside the eleven new wall finishes. The people still use temporary drawings.",
+      "try": "Look for distinct walkers, passengers and boatmen beside the eleven new wall finishes. Look for the mango seller with her basket held forward.",
       "open": "openworld/?scene=play",
       "date": "2026-12-16"
     },

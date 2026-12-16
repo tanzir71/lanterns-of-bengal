@@ -33,15 +33,23 @@ Keep the 60 Hz command stream in `games/src/engine/core/game.ts`. The renderer r
 
 ## Progress
 
+- [x] 2026-12-16 · Set the on-foot camera height to 34 and added saved zoom from 75 to 140 percent. Dragging a camera slider previews the street while the simulation stays paused.
+
 - [x] 2026-12-15 22:57 Dhaka · Scope recorded.
 - [x] 2026-12-15 23:26 Dhaka · Published the development preview in `0a19411`, build `9ff58e2`.
 - [ ] Review and acceptance evidence.
 
 ## Decision Log
 
+2026-12-16 · Keep the straight-down camera by default. Let zoom and tilt persist independently of campaign saves. Ease height changes while riding.
+
 2026-12-15 · Use the documented defaults for unreviewed choices. Preserve the original Doto and Intel One Mono faces.
 
 ## Surprises and discoveries
+
+A fixed six-metre lead can exceed the half-width of a portrait view. Limit the lead on each axis to 30 percent of the visible half-span. Use the projected corners for visibility and rain coverage.
+
+The earlier 21-unit height enlarged walkers but hid too much of the street. The owner asked for more context.
 
 No observations from playtests.
 

@@ -1370,6 +1370,8 @@
       "kind": "strip",
       "view": "side",
       "subject": "Continuous rectangular edge of a traditional bamboo footbridge. Three horizontal golden bamboo poles tightly stacked lengthwise on top of one another in direct contact, bound with two narrow dark jute ties inside the band. Top and bottom are straight and parallel, no supporting posts. Match the reference bank shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "file": "scroller/kit/kit-sv-bamboo-v2.png",
+      "sha256": "d4d560ac5c933474c6541be5a668aa257c3c6d3e2aeea36264f3b229af7f8140",
       "sizeMetres": {
         "length": 0.75
       },
@@ -1379,11 +1381,34 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "placeholder",
+      "status": "candidate",
       "source": "image",
-      "alphaRoute": "auto",
+      "alphaRoute": "native",
       "keyColour": "green",
-      "references": []
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "Continuous rectangular edge of a traditional bamboo footbridge. Three horizontal golden bamboo poles tightly stacked lengthwise on top of one another in direct contact, bound with two narrow dark jute ties inside the band. Top and bottom are straight and parallel, no supporting posts. Match the reference bank shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), no perspective. One continuous horizontal band about three times as wide as it is tall, running off the left and right edges of the frame with no end caps, its base on one straight horizontal line, with a clear margin above and below. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist, no sky.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in kit-sv-bamboo-v1.png (3650a82a630babd148fa996b3627bb2d9779c2930c9750c30d0545fe2e30f740) to remove key-colour specks in the outer margin.",
+        "blockSha256": "105f0c171948eea880b73476d9193f616e60d4217f6aabeeff7cb7e44563b84a",
+        "sourceFile": "kit-shapes/kit-sv-bamboo-v1-01.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 1262,
+          "h": 263,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
     },
     {
       "id": "kit-sv-brick",
@@ -1485,6 +1510,8 @@
       "kind": "sprite",
       "view": "side",
       "subject": "One very slender upright bamboo support post, golden ochre with simple dark joints at intervals and a band of brown coir rope near its top. Make a single unbroken straight vertical pole about twelve times taller than it is wide, with a level flat cut at both ends. Place it in the centre with a generous completely plain key-colour margin all around, no other objects. Use both references for painting style only.",
+      "file": "scroller/kit/kit-sv-post-v1.png",
+      "sha256": "724c91b92433096ebb9930ade452e80c0a740564168e3f468b5f7075d16a11af",
       "sizeMetres": {
         "height": 2.22
       },
@@ -1494,11 +1521,35 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "placeholder",
+      "status": "candidate",
       "source": "image",
       "alphaRoute": "auto",
       "keyColour": "green",
-      "references": []
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "One very slender upright bamboo support post, golden ochre with simple dark joints at intervals and a band of brown coir rope near its top. Make a single unbroken straight vertical pole about twelve times taller than it is wide, with a level flat cut at both ends. Place it in the centre with a generous completely plain key-colour margin all around, no other objects. Use both references for painting style only.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), facing right, no perspective, no three-quarter angle. A single object, entirely inside the frame with a clear margin on every side, its base resting on one straight horizontal ground line. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no motion lines, no mist, no background scene.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "b842c0776c8e4d82680337e936ec990fccb8c7451a00ef6c52707d580b168dd0",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-876a1987-250a-4680-973c-66ad45324978.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
     },
     {
       "id": "kit-sv-step",
@@ -1506,7 +1557,9 @@
       "category": "kit",
       "kind": "strip",
       "view": "side",
-      "subject": "A continuous rectangular band showing a single level embankment step, face on. Large warm grey stone blocks with a few dark hairline joints and one continuous lighter buff sandstone lip at the top of the step. The flat walkable edge is completely straight. No stairs rising at either end, use the reference for the band shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "subject": "A continuous rectangular band showing a single level embankment step, face on. One long smooth warm grey cast stone face with one continuous lighter buff sandstone lip. Keep exactly the same brightness horizontally at every point along the step, as if seamless at any point. No cracks, joints, oblique shadows, large patches or directional lighting, only very fine, subtle, even grain. The flat walkable edge is completely straight. No stairs rising at either end, use the reference for the band shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.",
+      "file": "scroller/kit/kit-sv-step-v4.png",
+      "sha256": "3e10e1df88b75be0c582248d35d7380264c998b94c543b8f06e060a010cf2cec",
       "sizeMetres": {
         "length": 1.35
       },
@@ -1516,11 +1569,34 @@
       "anchor": "base",
       "layer": "albedo",
       "tintable": false,
-      "status": "placeholder",
+      "status": "candidate",
       "source": "image",
-      "alphaRoute": "auto",
+      "alphaRoute": "native",
       "keyColour": "green",
-      "references": []
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A continuous rectangular band showing a single level embankment step, face on. One long smooth warm grey cast stone face with one continuous lighter buff sandstone lip. Keep exactly the same brightness horizontally at every point along the step, as if seamless at any point. No cracks, joints, oblique shadows, large patches or directional lighting, only very fine, subtle, even grain. The flat walkable edge is completely straight. No stairs rising at either end, use the reference for the band shape. Keep the band perfectly rectangular across the middle third of a SQUARE page, with a thin dark brown outline along both horizontal edges and a huge clean area of absolutely solid key colour in the upper and lower thirds, including all corners, without any speckle.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours, flat cel shading with at most two tones per material. Flat, even, neutral daylight. Strict side view (orthographic side elevation), no perspective. One continuous horizontal band about three times as wide as it is tall, running off the left and right edges of the frame with no end caps, its base on one straight horizontal line, with a clear margin above and below. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No cast shadow, no glow, no light beams, no mist, no sky.",
+        "references": [
+          "anchor-sv-bank",
+          "anchor-sv-house"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in kit-sv-step-v3.png (12adfa71ad05ee929dd42a0751181e41aceba3caad1ec6711aa74cf3f2f56763) to remove key-colour specks in the outer margin.",
+        "blockSha256": "105f0c171948eea880b73476d9193f616e60d4217f6aabeeff7cb7e44563b84a",
+        "sourceFile": "kit-shapes/kit-sv-step-v3-01.png",
+        "attempt": 4,
+        "pixels": {
+          "w": 1262,
+          "h": 327,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
     },
     {
       "id": "kit-sv-wood-cap",
@@ -1704,6 +1780,416 @@
         "pixels": {
           "w": 410,
           "h": 705,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "ped-boatman",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A lean Bengali river boatman in a faded blue sleeveless vest, weathered warm brown arms, black hair with a knotted red and cream check headcloth tied on the left side and two short fluttering ends. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.",
+      "file": "openworld/people/ped-boatman-v3.png",
+      "sha256": "f221819140a82a9f35bdf6a24fdc79a8abdf79f801cf2fd62014fbd99967715f",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A lean Bengali river boatman in a faded blue sleeveless vest, weathered warm brown arms, black hair with a knotted red and cream check headcloth tied on the left side and two short fluttering ends. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in ped-boatman-v2.png (b3f9493ca8ae3a90b49344aa765975f552200ed1881b0b082559fb0cac603a1c) to remove key-colour specks in the outer margin.",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "character-shapes/ped-boatman-v2-01.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 792,
+          "h": 736,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "ped-elder",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "An older Bengali grandmother. Soft grey hair in a small silver bun at the nape, a lovely white sari with a broad indigo leaf border over her shoulders, one hand adjusting its fold. Delicate bangles. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.",
+      "file": "openworld/people/ped-elder-v1.png",
+      "sha256": "b58a59813ee5a94ec73a24f0bff02ca6676d250752aa5f767b227cbaf25315ef",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "An older Bengali grandmother. Soft grey hair in a small silver bun at the nape, a lovely white sari with a broad indigo leaf border over her shoulders, one hand adjusting its fold. Delicate bangles. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-f900aafd-0b3c-480f-a49e-2481d1f1f6c2.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "ped-man-lungi",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A wiry Bangladeshi villager with neatly cropped black hair, a pale cotton singlet, a deep teal and navy checked lungi visible around the back of his waist, and a folded mustard yellow towel across his right shoulder. Strong warm brown arms, hands loose at his sides. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.",
+      "file": "openworld/people/ped-man-lungi-v1.png",
+      "sha256": "10170df0419877d1e02d735b82bcdccaf6f818a233742eec5b65d27c3493254e",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A wiry Bangladeshi villager with neatly cropped black hair, a pale cotton singlet, a deep teal and navy checked lungi visible around the back of his waist, and a folded mustard yellow towel across his right shoulder. Strong warm brown arms, hands loose at his sides. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-b76830f4-f84f-4f0b-8374-1a843949ee14.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "ped-man-panjabi",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A Bengali office clerk, a slender man with neatly parted black hair. His smart deep indigo panjabi has tiny cream embroidered details along the collar and rolled cuffs. A thin tan cloth satchel strap crosses his back diagonally and a little brown canvas satchel sits at his side. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.",
+      "file": "openworld/people/ped-man-panjabi-v2.png",
+      "sha256": "43ade22bd9a06f1cacfac9f95fdf1cd433494a175be61ffe4b8a7d7778df1311",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A Bengali office clerk, a slender man with neatly parted black hair. His smart deep indigo panjabi has tiny cream embroidered details along the collar and rolled cuffs. A thin tan cloth satchel strap crosses his back diagonally and a little brown canvas satchel sits at his side. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in ped-man-panjabi-v1.png (e361b213511648a561902a95258e0d193734ebc53e10930e891893029957caf6) to remove key-colour specks in the outer margin.",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "character-shapes/ped-man-panjabi-v1-01.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 803,
+          "h": 768,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "ped-player",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A slim young adult Bengali lantern carrier with thick tousled black hair, an ivory sleeveless vest over indigo checked cloth at the waist, a vivid vermilion checked gamcha sitting asymmetrically over just his left shoulder with the end streaming a little behind. His right hand holds a small brass hurricane lantern forward, its circular golden cap recognizable from above. His left arm swings back slightly. Believable human proportions with a small crown one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the crown at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework.",
+      "file": "openworld/people/ped-player-v1.png",
+      "sha256": "1ed4145fe8bc48b326f799ba6af45d38d59aea6941fad04c9248cb2ac441f755",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A slim young adult Bengali lantern carrier with thick tousled black hair, an ivory sleeveless vest over indigo checked cloth at the waist, a vivid vermilion checked gamcha sitting asymmetrically over just his left shoulder with the end streaming a little behind. His right hand holds a small brass hurricane lantern forward, its circular golden cap recognizable from above. His left arm swings back slightly. Believable human proportions with a small crown one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the crown at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-0bb56f24-9b74-4dcf-8022-f235fce70c79.png",
+        "attempt": 1,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "ped-schoolchild",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A school pupil wearing a cream short-sleeved uniform shirt and a small navy school bag with red piping on both straps, two neat black plaits tied with red ribbons. One hand holds a strap at the shoulder. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.",
+      "file": "openworld/people/ped-schoolchild-v2.png",
+      "sha256": "7dd7bae05e228656885b4b7331f91cdfce492c821362adfc7ba50bd39ddbe7bd",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A school pupil wearing a cream short-sleeved uniform shirt and a small navy school bag with red piping on both straps, two neat black plaits tied with red ribbons. One hand holds a strap at the shoulder. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in ped-schoolchild-v1.png (df9686d14b5fcaec40b99e2d7eeeae981f45ade19cac48a5e360af0c2823d346) to remove key-colour specks in the outer margin.",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "character-shapes/ped-schoolchild-v1-01.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 762,
+          "h": 760,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "ped-vendor",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A Bengali market vendor in a bright crimson sari with a broad golden yellow border. Her neatly parted black hair in a round bun is completely visible from overhead. She faces the TOP of the picture. On the right side of the picture her right elbow rests naturally against her side, right forearm extends straight FORWARD towards the TOP of the picture, easy relaxed straight wrist with her right hand around the simple upright cane handle of a small market basket NEXT TO HER RIGHT SHOULDER. The hand is ABOVE the elbow on the page and the knuckles point upward just like the reference holding its lantern. Instead of that lantern the basket has a short arched handle and contains three yellow mangoes. The basket sits beside the shoulder, well clear of her head and hair. Left hand empty, forearm angled forward. Her hands are in front of her, never reaching behind her back. Show the whole top of the head, shoulders, arms and a little of her back from exactly overhead. No face, feet, legs or scenery. Use the reference for overhead orientation, arm pose and brushwork. Compact single silhouette, fully within the middle sixty percent of a square canvas, generous unbroken clean key colour margin on all four sides.",
+      "file": "openworld/people/ped-vendor-v4.png",
+      "sha256": "dd233250ed152b731e519bf4f35b34bb01fd798b815c78d500ac5f8ecbdfe5c4",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A Bengali market vendor in a bright crimson sari with a broad golden yellow border. Her neatly parted black hair in a round bun is completely visible from overhead. She faces the TOP of the picture. On the right side of the picture her right elbow rests naturally against her side, right forearm extends straight FORWARD towards the TOP of the picture, easy relaxed straight wrist with her right hand around the simple upright cane handle of a small market basket NEXT TO HER RIGHT SHOULDER. The hand is ABOVE the elbow on the page and the knuckles point upward just like the reference holding its lantern. Instead of that lantern the basket has a short arched handle and contains three yellow mangoes. The basket sits beside the shoulder, well clear of her head and hair. Left hand empty, forearm angled forward. Her hands are in front of her, never reaching behind her back. Show the whole top of the head, shoulders, arms and a little of her back from exactly overhead. No face, feet, legs or scenery. Use the reference for overhead orientation, arm pose and brushwork. Compact single silhouette, fully within the middle sixty percent of a square canvas, generous unbroken clean key colour margin on all four sides.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in ped-vendor-v3.png (cadaed9bfff7181f1a93189c3ff0f81468046b67bcb75847c7551568489f0b37) to remove key-colour specks in the outer margin.",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "character-shapes/ped-vendor-v3-01.png",
+        "attempt": 4,
+        "pixels": {
+          "w": 814,
+          "h": 721,
+          "alpha": true
+        },
+        "c2pa": {
+          "present": false
+        }
+      },
+      "notes": "Owner flagged a covered head in the first pose and a twisted hand in the second. Keep the head clear and the wrist forward."
+    },
+    {
+      "id": "ped-woman-kameez",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A Bengali woman schoolteacher in a deep midnight navy-blue salwar kameez. An elegant golden-orange cotton orna drapes across her shoulders and flows back on one side. A smooth compact hairstyle, completely solid dark hair without any wispy strands. A long single black braid down the back tied with red thread, small white embroidered trim. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.",
+      "file": "openworld/people/ped-woman-kameez-v3.png",
+      "sha256": "ffbd6566131c5853c257e9414efbeedc38a60a375586aa02e592c94ebbfd733e",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "auto",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A Bengali woman schoolteacher in a deep midnight navy-blue salwar kameez. An elegant golden-orange cotton orna drapes across her shoulders and flows back on one side. A smooth compact hairstyle, completely solid dark hair without any wispy strands. A long single black braid down the back tied with red thread, small white embroidered trim. Believable human proportions with a head one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the top of the head at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework. No jewellery on the hair, no royalty and no lantern. Only ordinary village clothes.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "auto",
+        "humanEdits": "none",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "01a27a83-3d25-7583-8fae-79b0e77f3c5e/exec-1c7dfd12-2f6e-4456-a2dc-514172e0aeb5.png",
+        "attempt": 3,
+        "pixels": {
+          "w": 1254,
+          "h": 1254,
+          "alpha": false
+        },
+        "c2pa": {
+          "present": true,
+          "generator": "ChatGPTgversionigpt-imageqdigitalSourceTypexFht"
+        }
+      }
+    },
+    {
+      "id": "ped-woman-sari",
+      "game": "openworld",
+      "category": "people",
+      "kind": "sprite",
+      "view": "top",
+      "subject": "A Bengali woman potter in an earthy terracotta-red cotton sari, with a bold golden woven border wrapped diagonally across her shoulders. Shiny dark hair neatly parted with a low bun and a small white jasmine garland. Simple brass bangles. Believable human proportions with a small crown one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the crown at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework.",
+      "file": "openworld/people/ped-woman-sari-v2.png",
+      "sha256": "892f8265c5fa1cd093d974a782f26a080298238e252aa97994ebb43ebd4dbfe5",
+      "sizeMetres": {
+        "length": 1
+      },
+      "fit": "length",
+      "long": false,
+      "anchor": "centre",
+      "layer": "albedo",
+      "tintable": false,
+      "status": "approved",
+      "source": "image",
+      "alphaRoute": "native",
+      "keyColour": "green",
+      "references": [],
+      "provenance": {
+        "date": "2026-12-16",
+        "tool": "codex built-in image tool",
+        "modelReported": "Not reported by the built-in tool",
+        "prompt": "A Bengali woman potter in an earthy terracotta-red cotton sari, with a bold golden woven border wrapped diagonally across her shoulders. Shiny dark hair neatly parted with a low bun and a small white jasmine garland. Simple brass bangles. Believable human proportions with a small crown one third of the shoulder span. Exactly vertical view straight down from the sky as in the reference. Show the crown at upper centre, shoulders, two bent arms and just a little back behind them. No face, no frontal view or horizon, no feet or legs, no scenery. Preserve a clear, distinct nearly square single silhouette at thumbnail scale. Fit it within the central 60 percent of a square clean background with generous blank space all around. Use the reference only for overhead projection and linework.\n\nHand-painted game asset in soft gouache with a clean, even, dark-brown outline and muted earthy colours. Flat, even, neutral daylight from directly above. Seen from directly overhead: orthographic top-down view, camera looking straight down, no perspective, no horizon, no visible side faces. A single object, centred, with its front pointing to the top of the image, entirely inside the frame with a clear margin on every side. Background: flat, uniform pure green (#00FF00) filling the whole frame edge to edge, with no gradient, texture, vignette or shadow, and no green anywhere in the subject. No text, letters, numbers, logos or watermarks. No ground, no cast shadow, no glow, no light beams, no background scene.",
+        "references": [
+          "anchor-ow-person"
+        ],
+        "alphaRoute": "native",
+        "humanEdits": "No drawing changes. tools/art split selected the only connected shape in ped-woman-sari-v1.png (9711b97c84a97e458b0bc3c3a00fc84ecc97dbc46197fa9aef54129b87b0c2f8) to remove key-colour specks in the outer margin.",
+        "blockSha256": "540f0bbab4d53516f5d02242d97cf863eaf12343324918aa30c1af2cf83edb7f",
+        "sourceFile": "character-shapes/ped-woman-sari-v1-01.png",
+        "attempt": 2,
+        "pixels": {
+          "w": 692,
+          "h": 833,
           "alpha": true
         },
         "c2pa": {

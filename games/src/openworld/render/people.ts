@@ -1,7 +1,7 @@
 import { clamp } from '../../engine/core/game'
 import type { Batch, Painter } from '../../engine/render/batch'
 import { ellipse, line, shape, ink } from '../../engine/render/brush'
-import { cloth, outfits, stride, type Look } from '../content/people'
+import { cloth, footwork, outfits, stride, type Look } from '../content/people'
 
 // Top-down costumes retain their own skin and cloth colours in every district.
 // The feet move behind the shoulders on a separate pair of local pivots.
@@ -12,6 +12,12 @@ function body(i:number):Painter {
     shape(c,trim,'M32 64L95 60Q111 101 72 110L43 104 27 92Z',ink,3)
     for(const s of [-1,1]) {
       c.save();c.translate(64,68);c.scale(s,1)
+      if(i===8) {
+        shape(c,skin,'M39 -5Q36 -19 37 -32L34 -49Q38 -59 46 -54L52 -34 54 -13Q54 2 39 -5Z',ink,3)
+        line(c,thread,3,37,-35,49,-37)
+        c.restore()
+        continue
+      }
       shape(c,skin,'M35 -11Q48 -21 55 -14Q62 -8 54 6L51 23Q42 32 37 20L39 6Z',ink,3)
       line(c,'#854834',2,49,0,45,11,48,18)
       if(i===3||i===4) line(c,thread,4,41,14,52,16)
@@ -50,10 +56,12 @@ function body(i:number):Painter {
       shape(c,trim,'M81 50L114 19 110 43 99 40 89 57Z',ink)
     }
     if(i===8) {
-      for(const r of [41,37,33]) ellipse(c,64,53,r,r,trim,ink)
-      for(let n=0;n<20;n++) line(c,thread,2,64+Math.cos(n)*32,53+Math.sin(n)*32,64+Math.cos(n)*41,53+Math.sin(n)*41)
-      for(let n=0;n<12;n++) ellipse(c,64+Math.cos(n*2.4)*Math.sqrt(n)*7,53+Math.sin(n*2.4)*Math.sqrt(n)*7,
-        8,9,n%3?'#ba4528':'#808a3e',ink)
+      for(const r of [17,14]) ellipse(c,105,26,r,r,trim,ink)
+      for(let n=0;n<12;n++) line(c,thread,2,105+Math.cos(n)*14,26+Math.sin(n)*14,105+Math.cos(n)*17,26+Math.sin(n)*17)
+      for(let n=0;n<5;n++) ellipse(c,105+Math.cos(n*2.4)*Math.sqrt(n)*5,26+Math.sin(n*2.4)*Math.sqrt(n)*5,
+        4,5,n%3?'#f1b83f':'#86954b',ink)
+      shape(c,skin,'M115 42L109 23Q101 20 103 13Q107 7 115 14L121 36Z',ink,2)
+      line(c,thread,3,110,30,119,28)
     }
     if(i===0) {
       ellipse(c,109,39,13,16,'#9b5627',ink)
@@ -71,14 +79,18 @@ people.sandal=c=>{
 export function pedestrian(b:Batch,look:Look,x:number,y:number,heading:number,z:number,
     distance:number,speed:number,scale=1,seated=false) {
   const size=scale*(look==='ped-schoolchild'?.79:1)
-  const effort=seated?0:clamp(speed/.9,0,1)
-  const phase=2*Math.PI*distance/(speed>2.2?stride.run:stride.walk)
+  const effort=seated?0:clamp(speed/footwork.minStride,0,1)
+  // Extra reach at running speed without resetting the phase on a gear change.
+  const phase=2*Math.PI*distance/stride.walk
+  const reach=stride.step*(1+clamp((speed-1.7)/1.4,0,1)*(stride.run/stride.walk-1))
   const swing=Math.sin(phase)*effort
   const dx=Math.sin(heading),dy=Math.cos(heading)
   if(!seated) {
     b.put('disc',x+.07,.07,-y+.09,.76*size,.56*size,1,heading,0x181521,.34)
     for(const sign of [-1,1]) {
-      const side=stride.stance*sign*size,front=(sign*swing*stride.step+.025)*size
+      const side=stride.stance*sign*size,front=(sign*swing*reach+.025)*size
+      b.put('disc',x+side*dy+front*dx*.55,z-.12,-y+side*dx-front*dy*.55,.137*size,
+        Math.abs(front)+.12*size,1,heading,0x302b39)
       b.put('sandal',x+side*dy+front*dx,z-.1,-y+side*dx-front*dy,.127*size,.248*size,1,heading+sign*.07)
     }
   }

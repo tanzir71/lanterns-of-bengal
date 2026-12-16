@@ -55,3 +55,36 @@
   .playing .radar { top: 62px; }
   .region-map { max-width: 44dvh; align-self: center; }
 }
+.village-controls .overlay:has(.framing) { background: transparent; }
+.village-controls .panel.framing { background: transparent; box-shadow: none; border-color: transparent; }
+.village-controls .panel.framing > :not(.adjusting) { visibility: hidden; }
+.village-controls .adjusting { background: #081828ea; outline: 8px solid #081828ea; }
+.village-controls .stick {
+  background: #0a1b3085;
+  border-color: #f7d78d9e;
+  box-shadow: 0 1px 3px #05091c55, inset 0 0 12px #050b1699;
+}
+.village-controls .stick::after { background: #f5d58dcf; box-shadow: 0 1px 3px #0007; }
+.village-controls .cluster button.held, .village-controls .arrows button.held {
+  color: #fff5d2;
+  box-shadow: inset 0 0 16px #ffbf4766;
+  border-color: var(--gold);
+}
+@media (pointer: coarse) {
+  .village-controls:not(.classic,.sliding,.photo) .stick {
+    display: grid;
+    place-items: center;
+    left: calc(var(--edge) + 57px);
+    top: auto;
+    bottom: max(7%, env(safe-area-inset-bottom));
+    transform: none;
+    opacity: .66;
+  }
+  .village-controls.mirror:not(.classic,.sliding,.photo) .stick {
+    left: auto;
+    right: calc(var(--edge) + 57px);
+  }
+  .village-controls .cluster { gap: 14px; }
+  .village-controls .cluster button { line-height: 1.15; overflow-wrap: anywhere; }
+}
+

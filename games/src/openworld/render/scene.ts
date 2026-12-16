@@ -1,4 +1,5 @@
 import { Color } from 'three'
+import { cameraTuning as cam } from '../content/camera'
 import { clamp, distance, type Point } from '../../engine/core/game'
 import type { Painting } from '../../engine/render/paintings'
 import { atlas } from '../../engine/render/batch'
@@ -35,6 +36,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
   const boards=signboards(region.spots)
   const stage=new Stage(canvas,atlas({...paint,...districtArt,...ground,...roofs,...walls,...people,...art,...boards}),quality), eye=new StreetCamera()
   const b=stage.sprites,m=stage.mask
+  const framing={zoom:cam.defaultZoom}
+  let started=false
   let cx=0,cy=0,key='',mesh:ReturnType<typeof buildings>|undefined
   let blocks=map.blocks
   function rebuild(x:number,y:number) {
@@ -47,14 +50,32 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
   function render(w:Village,alpha:number,dt:number,reduce:boolean,turn?:Point) {
     const x=w.oldX+(w.x-w.oldX)*alpha,y=w.oldY+(w.y-w.oldY)*alpha
     if(key!==chunkId(x,y)) rebuild(x,y)
-    const s=1-Math.exp(-5*(dt||1))
-    if(Math.hypot(cx-x,cy-y)>15) {cx=x;cy=y}
-    cx+=(x+clamp(w.vx*1.4,-6,6)-cx)*s
-    cy+=(y+clamp(w.vy*1.4,-6,6)-cy)*s
-    eye.height+=((w.kind==='foot'?21:reduce?34:30+3.2*w.speed)-eye.height)*s
+    const onRoad=cam.riding+(reduce?0:w.speed*cam.speedRise)
+    const height=w.kind==='foot'?cam.onFoot:Math.min(cam.top,onRoad)
+    const targetHeight=Math.min(cam.maxHeight,height*100/framing.zoom)
+    // Start at the requested field of view, then ease changes of vehicle and pace.
+    if(!started||!dt||reduce) eye.height=targetHeight
+    else eye.height+=(targetHeight-eye.height)*(1-Math.exp(-cam.rate*dt))
+    const tangent=Math.tan(eye.fov*Math.PI/360)
+    const half=eye.height*tangent
+    const ahead=reduce?0:w.kind==='foot'?cam.footLead:cam.rideLead
+    const s=!dt||!started||Math.hypot(cx-x,cy-y)>15?1:1-Math.exp(-cam.followRate*dt)
+    // Bound the lead by what fits on each axis, even while rotating a phone.
+    const follow=(p:number,old:number,speed:number,extent:number)=>{
+      const limit=Math.min(extent*cam.leadFraction,cam.maxLead)
+      const target=p+clamp(speed*ahead,-limit,limit)
+      return clamp(old+(target-old)*s,p-extent*.5,p+extent*.5)
+    }
+    cx=follow(x,cx,w.vx,half*stage.aspect)
+    cy=follow(y,cy,w.vy,half)
+    started=true
     const camera=eye.view(cx,cy,stage.aspect)
-    const radius=Math.min(118,eye.height*.5*Math.max(1,stage.aspect)+12)
-    const near=(px:number,py:number,r=0)=>Math.abs(px-cx)<radius+r&&Math.abs(py-cy)<radius+r
+    // The far corners of a tilted view see beyond the straight-down footprint.
+    const tilt=eye.tilt*Math.PI/180
+    const far=half/(Math.cos(tilt)-Math.sin(tilt)*tangent)
+    const spanX=Math.min(cam.maxExtent,far*stage.aspect+cam.margin)
+    const spanY=far/Math.cos(tilt)+cam.margin
+    const near=(px:number,py:number,r=0)=>Math.abs(px-cx)<spanX+r&&Math.abs(py-cy)<spanY+r
     const nightfall=hour(w)>=18 || hour(w)<6, time=w.tick/60
     function flat(id:string,px:number,py:number,z:number,sw:number,sh:number,col=0xffffff,a=1,angle=0) {
       const aspect=art[id]?.aspect
@@ -78,7 +99,7 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       if(!near(px,py,Math.max(sw,sh)/2)) return
       flat(id,px,py,z,sw,sh,col)
     }
-    for(let i=Math.floor((cx-radius)/8);i<=(cx+radius)/8;i++) for(let j=Math.floor((cy-radius)/8);j<=(cy+radius)/8;j++) {
+    for(let i=Math.floor((cx-spanX)/8);i<=(cx+spanX)/8;i++) for(let j=Math.floor((cy-spanY)/8);j<=(cy+spanY)/8;j++) {
       const tx=i*8+4,ty=j*8+4
       const field=ty>260||tx>402
       const id=field?(i*3+j)%7===0?'gnd-paddy-stubble':'anchor-ow-paddy':'gnd-grass'
@@ -94,8 +115,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     footpaths(flat,near)
     for(const r of region.water) {
       const [ax=0,ay=0,bx=0,by=0]=r
-      const left=Math.max(ax,cx-radius),right=Math.min(bx,cx+radius)
-      const bottom=Math.max(ay,cy-radius),top=Math.min(by,cy+radius)
+      const left=Math.max(ax,cx-spanX),right=Math.min(bx,cx+spanX)
+      const bottom=Math.max(ay,cy-spanY),top=Math.min(by,cy+spanY)
       if(left<right&&bottom<top) {
         for(let i=Math.floor(left/8);i*8<right;i++) for(let j=Math.floor(bottom/8);j*8<top;j++) {
           const x0=Math.max(ax,8*i),x1=Math.min(bx,8*i+8),y0=Math.max(ay,8*j),y1=Math.min(by,8*j+8)
@@ -228,12 +249,17 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
         k==='bicycle'||k==='motorbike'?[.8,1.97]:k==='rickshaw'?[1.1,2.4]:[1.65,3.25]
       flat('disc',px+.12,py-.16,.06,sw,sh,0x202232,.36,angle)
       flat(k==='bus'?'bus':k==='rickshaw'||k==='nouka'?'anchor-ow-'+k:'veh-'+k,px,py,.38,sw,sh,color,1,angle)
-      if(driver) person(px+Math.sin(angle)*.24,py+Math.cos(angle)*.24,angle,boatKind(k)?'ped-boatman':'ped-man-lungi',.93,.84)
+      // Only exposed seats need a visible rider. Keep the driver off closed roofs.
+      if(driver&&['bicycle','motorbike','rickshaw','nouka'].includes(k)) {
+        const seat=k==='nouka'?-1.72:k==='rickshaw'?.46:.08
+        const look=k===w.kind&&px===x&&py===y?'ped-player':boatKind(k)?'ped-boatman':'ped-man-lungi'
+        person(px+Math.sin(angle)*seat,py+Math.cos(angle)*seat,angle,look,.93,.84)
+      }
       if(nightfall) stage.pool.add(px,.52,-py,6,0xfdbc74,.82,true,angle,.78)
     }
     for(const v of riverTraffic(w,monsoon(w))) if(!v.under&&near(v.x,v.y,6)) {
       vehicle(v.kind,v.x,v.y,v.angle,colors[v.color]!)
-      if(v.kind==='nouka') person(v.x-Math.sin(v.angle),v.y-Math.cos(v.angle),v.angle,'ped-boatman',.85)
+      if(v.kind==='nouka') person(v.x+Math.sin(v.angle),v.y+Math.cos(v.angle),v.angle,'ped-man-panjabi',.85,.78)
     }
     for(const v of w.parked) if(has(w,v.kind)) vehicle(v.kind,v.x,v.y,0,0xffffff,false)
     for(const v of w.cars) vehicle(v.kind,v.x,v.y,v.dir,colors[v.color]!)
@@ -243,7 +269,8 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
       person(responder.x,responder.y,Math.atan2(x-responder.x,y-responder.y),'ped-man-panjabi')
       m.put('ring',responder.x,.2,-responder.y,1.5,1.5,1,0,0xff8159)
     }
-    for(const p of named(w)) if(near(p.x,p.y)) {
+    const neighbours=named(w)
+    for(const p of neighbours) if(near(p.x,p.y)) {
       flat('disc',p.x,p.y,.04,1,1,0xf5cc57,.33)
       const facing=Math.hypot(x-p.x,y-p.y)<3.5?Math.atan2(x-p.x,y-p.y):Math.PI*1.5-p.id*2.4
       person(p.x,p.y,facing,household[p.id]!)
@@ -252,8 +279,15 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     for(const p of region.spots) if(near(p.x,p.y)) {
       const active=p.id===(stop(w))
       const col=active?0xffce59:0xfff4c9
-      if(boards['sign-'+p.id]&&eye.height<41) {
-        flat('sign-'+p.id,p.x,p.y+2.3,1.82,5.6,1.16,0xffffff,active?1:.88)
+      if(boards['sign-'+p.id]&&eye.height<43) {
+        // Leave clear space for a shopkeeper on the north side of the meeting point.
+        const sy=p.y+3.45
+        const clear=(actor:Point)=>Math.max(Math.abs(actor.x-p.x)-3.4,Math.abs(actor.y-sy)-1.32)
+        let gap=clear(w)
+        for(const npc of neighbours) gap=Math.min(gap,clear(npc))
+        for(const npc of w.crowd) gap=Math.min(gap,clear(npc))
+        const opacity=clamp(gap+.22,.22,active?1:.88)*clamp((43-eye.height)/4,0,1)
+        flat('sign-'+p.id,p.x,sy,1.82,5.6,1.16,0xffffff,opacity)
       }
       flat('ring',p.x,p.y,.1,2.4,2.4,col,active?1:.52)
       if(nightfall&&!['river','beel','flood','pond','grove','banyan'].includes(p.id)) wick(p.x+1.1,p.y-.7,.8,5)
@@ -299,8 +333,11 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     if(w.job?.type==='fare'||w.job?.type==='ferry'||w.stage===2&&w.kind==='nouka') {
       const count=w.job?.count??1
       for(let i=0;i<count;i++) {
-        const seat=w.kind==='nouka'?1.8-i*.68:.72
-        person(x-seat*Math.sin(angle),y-seat*Math.cos(angle),angle,outfits[1+(i+2)%8]!,.76,.77)
+        if(w.kind!=='nouka'&&w.kind!=='rickshaw'&&w.kind!=='motorbike'&&w.kind!=='bicycle') break
+        const seat=w.kind==='nouka'?1.66-Math.floor(i/2)*.78:-.67
+        const offset=count>1?(i%2?-.25:.25):0
+        person(x+seat*Math.sin(angle)+offset*Math.cos(angle),y+seat*Math.cos(angle)-offset*Math.sin(angle),
+          angle,outfits[1+(i+2)%8]!,.76,count>1?.58:.76)
       }
     }
     if(w.kind==='rickshaw'&&w.extras.hood) for(let i=-1;i<=1;i++)
@@ -322,13 +359,13 @@ export function scenery(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:number}
     if(w.extras.nishi) flat('spirit',x-2,y-2,.7,1.5,2,0x98bacf,.65)
     if(night(w)&&w.extras.warnings.includes('brahmo')) flat('spirit',197,340,.4,1.7,2.2,0xffe5ad,.7)
     const sky=weather(w)
-    if(sky===1||sky===3) m.put('white',cx,6,-cy,160,100,1,0,0x9caab0,sky===1?.31:.12)
+    if(sky===1||sky===3) m.put('white',cx,6,-cy,spanX*2,spanY*2,1,0,0x9caab0,sky===1?.31:.12)
     if(sky>=2) for(let i=0;i<(sky===3?235:115);i++) {
       const offset=i*31.7, fall=reduce?0:time
-      const px=cx+((offset+fall*2)%80)-40,py=cy+20-((i*13.67+fall*17)%40)
+      const px=cx+spanX*(((offset+fall*2)%80)/40-1),py=cy+spanY*(1-((i*13.67+fall*17)%40)/20)
       m.put('white',px,3,-py,.025,.72,1,-.2,0xbfdce1,.46)
     }
     stage.draw(camera,lighting(w),0x334a50,dt)
   }
-  return {stage,render,eye}
+  return {stage,render,eye,framing}
 }

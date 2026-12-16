@@ -79,14 +79,20 @@ export class Input {
       if (this.pointers.get(e.pointerId) !== 'stick') return
       // Let a long drag pull its origin along. Reversing never needs a
       // sweep all the way back to the first point of contact.
-      if(!vertical) {
+      if(vertical) {
+        const x=e.clientX-this.stick.left,y=e.clientY-this.stick.top
+        const slack=1-36/Math.max(36,Math.hypot(x,y))
+        this.stick.left+=x*slack;this.stick.top+=y*slack
+        surface.style.setProperty('--stick-x',this.stick.left+'px')
+        surface.style.setProperty('--stick-y',this.stick.top+'px')
+      } else {
         this.stick.left=clamp(this.stick.left,e.clientX-26,e.clientX+26)
         surface.style.setProperty('--stick-x',this.stick.left+'px')
       }
       const dx = e.clientX - this.stick.left
       const dy = vertical ? this.stick.top - e.clientY : 0
       const d = Math.hypot(dx, dy)
-      const gain = clamp(vertical?(d-12)/28:(d-6)/16,0,1)/Math.max(d,1)
+      const gain = clamp(vertical?(d-7)/25:(d-6)/16,0,1)/Math.max(d,1)
       this.stick.x = dx * gain
       this.stick.y = dy * gain
       surface.style.setProperty('--stick-dx', this.stick.x * 30 + 'px')

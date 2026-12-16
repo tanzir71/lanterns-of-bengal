@@ -5,6 +5,7 @@ import { PhysicsPort } from './physics/port'
 import { boatKind, flow, passable, spot, zone } from './region'
 import { consume, conductorAction } from './transit'
 import transit from '../content/world/transit.json'
+import { footwork } from '../content/people'
 import lore from '../content/world/night.json'
 import { answerCall, extraStep, monsoon, weather } from './extras'
 import { day, emit, night, type Village } from './state'
@@ -50,9 +51,11 @@ function drive(w:Village,c:Command,physics:PhysicsPort) {
   const battery=w.kind==='easybike'&&w.extras.charge===0?transit.reserveSpeed:1
   const target=mag*speed*mass*battery*(foot?1:1-w.wear*.002)
   const prev=w.speed
-  w.speed=approach(w.speed,target,(w.speed>target?data.brake:data.accel*mass)/60)
-  if(w.job&&prev-w.speed>.075&&prev>2) w.job.mood=Math.max(0,w.job.mood-.12)
-  const traction=data.grip*(weather(w)>1?.29:.42)
+  const braking=w.speed>target
+  const response=foot?(braking?footwork.stop:footwork.start):1
+  w.speed=approach(w.speed,target,(braking?data.brake:data.accel*mass)*response/60)
+  if(!foot&&w.job&&prev-w.speed>.075&&prev>2) w.job.mood=Math.max(0,w.job.mood-.12)
+  const traction=foot?footwork.grip:data.grip*(weather(w)>1?.29:.42)
   w.vx+=(Math.sin(w.heading)*w.speed-w.vx)*traction
   w.vy+=(Math.cos(w.heading)*w.speed-w.vy)*traction
   const current=boat?flow(w.x,w.y):{x:0,y:0}

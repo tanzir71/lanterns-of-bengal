@@ -3,6 +3,13 @@ import { base, width } from '../content/routes'
 import { areaAt, blocked, emit, feet, loseCargo, moveTo, puzzleGate, radius, wake, wickAt, type Walk } from './world'
 import { bank, disembark, travel } from './move'
 import { driftTick, disperse, sheltered as safe } from './drifter'
+import { swingArc } from '../content/encounters'
+
+export function withinReach(w:Walk) {
+  return w.spirits.some(s=>!s.gone&&s.warning>0&&['drifter','thief','caller'].includes(s.kind)&&
+    (s.kind!=='caller'||s.chase)&&Math.abs(s.x-w.x)<swingArc.reach&&
+    ((s.x-w.x)*w.face>=-18||Math.abs(w.dx)<20)&&Math.abs(s.y-(w.y-56))<106)
+}
 
 export function action(w:Walk) {
   const area=areaAt(w), lamp=w.lamps[area]!
@@ -59,10 +66,11 @@ function startAction(w:Walk) {
       if(w.cargo && w.route.item==='pots') { emit(w,'hands'); return }
       // When standing still, help a last-second tap face the closest threat.
       if(Math.abs(w.dx)<20) {
-        let best=115
+        let best=swingArc.reach
         for(const s of w.spirits) {
           const dx=s.x-w.x
-          if(s.gone||!s.warning||!['drifter','thief'].includes(s.kind)||Math.abs(dx)>=best) continue
+          if(s.gone||!s.warning||!['drifter','thief','caller'].includes(s.kind)||Math.abs(dx)>=best||
+            (s.kind==='caller'&&!s.chase)||Math.abs(s.y-(w.y-56))>=106) continue
           best=Math.abs(dx);w.face=Math.sign(dx)||w.face
         }
       }
@@ -133,18 +141,18 @@ function ghosts(w:Walk) {
         if(s.grab===0) emit(w,'glint',tx,ty)
         if(++s.grab>=72&&!safe(w,tx)) {
           // A swing on the last glint frame still interrupts the grab.
-          if(active&&dist<126&&d*w.face<=18) disperse(w,s)
+          if(active&&dist<swingArc.reach&&d*w.face<=18) disperse(w,s)
           else { w.cargo=true;loseCargo(w) }
           s.gone=true;continue
         }
       } else s.grab=0
       if(!w.cargo&&s.warning>=60) {
-        if(active&&dist<126&&d*w.face<=18) disperse(w,s)
+        if(active&&dist<swingArc.reach&&d*w.face<=18) disperse(w,s)
         else {s.x=approach(s.x,tx,1.18);s.y=approach(s.y,ty,.45)}
         continue
       }
     }
-    if(active && dist<126 && d*w.face<=18 && Math.abs(s.y-(w.y-56))<106) {
+    if(active && dist<swingArc.reach && d*w.face<=18 && Math.abs(s.y-(w.y-56))<106) {
       disperse(w,s); w.feedback=16; if(!w.reduce) w.freeze=7
       continue
     }
@@ -212,7 +220,7 @@ export function tick(w:Walk,c:Command) {
   }
   for(const p of w.pickups) {
     if(p.got || Math.abs(p.x-w.x)>36 || Math.abs(p.y-(w.y-58))>66) continue
-    p.got=true
+    p.got=true; p.taken=w.tick
     if(p.kind==='can') w.oil=Math.min(100,w.oil+25)
     if(p.kind==='jar') {
       w.progress.jars.push(p.area)

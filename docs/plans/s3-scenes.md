@@ -33,6 +33,8 @@ Keep the 120 Hz command stream in `games/src/engine/core/game.ts`. The renderer 
 
 ## Progress
 
+- [x] 2026-12-16 13:15 Dhaka · GitHub Pages published `ecb4211`, build `aab62f5`.
+
 - [x] 2026-12-16 · Moved the first encounter to the fifth stretch. Placed items on the actual walkable tops, including the high route and the landing.
 
 - [x] 2026-12-16 01:07 Dhaka · Published the editor and painting update, `33e4bb8`, build `8cf2842`.

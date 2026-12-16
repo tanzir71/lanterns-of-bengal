@@ -63,7 +63,9 @@ export function terrain(b:Batch,g:Ground,chapter:number) {
     const n=Math.max(1,Math.round(w/span))
     const spanX=w/n,aspect=b.atlas.aspects.get(id)
     const rise=aspect?spanX/aspect:height
-    const bleed=aspect&&(id==='kit-sv-brick'||id==='kit-sv-grass')?spanX*4/1254:0
+    // These four strips have four transparent texels beyond each end of the painting.
+    const split=id==='kit-sv-brick'||id==='kit-sv-grass'||id==='kit-sv-bamboo'||id==='kit-sv-step'
+    const bleed=aspect&&split?spanX*4/1254:0
     for(let k=0;k<n;k++) b.put(id,x+k*spanX-bleed,-y,z,spanX+2*bleed+.25,rise,0,0,0xffffff,1,0,1)
   }
   if(g.one) {

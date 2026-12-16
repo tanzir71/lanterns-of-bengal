@@ -7,7 +7,7 @@ import { base, chapters, path, routes, width, yard, type Route } from '../conten
 import { names } from '../content/strings/play'
 import { riverScene } from '../render/scene'
 import { blocked, choose, feet, fresh, loadProgress, makeWorld, puzzleStart, type Difficulty, type Progress } from '../sim/world'
-import { action, goals, teleport, tick } from '../sim/walk'
+import { action, goals, teleport, tick, withinReach } from '../sim/walk'
 import { morning, panel } from './panel'
 import { workshop } from './tools'
 import { audio, attribution } from '../../engine/platform/audio'
@@ -178,7 +178,10 @@ export async function play(scene:string) {
           h.canvas.animate([{opacity:0},{opacity:0,offset:.12},{opacity:1}],{duration,easing:'ease-out'})
         }
         if(['lamp','save','jar','memory','lost','spent','wake'].includes(event.kind)) save()
-        if(['lamp','banish','hurt','jump','deliver'].includes(event.kind)) h.vibrate(event.kind==='hurt'?50:15)
+        if(!world.reduce&&event.kind==='jar') h.info.animate(
+          [{color:'#ffeb84',backgroundColor:'#714218',transform:'scale(1.06)'},{transform:'scale(1)'}],
+          {duration:430,easing:'ease-out'})
+        if(['lamp','banish','hurt','jump','deliver','jar'].includes(event.kind)) h.vibrate(event.kind==='hurt'?50:15)
         if(['call','glint','lost','hands','missing','water','wake','memory','wrong','opened','spent','waitChild','needLamp','callsOver'].includes(event.kind)) h.toast(label(event.kind))
       }
       if(world.finish&&!testing) complete()
@@ -191,13 +194,15 @@ export async function play(scene:string) {
       const a=action(world),item=world.route.item
       if(act.textContent!==label(a)) act.textContent=label(a)
       if(act.dataset.intent!==a) act.dataset.intent=a
+      act.classList.toggle('in-reach',a==='swing'&&withinReach(world)&&(!world.cargo||item!=='pots'))
       jump.hidden=feet(world)?.tile==='boat'
       const atLamp=world.lamps.some(l=>l.lit&&Math.abs(l.x-world.x)<120)&&
         !['cart','boat','platform'].includes(feet(world)?.tile??'')
       drop.hidden=!world.cargo||item==='child'||(item!=='oil'&&(!atLamp||!feet(world)||world.y>base))
       drop.textContent=item==='oil'?label('use'):t(ui.drop)
       act.style.setProperty('--oil',world.oil+'%')
-      h.info.textContent=(world.cargo?label(item)+'  ·  ':'')+'✧ '+world.progress.jars.length+'/'+world.route.jars.length
+      const tally=(world.cargo?label(item)+'  ·  ':'')+'✧ '+world.progress.jars.length+'/'+world.route.jars.length
+      if(h.info.textContent!==tally) h.info.textContent=tally
       h.hint.textContent=calling?label('call')+' '+(Math.floor((calling.warning-1)/95)+1)+'/3':
         world.dropAt>=0&&Math.abs(world.x-world.dropAt)>60?(world.dropAt<world.x?'← ':'→ ')+label('pick')+' · '+label(item):
         blocked(world)&&world.x>puzzleStart-270?label('sequence')+' '+world.wicksLit+'/3':

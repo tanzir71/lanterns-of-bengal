@@ -63,13 +63,13 @@ export function makeWorld(route: Route, progress = fresh(), seed = 1) {
     return {...v,x:home,home,y,warning:0,gone:false,chase:false,dir:0,grab:0,fade:0,retreat:0}
   })
   const pickups = route.chunks.flatMap((tile,i)=>{
-    const items:{kind:string,x:number,y:number,got:boolean,area:number}[]=[]
+    const items:{kind:string,x:number,y:number,got:boolean,area:number,taken:number}[]=[]
     const add=(kind:keyof typeof shelf,got=false)=>{
       const spots=ledges[tile]??ledges.lane!
       const x=i*width+spots[(i*7+route.chapter+Math.floor(i/3))%spots.length]!
       const top=ground.filter(g=>g.area===i&&x>=g.x&&x<=g.x+g.w&&
         !['boat','platform','cart'].includes(g.tile)).reduce((y,g)=>Math.min(y,g.y),base+16)
-      items.push({kind,x,y:top-shelf[kind],got,area:i})
+      items.push({kind,x,y:top-shelf[kind],got,area:i,taken:-1})
     }
     if(route.jars.includes(i)) add('jar',progress.jars.includes(i))
     else if(route.keepsake===i) add('memory',progress.memories.includes(progress.current))

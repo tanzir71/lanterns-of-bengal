@@ -172,7 +172,22 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
         for(let i=0;i<4;i++) m.put('disc',lx+Math.sin(i+clock)*42,-ly+Math.cos(i*5+clock)*22,2,3,3,0,0,0xffdf81)
       }
     }
-    for(const p of w.pickups) if(!p.got&&visible(p.x)) {
+    for(const p of w.pickups) if(visible(p.x)) {
+      if(p.got) {
+        if(p.taken<0||w.reduce||w.tick-p.taken>=72) continue
+        const f=(w.tick-p.taken+alpha)/72
+        // Fireflies first spread out, then curve toward the moving lantern.
+        const spread=48*Math.sin(Math.PI*f)
+        for(let i=0;i<(p.kind==='jar'?9:5);i++) {
+          const angle=i*2.4+f*1.6,progress=f*f
+          const xx=p.x+(x+w.face*21-p.x)*progress+spread*Math.cos(angle)
+          const yy=-p.y+(p.y-y+51)*progress+spread*(1.22+Math.sin(angle))
+          const color=p.kind==='jar'?0xfff885:0xffc362
+          m.put('glow',xx,yy,8,22,22,0,0,color,1-f)
+          m.put('disc',xx,yy,8,4,4,0,0,0xfff9c2,1-f*f)
+        }
+        continue
+      }
       const id=p.kind==='memory'?'letter':p.kind==='jar'?'anchor-sv-jar':p.kind, py=p.y-(p.kind==='can'?0:Math.sin(clock*2+p.x)*2)
       stage.pool.add(p.x,-py,2,67,0xffef94,.82)
       const height=p.kind==='can'?31:p.kind==='memory'?27:36
@@ -205,6 +220,13 @@ export function riverScene(canvas:HTMLCanvasElement,quality:{tier?:Tier,cap:numb
     if(w.route.item==='child') figure(stage,w.child,Math.abs(x-w.child)<radius(w)?y:base, w.face,.66,Math.abs(x-w.child)<radius(w)?w.walk/18:0,undefined,0xffbf72)
     if(w.dropAt>=0) cargo(stage,w.route.item,w.dropAt,-w.dropY+15,1,1.25)
     if(feet(w)) b.put('disc',x,-y+1,0,62,9,0,0,0x161329,.44)
+    if(w.land&&!w.reduce&&feet(w)) {
+      const f=1-w.land/13,wet=w.wet||feet(w)?.tile==='boat'
+      for(let j=0;j<7;j++) {
+        const xx=x+(j-3)*(4+f*10),yy=-y+Math.sin(f*Math.PI)*(4+j*7%13)
+        b.put('disc',xx,yy,2,8-f*5,3,0,0,wet?0xb0e5e7:0xe9b87d,.52*(1-f))
+      }
+    }
     const lamp=figure(stage,x,y,w.face,1,feet(w)?w.walk/16:0,w,w.invuln&&w.tick%14<7?0xff7040:0xffffff)
     stage.pool.add(lamp.x,lamp.y,4,radius(w),0xffc272,1.25)
     if(w.swing&&!w.reduce) {
